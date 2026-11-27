@@ -199,6 +199,39 @@
     );
   }
 
+  function syncSettlementStops() {
+    const flow = one(".settlement-flow");
+    const firstConnector = one(".settlement-connector--first", flow || doc);
+    const secondConnector = one(".settlement-connector--second", flow || doc);
+    const destinations = one(".settlement-destinations", flow || doc);
+    if (!flow || !firstConnector || !secondConnector || !destinations) return;
+
+    const flowRect = flow.getBoundingClientRect();
+    const firstRect = firstConnector.getBoundingClientRect();
+    const secondRect = secondConnector.getBoundingClientRect();
+    const destinationsRect = destinations.getBoundingClientRect();
+    const px = (value) => `${Math.max(0, value - flowRect.left).toFixed(2)}px`;
+
+    flow.style.setProperty("--settlement-origin", px(firstRect.left));
+    flow.style.setProperty("--settlement-stop-1", px(firstRect.right));
+    flow.style.setProperty("--settlement-stop-2", px(secondRect.right));
+    flow.style.setProperty("--settlement-stop-3", px(destinationsRect.left));
+  }
+
+  function observeSettlementStops() {
+    const flow = one(".settlement-flow");
+    if (!flow) return;
+
+    syncSettlementStops();
+    if (typeof ResizeObserver === "function") {
+      const observer = new ResizeObserver(syncSettlementStops);
+      observer.observe(flow);
+      return;
+    }
+
+    window.addEventListener("resize", syncSettlementStops, { passive: true });
+  }
+
   function bind() {
     doc.addEventListener("click", (event) => {
       const agentPolicy = event.target.closest("[data-agent-policy]");
@@ -219,6 +252,7 @@
     if (doc.body.classList.contains("has-experience-v3")) return;
     doc.body.classList.add("has-experience-v3");
     bind();
+    observeSettlementStops();
     setAgentPolicy("advertising", { announce: false, motion: false });
     animateJourney({ state: "detected" });
   }
