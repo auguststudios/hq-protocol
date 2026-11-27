@@ -1,0 +1,27 @@
+# HQ Protocol
+
+HQ Protocol is a local design prototype exploring a consent and value layer for human identity, likeness, voice and expertise in AI systems.
+
+## Prototype status
+
+- This build demonstrates interface, receipt and interaction concepts.
+- It is not a production service.
+- It does not issue receipts, enforce decisions, submit access-request data or execute payouts.
+- Governance, revocation, dispute handling, audit requirements and the operating value split are not yet specified in this build.
+
+## Primary routes
+
+- Home: /#/home
+- Business: /#/business
+- About: /#/about
+
+## Core ideas
+
+- People should be able to set explicit terms for how their identity and work may be used.
+- A permission could produce an inspectable consent receipt that keeps holder, purpose and term attached.
+- Agent and business systems could check those terms before acting.
+- A licensed use could return value to the human holder in local currency.
+
+## Contact
+
+- Email: hello@hqprotocol.ai
