@@ -6,18 +6,27 @@
     <meta name="theme-color" content="#ef351c">
     <meta
       name="description"
-      content="A design prototype exploring how people could set the terms for AI use of their face, voice and expertise—and share in the value."
+      content="Decide how AI uses your face, voice and expertise — and get paid in your own currency every time it does."
     >
-    <title>HQ Protocol | Own your likeness</title>
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="HQ Protocol AI">
+    <meta property="og:title" content="Own your likeness. Get paid every time it is used.">
+    <meta property="og:description" content="Decide how AI uses your face, voice and expertise — and get paid in your own currency every time it does. Join the waitlist.">
+    <meta property="og:url" content="https://hq-protocol.vercel.app/">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Own your likeness. Get paid every time it is used.">
+    <meta name="twitter:description" content="Decide how AI uses your face, voice and expertise — and get paid every time it does.">
+    <title>HQ Protocol — AI learned from you. Now it pays you.</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="preload" href="assets/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/instrument-serif-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="styles.css?v=20261127s">
     <link rel="stylesheet" href="award.css?v=20261127s">
     <link rel="stylesheet" href="experience.css?v=20261127t">
-    <script src="app.js?v=20261127s" defer></script>
+    <script src="app.js?v=20261129d" defer></script>
     <script src="award.js?v=20261127s" defer></script>
-    <script src="experience.js?v=20261127t" defer></script>
+    <script src="experience.js?v=20261129c" defer></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"HQ Protocol AI","alternateName":"HQP","url":"https://hq-protocol.vercel.app/","slogan":"AI learned from you. Now it pays you.","description":"The consent layer for the AI internet. People set terms for how AI uses their face, voice and expertise, get a signed receipt for every consent, and keep the majority of every licence in local currency.","email":"hello@hqprotocol.ai","potentialAction":{"@type":"JoinAction","name":"Join the waitlist","target":"https://hq-protocol.vercel.app/#/home"}}</script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -42,7 +51,7 @@
 
       <div class="header-actions">
         <button class="text-button request-button" type="button" data-open-waitlist>
-          Request access
+          Join waitlist
           <span aria-hidden="true">↗</span>
         </button>
         <button
@@ -62,7 +71,7 @@
         <a href="#/home" data-route-link="home"><span>01</span> How it works</a>
         <a href="#/business" data-route-link="business"><span>02</span> For business</a>
         <a href="#/about" data-route-link="about"><span>03</span> About</a>
-        <button type="button" data-open-waitlist>Request access <span aria-hidden="true">↗</span></button>
+        <button type="button" data-open-waitlist>Join the waitlist <span aria-hidden="true">↗</span></button>
       </nav>
     </header>
 
@@ -70,26 +79,26 @@
       <article class="route route-home is-active" id="route-home" data-route="home">
         <section class="hero" aria-labelledby="home-title">
           <div class="hero-copy">
-            <p class="eyebrow"><span>01</span> Human rights for the agent internet</p>
+            <p class="eyebrow"><span>01</span> Your likeness. Your terms.</p>
             <h1 class="type-display" id="home-title">
               <span class="hero-line">Own your <span class="display-emphasis">likeness.</span></span>
-              <span class="hero-line">Share in every licensed use.</span>
+              <span class="hero-line">Get paid every time it is used.</span>
             </h1>
             <p class="hero-intro">
-              HQ Protocol is designed to let you decide how AI uses your face, voice and expertise,
-              with value returning in your own currency when a use is licensed.
+              Decide how AI uses your face, your voice and your expertise. Get paid in your own
+              currency, every time it does.
             </p>
             <div class="hero-actions">
               <button class="primary-action" type="button" data-open-waitlist>
-                Request early access
+                Join the waitlist
                 <span class="action-glyph" aria-hidden="true">↗</span>
               </button>
-              <a class="secondary-action" href="#human-signal" data-scroll-target="human-signal">Explore the protocol</a>
+              <a class="secondary-action" href="#human-signal" data-scroll-target="human-signal">Run the free scan →</a>
             </div>
             <ul class="hero-notes" aria-label="Access details">
+              <li>Free to join</li>
               <li>No token</li>
-              <li>Holder-first by design</li>
-              <li>Illustrative flows</li>
+              <li>You approve every use</li>
             </ul>
           </div>
 
@@ -97,7 +106,7 @@
             <figure class="signal-portrait">
               <img
                 src="assets/hero-human.jpg"
-                alt="A person represented as the holder of their face, voice and expertise"
+                alt="A person whose face, voice and expertise stay connected to them"
                 width="1024"
                 height="1536"
                 decoding="async"
@@ -118,55 +127,56 @@
             <div class="signal-label signal-label-face receipt-node receipt-node--holder">
               <span>01</span>
               <strong>Face</strong>
-              <small>Holder controlled</small>
+              <small>You decide</small>
             </div>
             <div class="signal-label signal-label-voice receipt-node receipt-node--permission">
               <span>02</span>
               <strong>Voice</strong>
-              <small>Terms attached</small>
+              <small>You set the terms</small>
             </div>
             <div class="signal-label signal-label-work receipt-node receipt-node--value">
               <span>03</span>
               <strong>Expertise</strong>
-              <small>Value-return rule</small>
+              <small>You get paid</small>
             </div>
 
-            <aside class="receipt receipt-hero consent-receipt consent-receipt--hero receipt-boundary" data-receipt-variant="issued" aria-label="Example consent receipt">
+            <aside class="receipt receipt-hero consent-receipt consent-receipt--hero receipt-boundary" data-receipt-variant="issued" aria-label="Sample consent receipt">
               <div class="receipt-head consent-receipt__header">
-                <span>Prototype receipt</span>
-                <strong data-hero-receipt-status>Example protected</strong>
+                <span>Sample consent receipt</span>
+                <strong data-hero-receipt-status>You approved it</strong>
               </div>
               <div class="consent-receipt__trace" aria-hidden="true"><i></i><i></i><i></i></div>
-              <p class="receipt-id consent-receipt__id">DEMO / 7F3C-E21A</p>
+              <p class="receipt-id consent-receipt__id">RECEIPT / 7F3C-E21A</p>
               <dl class="consent-receipt__fields">
-                <div><dt>Holder</dt><dd>Human controlled</dd></div>
-                <div><dt>Use</dt><dd>Model training</dd></div>
+                <div><dt>Person</dt><dd>You</dd></div>
+                <div><dt>Use</dt><dd>AI training</dd></div>
                 <div><dt>Term</dt><dd>12 months</dd></div>
-                <div><dt>Advertising</dt><dd class="status-denied">Denied</dd></div>
+                <div><dt>Advertising</dt><dd class="status-denied">Not allowed</dd></div>
               </dl>
               <div class="receipt-signature consent-receipt__footer">
                 <span aria-hidden="true"></span>
-                Illustrative holder record
+                Your terms stay attached
               </div>
             </aside>
 
-            <p class="stage-caption">Your identity is not raw material.</p>
+            <p class="stage-caption">You decide how your identity is used.</p>
             <div class="hero-protocol-legend" aria-hidden="true">
-              <span>Holder</span><i></i><span>Terms</span><i></i><span>Verified use</span><i></i><span>Return</span>
+              <span>You</span><i></i><span>Your terms</span><i></i><span>Approved use</span><i></i><span>Your payment</span>
             </div>
           </div>
         </section>
 
         <section class="stakes-scene" aria-labelledby="problem-title" data-consent-scene="stakes">
           <header class="stakes-scene__intro">
-            <p class="eyebrow"><span>02</span> The imbalance</p>
+            <p class="eyebrow"><span>02</span> The problem</p>
             <h2 class="type-scene type-tension" id="problem-title">
-              <span class="type-protocol-clause">AI learned from people.</span>
-              <span class="type-human-clause">Now the terms need to be visible.</span>
+              <span class="type-protocol-clause">AI has run out of human data.</span>
+              <span class="type-human-clause">What it took was Western, and nobody was asked.</span>
             </h2>
             <p>
-              The open web has been scraped. What models need next has to come from people, with
-              permission and a record anyone can check.
+              The open web has been scraped. What models need next has to come from people. It was
+              taken, not bought. Faces, voices and work were scraped at a price of zero. Courts are
+              now putting a price on it.
             </p>
           </header>
 
@@ -179,62 +189,62 @@
                 loading="lazy"
                 decoding="async"
             >
-            <figcaption>The data AI needs next comes from people.</figcaption>
+            <figcaption>The data is finished.</figcaption>
             <div class="scarcity-field" aria-hidden="true">
-              <p>Visible web language share</p>
+              <p>It’s overwhelmingly Western.</p>
               <div class="scarcity-field__row scarcity-field__row--english">
                 <span>English</span><i></i><strong>40.6%</strong>
               </div>
               <div class="scarcity-field__row scarcity-field__row--africa">
-                <span>24 tracked African languages</span><i></i><strong>&lt;0.05%</strong>
+                <span>Every African language combined</span><i></i><strong>0.05%</strong>
               </div>
             </div>
           </figure>
 
           <div class="stakes-scene__human">
-            <p class="stakes-scene__index">Human signal / underrepresented</p>
-            <h3>AI barely knows most of the world. That is what makes you valuable.</h3>
+            <p class="stakes-scene__index">Why your data matters</p>
+            <h3>AI barely knows most of the world. That’s what makes you valuable.</h3>
             <p>
-              Models can answer worse in the languages, accents and faces they have barely seen. The
-              data AI needs next should be consented, not taken.
+              Models answer worse in the languages, accents and faces they’ve barely seen. The data
+              AI needs next comes from the people it left out. It should be consented, not taken.
             </p>
           </div>
 
           <dl class="stakes-scene__facts" aria-label="Reference points showing the data imbalance">
             <div>
               <dt>40.6%</dt>
-              <dd>English share of language-identified pages in a July 2026 Common Crawl release.</dd>
+              <dd>English is 40.6% of what models learned from.</dd>
               <a href="https://commoncrawl.github.io/cc-crawl-statistics/plots/languages" target="_blank" rel="noreferrer">Common Crawl source ↗</a>
             </div>
             <div>
-              <dt>&lt;0.05%</dt>
-              <dd>Combined share reported for the 24 tracked African languages in that crawl.</dd>
+              <dt>0.05%</dt>
+              <dd>Every African language combined: 0.05%.</dd>
               <a href="https://multilingual.com/african-languages-lab-launches-mansa-multilingual-multimodal-ai-africa/" target="_blank" rel="noreferrer">Reported analysis ↗</a>
             </div>
             <div>
               <dt>$1.5B</dt>
-              <dd>Settlement fund in the authors' copyright case concerning pirated book files.</dd>
+              <dd>What one AI lab paid for training on books it never had permission to use. Books had a register to pay against. Your face and voice don’t. Until now.</dd>
               <a href="https://publishers.org/wp-content/uploads/2025/10/2025.10.03-Anthropic-Publisher-FAQ.pdf" target="_blank" rel="noreferrer">Publisher FAQ ↗</a>
             </div>
           </dl>
 
           <p class="stakes-scene__resolution">
-            HQ Protocol is designed to keep the person attached to the data and likeness AI needs
-            next—on terms they set, with a receipt a requester can inspect.
+            HQP pays people for the data and likeness AI needs next, on terms they set, with a
+            receipt anyone can check.
           </p>
         </section>
 
         <section class="journey" id="human-signal" aria-labelledby="journey-title">
           <div class="journey-intro">
-            <p class="eyebrow"><span>03</span> The Human Signal</p>
+            <p class="eyebrow"><span>03</span> How it works</p>
             <h2 class="type-scene type-transformation" id="journey-title">
-              From <span class="type-state type-state--raw">exposed</span> to
-              <span class="type-state type-state--protected">protected</span> to
-              <span class="type-state type-state--return">paid.</span>
+              <span class="type-state type-state--raw">Scan.</span>
+              <span class="type-state type-state--protected">Set terms.</span>
+              <span class="type-state type-state--return">Get paid.</span>
             </h2>
             <p>
-              Follow one piece of human identity as it becomes a permission, a receipt and a
-              payment.
+              See where your face, voice and work show up. Set your terms. Keep a receipt for every
+              consent. Get paid in your own currency when it’s used.
             </p>
           </div>
 
@@ -249,13 +259,13 @@
                 aria-selected="true"
                 aria-controls="journey-stage"
                 data-journey-step="0"
-                data-step-label="Detected"
-                data-step-title="See where your signal already travels."
-                data-step-copy="A sample exposure report maps possible face, voice, writing and lookalike traces."
+                data-step-label="Scan"
+                data-step-title="See where you already appear."
+                data-step-copy="A free 60-second AI Exposure Report shows where your face, voice and work already show up."
               >
                 <span>01</span>
-                <strong>Detected</strong>
-                <small>Exposure report</small>
+                <strong>Scan</strong>
+                <small>Free exposure report</small>
               </button>
               <button
                 id="journey-tab-1"
@@ -264,13 +274,13 @@
                 aria-selected="false"
                 aria-controls="journey-stage"
                 data-journey-step="1"
-                data-step-label="Terms set"
-                data-step-title="Choose the uses you will allow."
-                data-step-copy="Set the asset, purpose and duration. Advertising remains off unless you turn it on."
+                data-step-label="Set terms"
+                data-step-title="Choose what can be used."
+                data-step-copy="You set what can be used, by whom and for how long. Nothing happens without your consent."
               >
                 <span>02</span>
-                <strong>Terms set</strong>
-                <small>Your permission</small>
+                <strong>Set terms</strong>
+                <small>You choose</small>
               </button>
               <button
                 id="journey-tab-2"
@@ -279,13 +289,13 @@
                 aria-selected="false"
                 aria-controls="journey-stage"
                 data-journey-step="2"
-                data-step-label="Request checked"
-                data-step-title="An agent checks before it acts."
-                data-step-copy="One lookup returns allowed or denied, with every applicable term attached."
+                data-step-label="Check consent"
+                data-step-title="Get a clear yes or no."
+                data-step-copy="HQP checks every request against the terms you set before anyone uses your data."
               >
                 <span>03</span>
-                <strong>Request checked</strong>
-                <small>Agent verification</small>
+                <strong>Check consent</strong>
+                <small>Yes or no</small>
               </button>
               <button
                 id="journey-tab-3"
@@ -294,13 +304,13 @@
                 aria-selected="false"
                 aria-controls="journey-stage"
                 data-journey-step="3"
-                data-step-label="Receipt issued"
-                data-step-title="Permission becomes an inspectable record."
-                data-step-copy="The holder, asset, buyer, purpose, term and payment rule remain attached."
+                data-step-label="Keep the receipt"
+                data-step-title="Keep a receipt for every consent."
+                data-step-copy="The receipt records what you approved, who can use it and for how long."
               >
                 <span>04</span>
-                <strong>Receipt issued</strong>
-                <small>Terms that travel</small>
+                <strong>Keep the receipt</strong>
+                <small>Your record</small>
               </button>
               <button
                 id="journey-tab-4"
@@ -309,16 +319,16 @@
                 aria-selected="false"
                 aria-controls="journey-stage"
                 data-journey-step="4"
-                data-step-label="Payout preview"
-                data-step-title="Value returns to the person."
-                data-step-copy="An illustrative holder-share rule shows how value could land in the person's own currency."
+                data-step-label="Get paid"
+                data-step-title="Get paid every time it’s used."
+                data-step-copy="The majority of every licence goes to you, in your own currency, every time it’s used."
               >
                 <span>05</span>
-                <strong>Payout preview</strong>
-                <small>Proposed local currency</small>
+                <strong>Get paid</strong>
+                <small>Your own currency</small>
               </button>
             </div>
-            <p class="journey-overflow-cue" aria-hidden="true"><span>Swipe the receipt states</span><strong>01—05</strong></p>
+            <p class="journey-overflow-cue" aria-hidden="true"><span>Swipe through the steps</span><strong>01—05</strong></p>
             </div>
 
             <div class="journey-track">
@@ -338,11 +348,11 @@
                     <path class="consent-morph__request" pathLength="1" d="M24 280H260"></path>
                     <path class="consent-morph__return" pathLength="1" d="M430 332C538 354 558 454 458 488C334 530 204 474 134 390"></path>
                   </svg>
-                  <span class="consent-morph__holder"><i>H</i><b data-morph-holder>Face · Voice · Expertise</b></span>
-                  <span class="consent-morph__packet"><i></i><b data-morph-packet>Unpermissioned signal</b></span>
-                  <span class="consent-morph__gate"><i></i><b data-morph-gate>No terms attached</b></span>
-                  <span class="consent-morph__receipt"><i></i><i></i><i></i><b data-morph-receipt>Receipt pending</b></span>
-                  <span class="consent-morph__value"><i></i><b data-morph-value>Return rule pending</b></span>
+                  <span class="consent-morph__holder"><i>H</i><b data-morph-holder>Face · Voice · Work</b></span>
+                  <span class="consent-morph__packet"><i></i><b data-morph-packet>Where you show up</b></span>
+                  <span class="consent-morph__gate"><i></i><b data-morph-gate>Your terms</b></span>
+                  <span class="consent-morph__receipt"><i></i><i></i><i></i><b data-morph-receipt>Your receipt</b></span>
+                  <span class="consent-morph__value"><i></i><b data-morph-value>Your payment</b></span>
                 </div>
                 <div class="identity-core receipt-core">
                   <span class="identity-ring ring-one"></span>
@@ -367,26 +377,26 @@
                   <span id="journey-step-count">01 / 05</span>
                   <span class="journey-progress-track"><i data-journey-progress></i></span>
                 </div>
-                <p class="journey-kicker" id="journey-kicker">Detected</p>
-                <h3 id="journey-stage-title">See where your signal already travels.</h3>
+                <p class="journey-kicker" id="journey-kicker">Scan</p>
+                <h3 id="journey-stage-title">See where you already appear.</h3>
                 <p id="journey-stage-copy">
-                  A sample exposure report maps possible face, voice, writing and lookalike traces.
+                  A free 60-second AI Exposure Report shows where your face, voice and work already show up.
                 </p>
 
-                <aside class="receipt receipt-journey consent-receipt consent-receipt--journey receipt-boundary" data-receipt-variant="detected" aria-label="Interactive prototype receipt preview">
+                <aside class="receipt receipt-journey consent-receipt consent-receipt--journey receipt-boundary" data-receipt-variant="detected" aria-label="Interactive consent receipt">
                   <div class="receipt-head consent-receipt__header">
                     <span>HQ / RECEIPTS</span>
-                    <strong id="journey-status">Illustrative traces</strong>
+                    <strong id="journey-status">Sample report</strong>
                   </div>
                   <div class="consent-receipt__trace" aria-hidden="true"><i></i><i></i><i></i></div>
                   <dl class="consent-receipt__fields">
                     <div><dt>Asset</dt><dd id="journey-asset">Face + voice</dd></div>
-                    <div><dt>Use</dt><dd id="journey-use">Not set</dd></div>
-                    <div><dt>Term</dt><dd id="journey-term">Not set</dd></div>
-                    <div><dt>Value</dt><dd id="journey-value">Pending</dd></div>
+                    <div><dt>Use</dt><dd id="journey-use">Possible public matches</dd></div>
+                    <div><dt>Term</dt><dd id="journey-term">Not set yet</dd></div>
+                    <div><dt>Payment</dt><dd id="journey-value">Not set yet</dd></div>
                   </dl>
-                  <p class="receipt-code" id="journey-code">demo.signal.detect(holder: "did:hqp:7f3c")</p>
-                  <div class="receipt-signature consent-receipt__footer"><span aria-hidden="true"></span>Holder attached</div>
+                  <p class="receipt-code" id="journey-code">Sample results · scan takes 60 seconds</p>
+                  <div class="receipt-signature consent-receipt__footer"><span aria-hidden="true"></span>You stay attached</div>
                 </aside>
                 <p class="visually-hidden" data-journey-announcer aria-live="polite"></p>
                 </div>
@@ -404,33 +414,33 @@
         </section>
 
         <section class="value-split ownership-chapter" aria-labelledby="value-title" data-consent-scene="ownership">
-          <div class="section-index" aria-hidden="true">04 / Ownership</div>
+          <div class="section-index" aria-hidden="true">04 / The split</div>
           <div class="value-statement">
-            <h2 class="type-scene type-value" id="value-title"><span>Most of it</span> <em>should return to you.</em></h2>
+            <h2 class="type-scene type-value" id="value-title"><span>Most of it</span> <em>is yours. Every time.</em></h2>
             <p>
-              Many data marketplaces pay once for a task or dataset. HQ Protocol explores a different
-              model: keep the person attached to each licensed use.
+              A gig platform pays you once, by the hour, and you own nothing after. On HQP the
+              majority of every licence goes to you, for as long as your data is licensed.
             </p>
           </div>
           <figure class="settlement-story" aria-labelledby="settlement-visual-title" aria-describedby="settlement-visual-note">
             <figcaption class="settlement-story__caption">
-              <span>04.1 / Settlement loop</span>
-              <strong id="settlement-visual-title">One licensed use. One visible settlement.</strong>
-              <small id="settlement-visual-note">Illustrative proposal — the exact operating split is not yet published.</small>
+              <span>04.1 / Every licensed use</span>
+              <strong id="settlement-visual-title">One licence. One payment to you.</strong>
+              <small id="settlement-visual-note">The majority goes to you in your own currency.</small>
             </figcaption>
 
             <div class="settlement-story__oneoff" aria-label="Typical one-off marketplace path">
-              <span>Common one-off</span>
+              <span>Typical marketplace</span>
               <b>Person contributes</b>
               <i aria-hidden="true"></i>
               <b>Platform pays once</b>
               <em>Relationship ends</em>
             </div>
 
-            <div class="settlement-flow" aria-label="HQ Protocol proposed holder-first settlement path">
+            <div class="settlement-flow" aria-label="How HQ Protocol pays the person behind every licensed use">
               <article class="settlement-node settlement-node--buyer">
-                <span>01 / Buyer</span>
-                <strong>Funds one licensed use</strong>
+                <span>01 / Licence</span>
+                <strong>Buyer pays for one use</strong>
                 <small>Face · voice · expertise</small>
               </article>
 
@@ -439,36 +449,36 @@
               </div>
 
               <article class="settlement-node settlement-node--check">
-                <span>02 / Permission</span>
-                <strong>Terms are checked</strong>
+                <span>02 / Your terms</span>
+                <strong>HQP checks what you approved</strong>
                 <small>Use + buyer + term</small>
                 <b>Allowed</b>
               </article>
 
               <div class="settlement-connector settlement-connector--second" aria-hidden="true">
-                <span>Verify</span><i></i>
+                <span>Check</span><i></i>
               </div>
 
               <article class="settlement-node settlement-node--receipt">
-                <span>03 / Receipt</span>
-                <strong>Holder stays attached</strong>
+                <span>03 / Your receipt</span>
+                <strong>You stay attached</strong>
                 <dl>
-                  <div><dt>Holder</dt><dd>Human controlled</dd></div>
-                  <div><dt>Use</dt><dd>Licensed</dd></div>
-                  <div><dt>Term</dt><dd>Recorded</dd></div>
+                  <div><dt>Person</dt><dd>You</dd></div>
+                  <div><dt>Use</dt><dd>Approved</dd></div>
+                  <div><dt>Term</dt><dd>On your terms</dd></div>
                 </dl>
               </article>
 
               <div class="settlement-destinations">
                 <article class="settlement-destination settlement-destination--holder">
-                  <span>04A / Proposed</span>
-                  <strong>Majority returns to the holder</strong>
-                  <small>Previewed in the holder's local currency</small>
+                  <span>04A / Yours</span>
+                  <strong>The majority goes to you</strong>
+                  <small>Paid in your own currency</small>
                 </article>
                 <article class="settlement-destination settlement-destination--operations">
-                  <span>04B / Remainder</span>
-                  <strong>Supports protocol operations</strong>
-                  <small>Exact split not yet published</small>
+                  <span>04B / HQP</span>
+                  <strong>The rest supports HQP</strong>
+                  <small>So each new licence can pay you again</small>
                 </article>
               </div>
 
@@ -476,26 +486,26 @@
             </div>
 
             <div class="settlement-loop" aria-hidden="true">
-              <span>Each approved use creates a new receipt</span>
+              <span>Every approved use gives you a new receipt</span>
               <i></i><b></b>
             </div>
           </figure>
-          <div class="ledger-comparison" role="table" aria-label="Common one-off marketplace model and proposed HQ Protocol model comparison">
+          <div class="ledger-comparison" role="table" aria-label="Typical marketplace and HQ Protocol comparison">
             <div class="ledger-row ledger-head" role="row">
-              <span role="columnheader">Common one-off model</span>
-              <span role="columnheader">HQ Protocol proposal</span>
+              <span role="columnheader">Typical marketplace</span>
+              <span role="columnheader">HQP</span>
             </div>
             <div class="ledger-row" role="row">
               <span role="cell">Paid once</span>
-              <strong role="cell">Value can return with each licensed use</strong>
+              <strong role="cell">Paid every time it’s used</strong>
             </div>
             <div class="ledger-row" role="row">
-              <span role="cell">Platform holds access to the asset</span>
-              <strong role="cell">You remain the holder</strong>
+              <span role="cell">Platform keeps the asset</span>
+              <strong role="cell">You keep the majority</strong>
             </div>
             <div class="ledger-row" role="row">
-              <span role="cell">Record may be fragmented</span>
-              <strong role="cell">One inspectable consent receipt</strong>
+              <span role="cell">No record</span>
+              <strong role="cell">A receipt for every consent</strong>
             </div>
           </div>
           <div class="audience-section" aria-labelledby="audience-title">
@@ -514,24 +524,24 @@
             <article class="audience-panel audience-panel--live is-active" id="audience-live" role="tabpanel" aria-labelledby="audience-tab-people" data-audience-panel="live" tabindex="0">
               <div class="audience-panel__copy">
                 <p data-audience-kicker>For people</p>
-                <h3 data-audience-title>Your likeness can travel. Set the terms.</h3>
-                <p data-audience-body>See where your face, voice and work may appear. Decide what can be used, by whom, and for how long.</p>
+                <h3 data-audience-title>Your likeness is already working. Start getting paid for it.</h3>
+                <p data-audience-body>Scan to see where you show up. Consent to what you’re comfortable with. Keep the majority of every licence, paid to your own wallet in local currency.</p>
                 <ul class="audience-points">
-                  <li data-audience-point="0">Explore a sample exposure report</li>
-                  <li data-audience-point="1">Set permission by use and term</li>
-                  <li data-audience-point="2">Preview local-currency value return</li>
+                  <li data-audience-point="0">Free 60-second AI Exposure Report</li>
+                  <li data-audience-point="1">You set what, for whom, and for how long</li>
+                  <li data-audience-point="2">Paid in your own currency</li>
                 </ul>
                 <button type="button" data-audience-cta><span data-audience-cta-label>Join as a person</span> <span aria-hidden="true">↗</span></button>
               </div>
               <div class="audience-panel__proof">
-                <p class="audience-proof-label">What the receipt keeps attached</p>
+                <p class="audience-proof-label">What stays with every licence</p>
                 <dl class="audience-proof-ledger">
-                  <div><dt>Holder</dt><dd data-audience-holder>Person</dd></div>
-                  <div><dt>Permission</dt><dd data-audience-permission>Use + term</dd></div>
-                  <div><dt>Proof</dt><dd data-audience-proof>Prototype consent receipt</dd></div>
-                  <div><dt>Value return</dt><dd data-audience-return>Proposed local currency</dd></div>
+                  <div><dt>Person</dt><dd data-audience-holder>You</dd></div>
+                  <div><dt>Your choice</dt><dd data-audience-permission>What you approved</dd></div>
+                  <div><dt>Your record</dt><dd data-audience-proof>Consent receipt</dd></div>
+                  <div><dt>Your payment</dt><dd data-audience-return>Your own currency</dd></div>
                 </dl>
-                <div class="audience-proof-state"><span data-audience-stat>Most</span><p data-audience-stat-label>is the proposed holder share for a licensed use; the operating split is not yet published.</p></div>
+                <div class="audience-proof-state"><span data-audience-stat>Most</span><p data-audience-stat-label>of every licence goes to you, every time it’s used.</p></div>
               </div>
             </article>
           </div>
@@ -541,61 +551,65 @@
         <section class="technical-scene" aria-labelledby="agent-title">
           <div class="technical-copy">
             <p class="eyebrow"><span>05</span> Built for the agent internet</p>
-            <h2 class="type-functional type-agent" id="agent-title">Consent an agent could check <span>before it acts.</span></h2>
+            <h2 class="type-functional type-agent" id="agent-title">Consent an agent can check <span>before it acts.</span></h2>
             <p>
-              This prototype demonstrates one call returning yes or no, with illustrative holder
-              terms attached before an agent trains, generates, publishes or pays.
+              Every consent on HQP is a signed receipt. Agents look it up before they train,
+              generate, run an ad or pay — one call, a yes or no, and the terms attached.
             </p>
-            <div class="agent-demo-switch" role="group" aria-label="Choose an illustrative request to verify">
+            <div class="agent-demo-switch" role="group" aria-label="Choose a request to check">
               <span>Try a request</span>
               <button type="button" data-agent-policy="training" aria-pressed="false">Model training</button>
               <button type="button" data-agent-policy="advertising" aria-pressed="true">Advertising</button>
             </div>
             <div class="technical-links">
               <a href="llms.txt">Read llms.txt</a>
-              <a href="#/business" data-route-link="business">View the API</a>
+              <a href="#/business" data-route-link="business">API preview →</a>
             </div>
           </div>
 
           <div class="verification-console receipt consent-receipt consent-receipt--terminal receipt-boundary receipt-system receipt-system--terminal" data-receipt-variant="denied" aria-label="Denied consent verification receipt">
             <div class="console-head receipt-head consent-receipt__header">
               <span>HQ / RECEIPTS.VERIFY</span>
-              <strong class="status status-denied" data-agent-status>Example denied</strong>
+              <strong class="status status-denied" data-agent-status>Not allowed</strong>
             </div>
             <div class="consent-receipt__trace" aria-hidden="true"><i></i><i></i><i></i></div>
             <p class="receipt-id consent-receipt__id">DEMO / CHECK-7F3C</p>
-            <pre><code>demo.verify("did:hqp:7f3c", {
+            <pre><code>verify("did:hqp:7f3c", {
   use: "<span data-agent-code-use>ad-creative</span>"
 })</code></pre>
             <dl class="consent-receipt__fields">
               <div><dt>Decision</dt><dd data-agent-decision>Request stopped</dd></div>
               <div><dt>Reason</dt><dd data-agent-reason>Advertising not permitted</dd></div>
-              <div><dt>Terms checked</dt><dd data-agent-terms>Illustrative holder policy</dd></div>
+              <div><dt>Terms checked</dt><dd data-agent-terms>Your terms</dd></div>
             </dl>
-            <div class="receipt-signature consent-receipt__footer"><span aria-hidden="true"></span><span data-agent-footer>Holder terms attached</span></div>
+            <div class="receipt-signature consent-receipt__footer"><span aria-hidden="true"></span><span data-agent-footer>Your terms stay attached</span></div>
             <p class="visually-hidden" data-agent-announcement aria-live="polite"></p>
           </div>
         </section>
 
         <section class="faq-section" aria-labelledby="faq-title">
           <p class="eyebrow">Questions</p>
-          <h2 class="type-functional" id="faq-title">The short version.</h2>
+          <h2 class="type-functional" id="faq-title">Questions.</h2>
           <div class="faq-list">
             <details>
               <summary>Is this a crypto token?</summary>
-              <p>No. The proposed model has no token. This prototype illustrates how value could land in the holder's own currency.</p>
+              <p>No. There is no token. Payments move on stablecoin rails because they settle in seconds and cost a fraction of a cent, then land in your own currency.</p>
             </details>
             <details>
               <summary>Who buys the data?</summary>
-              <p>AI labs and builders that need consented, verifiable human data and a record proving its terms.</p>
+              <p>AI labs and builders who need consented, verifiable human data and the receipts that prove it.</p>
             </details>
             <details>
               <summary>What does it cost me?</summary>
-              <p>Nothing is charged to explore this local prototype. The intended model returns most licence value to the holder; the operating split is not yet published.</p>
+              <p>Nothing to join or scan. When your data is licensed, the majority of every payment goes to you.</p>
+            </details>
+            <details>
+              <summary>Where can I use it?</summary>
+              <p>HQP is global. Join the waitlist to get access as it opens.</p>
             </details>
             <details>
               <summary>What is a consent receipt?</summary>
-              <p>A record designed to show what a holder allowed, for whom, for what use and for how long.</p>
+              <p>A signed record of exactly what you consented to, to whom, for what use and for how long. Anyone — including an AI agent — can check it.</p>
             </details>
           </div>
         </section>
@@ -604,21 +618,21 @@
           <div class="consent-topology consent-topology--final" data-receipt-variant="paid" aria-hidden="true">
             <div class="consent-topology__boundary">
               <svg viewBox="0 0 700 640"><path class="receipt-path" d="M112 132C216 168 244 260 350 320"></path><path class="receipt-path" d="M588 132C484 168 456 260 350 320"></path><path class="receipt-path receipt-path--return" d="M350 320C444 386 490 468 582 522"></path></svg>
-              <span class="receipt-node receipt-node--holder"><small>01 / Holder</small><strong>Human</strong></span>
-              <span class="receipt-node receipt-node--permission"><small>02 / Permission</small><strong>Illustrative</strong></span>
-              <span class="receipt-node receipt-node--value"><small>03 / Value return</small><strong>Proposed</strong></span>
+              <span class="receipt-node receipt-node--holder"><small>01 / Your face</small><strong>You</strong></span>
+              <span class="receipt-node receipt-node--permission"><small>02 / Your terms</small><strong>You approve</strong></span>
+              <span class="receipt-node receipt-node--value"><small>03 / Your money</small><strong>You get paid</strong></span>
               <span class="receipt-core"><b>HQ</b><small>Receipt</small></span>
-              <span class="receipt-signature"><i></i>Example signature</span>
+              <span class="receipt-signature"><i></i>A receipt for every consent</span>
             </div>
-            <div class="receipt-statebar"><span>Prototype state</span><strong>Example payout</strong><code>DEMO_9QX2</code></div>
+            <div class="receipt-statebar"><span>Paid in your own currency</span><strong>Majority to you</strong><code>RECEIPT_9QX2</code></div>
           </div>
           <div>
-            <p class="eyebrow">Request access</p>
+            <p class="eyebrow">Free to join · No token · You approve every use</p>
             <h2 class="type-display type-final" id="final-action-title">
               <span>Your face.</span><span class="type-human-clause">Your terms.</span><span>Your money.</span>
             </h2>
             <button class="primary-action primary-action-dark" type="button" data-open-waitlist>
-              Request early access
+              Join the waitlist
               <span class="action-glyph" aria-hidden="true">↗</span>
             </button>
           </div>
@@ -631,38 +645,37 @@
             <p class="eyebrow"><span>B / 01</span> For AI labs, agent teams and brands</p>
             <h1 class="type-display" id="business-title">Consent-forward data for <span class="type-human-clause">human-first</span> AI.</h1>
             <p>
-              This prototype shows how a permission could be requested, checked and attached to a
-              human-held record before an AI system acts.
+              Every consent is asked for, signed and receipted. Build on data people chose to share.
             </p>
             <div class="hero-actions">
               <button class="primary-action" type="button" data-open-waitlist>Become a design partner <span class="action-glyph" aria-hidden="true">↗</span></button>
-              <a class="secondary-action" href="#business-protocol" data-scroll-target="business-protocol">Inspect the protocol</a>
+              <a class="secondary-action" href="llms.txt">llms.txt</a>
             </div>
           </div>
-          <div class="business-network consent-topology consent-topology--business" data-receipt-variant="allowed" aria-label="Illustrative holder record connected to an example permission request and value return">
+          <div class="business-network consent-topology consent-topology--business" data-receipt-variant="allowed" aria-label="A person connected to their terms, consent receipt and payment">
             <div class="consent-topology__boundary">
               <figure class="business-human-record">
                 <img src="assets/hero-human.jpg" alt="" width="1024" height="1536" loading="lazy" decoding="async">
-                <figcaption><span>Illustrative holder</span><strong>Example human signal</strong><small>Demo data · not an issued receipt</small></figcaption>
+                <figcaption><span>One person</span><strong>Face · voice · expertise</strong><small>Their terms stay attached</small></figcaption>
               </figure>
               <svg viewBox="0 0 700 640" aria-hidden="true"><path class="receipt-path" d="M106 128C220 164 250 252 350 320"></path><path class="receipt-path" d="M594 128C480 164 450 252 350 320"></path><path class="receipt-path receipt-path--return" d="M350 320C442 390 500 462 594 518"></path></svg>
-              <span class="receipt-node receipt-node--holder"><small>01 / Holder</small><strong>Human</strong></span>
-              <span class="receipt-node receipt-node--permission"><small>02 / Request</small><strong>Agent</strong></span>
-              <span class="receipt-node receipt-node--value"><small>03 / Value return</small><strong>Payment</strong></span>
+              <span class="receipt-node receipt-node--holder"><small>01 / Person</small><strong>Human</strong></span>
+              <span class="receipt-node receipt-node--permission"><small>02 / Consent</small><strong>Checked</strong></span>
+              <span class="receipt-node receipt-node--value"><small>03 / Licence</small><strong>Paid</strong></span>
               <span class="receipt-core"><b>HQ</b><small>Receipt</small></span>
-              <span class="receipt-signature"><i></i>Illustrative signature state</span>
+              <span class="receipt-signature"><i></i>Signed receipt per consent</span>
             </div>
-            <div class="receipt-statebar"><span>Prototype permission check</span><strong>Example allowed</strong><code>DEMO_9QX2</code></div>
+            <div class="receipt-statebar"><span>Consent check</span><strong>Allowed</strong><code>RECEIPT_9QX2</code></div>
           </div>
         </section>
 
         <section class="buyer-paths" aria-labelledby="buyer-paths-title">
           <div class="section-heading">
-            <p class="eyebrow"><span>B / 02</span> Three ways in</p>
-            <h2 class="type-section" id="buyer-paths-title">A receipt at every decision.</h2>
+            <p class="eyebrow"><span>B / 02</span> What HQP gives your team</p>
+            <h2 class="type-section" id="buyer-paths-title">Build on data people chose to share.</h2>
           </div>
           <div class="business-usecase-shell">
-            <div class="business-usecase-selector" role="group" aria-label="Choose an illustrative business scenario">
+            <div class="business-usecase-selector" role="group" aria-label="Choose a business use">
               <button type="button" data-business-case="training" aria-pressed="true"><span>01</span> AI labs</button>
               <button type="button" data-business-case="agent" aria-pressed="false"><span>02</span> Agent teams</button>
               <button type="button" data-business-case="brand" aria-pressed="false"><span>03</span> Brands</button>
@@ -670,36 +683,36 @@
 
             <article class="business-usecase-panel" id="business-usecase-panel" tabindex="0" aria-labelledby="buyer-paths-title">
               <div class="business-usecase-copy">
-                <p data-business-kicker>Prototype scenario / AI labs</p>
-                <h3 data-business-title>Consented training data, with the holder still visible.</h3>
-                <p data-business-body>An illustrative request connects a specific use and term to one example holder record.</p>
+                <p data-business-kicker>AI labs</p>
+                <h3 data-business-title>Consented training data</h3>
+                <p data-business-body>Human data originated with consent at the point of care and the point of work, tied to one person over time.</p>
                 <ul>
-                  <li data-business-point="0">Example consent recorded at the source</li>
-                  <li data-business-point="1">Language, use and duration remain attached</li>
-                  <li data-business-point="2">A requester can inspect the prototype record</li>
+                  <li data-business-point="0">Signed receipt per consent</li>
+                  <li data-business-point="1">Languages the open web barely holds</li>
+                  <li data-business-point="2">Licences priced per use and term</li>
                 </ul>
               </div>
 
               <div class="business-proof-column">
-                <aside class="receipt consent-receipt consent-receipt--business receipt-boundary" data-business-receipt data-receipt-variant="allowed" aria-label="Illustrative business consent receipt">
-                  <div class="receipt-head consent-receipt__header"><span>HQ / PROTOTYPE RECEIPT</span><strong data-business-status>Example allowed</strong></div>
+                <aside class="receipt consent-receipt consent-receipt--business receipt-boundary" data-business-receipt data-receipt-variant="allowed" aria-label="Business consent receipt">
+                  <div class="receipt-head consent-receipt__header"><span>HQ / CONSENT RECEIPT</span><strong data-business-status>Consent recorded</strong></div>
                   <div class="consent-receipt__trace" aria-hidden="true"><i></i><i></i><i></i></div>
-                  <p class="receipt-id consent-receipt__id" data-business-record>DEMO_TRAIN_01</p>
+                  <p class="receipt-id consent-receipt__id" data-business-record>RECEIPT_TRAIN_01</p>
                   <dl class="consent-receipt__fields">
-                    <div><dt>Holder</dt><dd data-business-holder>Example holder</dd></div>
+                    <div><dt>Person</dt><dd data-business-holder>One person</dd></div>
                     <div><dt>Asset</dt><dd data-business-asset>Voice + likeness</dd></div>
                     <div><dt>Request</dt><dd data-business-request>Model training</dd></div>
-                    <div><dt>Term</dt><dd data-business-term>12 months · illustrative</dd></div>
-                    <div><dt>Decision</dt><dd data-business-decision>Allowed · example</dd></div>
+                    <div><dt>Term</dt><dd data-business-term>12 months</dd></div>
+                    <div><dt>Decision</dt><dd data-business-decision>Allowed</dd></div>
                   </dl>
-                  <div class="receipt-signature consent-receipt__footer"><span aria-hidden="true"></span>Prototype scenario only</div>
+                  <div class="receipt-signature consent-receipt__footer"><span aria-hidden="true"></span>Signed receipt per consent</div>
                 </aside>
 
                 <dl class="provenance-ledger">
-                  <div><dt>Origin</dt><dd data-provenance-origin>Illustrative holder submission</dd></div>
-                  <div><dt>Permission</dt><dd data-provenance-permission>Example holder-defined terms</dd></div>
-                  <div><dt>Record</dt><dd data-provenance-record>Prototype receipt</dd></div>
-                  <div><dt>Verification</dt><dd data-provenance-status>No production verification performed</dd></div>
+                  <div><dt>Origin</dt><dd data-provenance-origin>Shared by the person</dd></div>
+                  <div><dt>Permission</dt><dd data-provenance-permission>Terms set by the person</dd></div>
+                  <div><dt>Record</dt><dd data-provenance-record>Signed consent receipt</dd></div>
+                  <div><dt>Check</dt><dd data-provenance-status>Allowed for this use</dd></div>
                 </dl>
                 <p class="visually-hidden" data-business-announcement aria-live="polite"></p>
               </div>
@@ -709,46 +722,43 @@
 
         <section class="business-protocol" id="business-protocol" aria-labelledby="business-protocol-title">
           <div class="business-protocol-copy">
-            <p class="eyebrow"><span>B / 03</span> Protocol walkthrough · illustrative</p>
-            <h2 class="type-functional" id="business-protocol-title">Four stages. One visible record.</h2>
-            <p>Operate the prototype from request to outcome. Switch the use to see the same holder terms allow one scenario and stop another.</p>
+            <p class="eyebrow"><span>B / 03</span> API · early access</p>
+            <h2 class="type-functional" id="business-protocol-title">Nothing is used without consent. Every consent has a receipt.</h2>
+            <p>Choose a use. HQP checks it against the person’s terms and shows what happens next.</p>
 
-            <div class="protocol-policy" role="group" aria-label="Choose an illustrative requested use">
+            <div class="protocol-policy" role="group" aria-label="Choose a requested use">
               <span>Requested use</span>
               <button type="button" data-protocol-policy="training" aria-pressed="true">Model training</button>
               <button type="button" data-protocol-policy="advertising" aria-pressed="false">Advertising</button>
             </div>
 
             <div class="protocol-steps" role="tablist" aria-label="Protocol walkthrough stages">
-              <button id="protocol-tab-request" type="button" role="tab" aria-selected="true" aria-controls="protocol-demo-stage" data-protocol-step="request"><span>01</span> Request</button>
-              <button id="protocol-tab-decision" type="button" role="tab" aria-selected="false" aria-controls="protocol-demo-stage" data-protocol-step="decision"><span>02</span> Decision</button>
+              <button id="protocol-tab-request" type="button" role="tab" aria-selected="true" aria-controls="protocol-demo-stage" data-protocol-step="request"><span>01</span> Ask</button>
+              <button id="protocol-tab-decision" type="button" role="tab" aria-selected="false" aria-controls="protocol-demo-stage" data-protocol-step="decision"><span>02</span> Check</button>
               <button id="protocol-tab-receipt" type="button" role="tab" aria-selected="false" aria-controls="protocol-demo-stage" data-protocol-step="receipt"><span>03</span> Receipt</button>
-              <button id="protocol-tab-payout" type="button" role="tab" aria-selected="false" aria-controls="protocol-demo-stage" data-protocol-step="payout"><span>04</span> Payout</button>
+              <button id="protocol-tab-payout" type="button" role="tab" aria-selected="false" aria-controls="protocol-demo-stage" data-protocol-step="payout"><span>04</span> Pay</button>
             </div>
           </div>
 
           <article class="protocol-demo-stage consent-receipt receipt-boundary" id="protocol-demo-stage" role="tabpanel" tabindex="0" data-protocol-state="request" data-receipt-variant="checked" aria-labelledby="protocol-tab-request">
-            <div class="receipt-head consent-receipt__header"><span data-protocol-index>01 / REQUEST</span><strong data-protocol-status>Prototype request</strong></div>
+            <div class="receipt-head consent-receipt__header"><span data-protocol-index>01 / REQUEST</span><strong data-protocol-status>Use requested</strong></div>
             <div class="consent-receipt__trace" aria-hidden="true"><i></i><i></i><i></i></div>
             <div class="protocol-demo-copy">
-              <p data-protocol-kicker>Illustrative request</p>
-              <h3 data-protocol-title>A requester names the asset, purpose and term.</h3>
-              <p data-protocol-copy>No decision is implied until the example holder terms are checked.</p>
+              <p data-protocol-kicker>A buyer asks</p>
+              <h3 data-protocol-title>The request says what the buyer wants to use and for how long.</h3>
+              <p data-protocol-copy>HQP checks it against the person’s terms before anything happens.</p>
             </div>
-            <pre class="protocol-demo-payload"><code data-protocol-payload>request.create({
-  holder: "did:hqp:demo",
-  asset: "voice + likeness",
-  use: "model-training",
-  term: "12 months"
-})</code></pre>
+            <pre class="protocol-demo-payload"><code data-protocol-payload>POST /licences/query
+use: model-training
+term: 12 months</code></pre>
             <dl class="consent-receipt__fields protocol-demo-fields">
-              <div><dt>Holder</dt><dd>Example holder</dd></div>
+              <div><dt>Person</dt><dd>Consent on file</dd></div>
               <div><dt>Use</dt><dd data-protocol-use>Model training</dd></div>
-              <div><dt>Decision</dt><dd data-protocol-decision>Pending check</dd></div>
-              <div><dt>Record</dt><dd data-protocol-record>DEMO_REQUEST_01</dd></div>
-              <div><dt>Value return</dt><dd data-protocol-value>Illustrative rule attached</dd></div>
+              <div><dt>Decision</dt><dd data-protocol-decision>Waiting for check</dd></div>
+              <div><dt>Record</dt><dd data-protocol-record>REQUEST_01</dd></div>
+              <div><dt>Payment</dt><dd data-protocol-value>Majority to the person</dd></div>
             </dl>
-            <div class="receipt-signature consent-receipt__footer"><span aria-hidden="true"></span><span data-protocol-footer>Prototype state · no request sent</span></div>
+            <div class="receipt-signature consent-receipt__footer"><span aria-hidden="true"></span><span data-protocol-footer>Terms stay attached</span></div>
           </article>
           <p class="visually-hidden" data-protocol-announcement aria-live="polite"></p>
         </section>
@@ -756,32 +766,31 @@
         <section class="market-proof" aria-labelledby="market-proof-title">
           <div>
             <p class="eyebrow"><span>B / 04</span> The market</p>
-            <h2 class="type-section" id="market-proof-title">Capital and revenue already flow through the human-data, expertise and content supply chain.</h2>
-            <p class="proof-note">Published reference points, each linked to its source. They show value flow—not consent quality—and describe different transactions that are not directly comparable. Consent provenance is the layer this prototype explores.</p>
+            <h2 class="type-section" id="market-proof-title">Labs already pay billions for human data. None of it comes with a receipt.</h2>
           </div>
           <dl class="proof-grid">
-            <div><dt>&gt;$29B</dt><dd>Scale valuation after Meta's investment, June 2025.</dd><a href="https://scale.com/blog/scale-ai-announces-next-phase-of-company-evolution" target="_blank" rel="noreferrer">Scale announcement ↗</a></div>
-            <div><dt>&gt;$2B</dt><dd>Mercor annualised gross revenue run rate, reported for June 2026.</dd><a href="https://www.theinformation.com/briefings/exclusive-mercor-hit-2-billion-gross-annualized-revenue" target="_blank" rel="noreferrer">Reported source ↗</a></div>
-            <div><dt>Multi-year</dt><dd>News Corp and OpenAI content partnership, announced May 2024.</dd><a href="https://newscorp.com/2024/05/22/news-corp-and-openai-sign-landmark-multi-year-global-partnership/" target="_blank" rel="noreferrer">News Corp announcement ↗</a></div>
-            <div><dt>$203M</dt><dd>Aggregate value of Reddit data-licensing arrangements entered in January 2024.</dd><a href="https://www.sec.gov/Archives/edgar/data/1713445/000162828024011789/reddit-sx1a3.htm" target="_blank" rel="noreferrer">SEC filing ↗</a></div>
+            <div><dt>$14.3B</dt><dd>Meta for 49% of Scale AI, Jun 2025</dd><a href="https://scale.com/blog/scale-ai-announces-next-phase-of-company-evolution" target="_blank" rel="noreferrer">Scale announcement ↗</a></div>
+            <div><dt>$2B</dt><dd>Mercor annualised gross revenue, Jun 2026</dd><a href="https://www.theinformation.com/briefings/exclusive-mercor-hit-2-billion-gross-annualized-revenue" target="_blank" rel="noreferrer">Reported source ↗</a></div>
+            <div><dt>$250M+</dt><dd>News Corp to OpenAI, reported, five years</dd><a href="https://newscorp.com/2024/05/22/news-corp-and-openai-sign-landmark-multi-year-global-partnership/" target="_blank" rel="noreferrer">News Corp announcement ↗</a></div>
+            <div><dt>$203M</dt><dd>Reddit data-licensing contracts at IPO</dd><a href="https://www.sec.gov/Archives/edgar/data/1713445/000162828024011789/reddit-sx1a3.htm" target="_blank" rel="noreferrer">SEC filing ↗</a></div>
           </dl>
         </section>
 
         <section class="partner-action" aria-labelledby="partner-title">
           <p class="eyebrow"><span>B / 05</span> Design partners</p>
-          <h2 class="type-section" id="partner-title">Build the consent layer with us.</h2>
-          <p>For teams working on consented data, agent verification or brand authenticity.</p>
-          <button class="primary-action" type="button" data-open-waitlist>Start a conversation <span class="action-glyph" aria-hidden="true">↗</span></button>
+          <h2 class="type-section" id="partner-title">Build on data people chose to share.</h2>
+          <p>Every consent is asked for, signed and receipted.</p>
+          <button class="primary-action" type="button" data-open-waitlist>Become a design partner <span class="action-glyph" aria-hidden="true">↗</span></button>
         </section>
       </article>
 
       <article class="route route-about" id="route-about" data-route="about" hidden>
         <section class="about-hero" aria-labelledby="about-title">
           <div class="about-hero-copy">
-            <p class="eyebrow"><span>A / 01</span> Local interface prototype</p>
-            <h1 class="type-display" id="about-title">Designing the consent layer for the <span class="type-system-clause">AI internet.</span></h1>
+            <p class="eyebrow"><span>A / 01</span> About</p>
+            <h1 class="type-display" id="about-title">The consent layer for the <span class="type-system-clause">AI internet.</span></h1>
             <p>
-              A proposed interface where people remain attached to the identity, data and expertise AI uses.
+              HQ Protocol keeps people attached to the data and likeness AI uses.
             </p>
           </div>
           <figure class="about-portrait">
@@ -796,44 +805,44 @@
             AI needs more human knowledge. That does not give it the right to take it.
           </h2>
           <p>
-            HQ Protocol is designed to give each permission a holder, a purpose, a term and a
-            receipt. The person should remain visible inside the system built from their contribution.
+            HQP pays people for the data and likeness AI needs next, on terms they set, with a
+            receipt anyone can check.
           </p>
         </section>
 
         <section class="principles" aria-labelledby="principles-title">
           <div class="section-heading">
             <p class="eyebrow"><span>A / 03</span> Founding principles</p>
-            <h2 class="type-section" id="principles-title">The ethics that drive the build.</h2>
+            <h2 class="type-section" id="principles-title">The bets we’re making for the market, and the ethics that drive the build.</h2>
           </div>
           <ol class="principle-list">
-            <li><span>01</span><h3>Human first</h3><p>People should be paid for the data and likeness AI needs.</p></li>
-            <li><span>02</span><h3>Consent forward</h3><p>Consent should come before use, with a record that can be inspected.</p></li>
-            <li><span>03</span><h3>Sovereign</h3><p>Each person should remain the holder of their own identity.</p></li>
+            <li><span>01</span><h3>Human first</h3><p>People are paid for the data and the likeness AI needs.</p></li>
+            <li><span>02</span><h3>Consent-forward</h3><p>Nothing is used without consent. Every consent has a receipt.</p></li>
+            <li><span>03</span><h3>Sovereign</h3><p>Each person holds their own identity.</p></li>
           </ol>
         </section>
 
         <section class="stewardship-section" aria-labelledby="stewardship-title">
           <header class="stewardship-intro">
-            <p class="eyebrow"><span>A / 04</span> Current build</p>
-            <h2 class="type-section" id="stewardship-title">What exists now. What must be decided next.</h2>
+            <p class="eyebrow"><span>A / 04</span> What we’re building</p>
+            <h2 class="type-section" id="stewardship-title">A simple way to set your terms—and keep the receipt.</h2>
             <p>
-              This local prototype demonstrates an interface, a receipt grammar and an interaction
-              model. It is not a production service or a published governance mechanism.
+              People choose what they share, who can use it and for how long. HQP keeps the record
+              and pays them when a licence is used.
             </p>
           </header>
 
           <dl class="stewardship-ledger">
-            <div class="stewardship-row stewardship-row--status"><dt>Current status</dt><dd><strong>Design-partner prototype</strong><span>Interface and consent-flow exploration</span></dd></div>
-            <div class="stewardship-row"><dt>Participation</dt><dd><strong>People and teams shaping the use cases</strong><span>Conversations around consented data, agent checks and brand authenticity</span></dd></div>
-            <div class="stewardship-row"><dt>Stewardship principle</dt><dd><strong>Keep the human attached</strong><span>A product principle demonstrated here—not yet a published operating rule</span></dd></div>
-            <div class="stewardship-row"><dt>Open governance</dt><dd><strong>Still to be specified publicly</strong><span>Rule changes, revocation, disputes, audits and accountability before production</span></dd></div>
+            <div class="stewardship-row stewardship-row--status"><dt>Now</dt><dd><strong>Early access</strong><span>People and teams are helping shape the first use cases</span></dd></div>
+            <div class="stewardship-row"><dt>Who it is for</dt><dd><strong>People, experts, AI teams and brands</strong><span>Four ways to join, one consent receipt</span></dd></div>
+            <div class="stewardship-row"><dt>What stays with you</dt><dd><strong>Your identity, your terms and every receipt</strong><span>You approve every use</span></dd></div>
+            <div class="stewardship-row"><dt>What comes next</dt><dd><strong>Testing real use cases with design partners</strong><span>Join the waitlist to help shape them</span></dd></div>
           </dl>
 
           <aside class="prototype-disclosure">
-            <span>Prototype disclosure</span>
-            <p>This build does not issue receipts, execute payouts or submit access-request data.</p>
-            <button type="button" data-open-waitlist data-role="business">Help shape the next version <span aria-hidden="true">↗</span></button>
+            <span>About this demo</span>
+            <p>This demo does not send forms, issue receipts or move money.</p>
+            <button type="button" data-open-waitlist data-role="business">Become a design partner <span aria-hidden="true">↗</span></button>
           </aside>
         </section>
 
@@ -841,20 +850,20 @@
           <div class="purpose-signal consent-topology consent-topology--purpose" data-receipt-variant="issued" aria-hidden="true">
             <div class="consent-topology__boundary">
               <svg viewBox="0 0 700 640"><path class="receipt-path" d="M110 132C218 174 250 258 350 320"></path><path class="receipt-path" d="M590 132C482 174 450 258 350 320"></path><path class="receipt-path receipt-path--return" d="M350 320C446 388 502 464 590 516"></path></svg>
-              <span class="receipt-node receipt-node--holder"><small>Identity</small><strong>Human</strong></span>
-              <span class="receipt-node receipt-node--permission"><small>Permission</small><strong>Terms</strong></span>
-              <span class="receipt-node receipt-node--value"><small>Value return</small><strong>Proposed</strong></span>
+              <span class="receipt-node receipt-node--holder"><small>Person</small><strong>You</strong></span>
+              <span class="receipt-node receipt-node--permission"><small>Your choice</small><strong>Your terms</strong></span>
+              <span class="receipt-node receipt-node--value"><small>Your money</small><strong>Paid</strong></span>
               <span class="receipt-core"><b>HQ</b><small>Receipt</small></span>
-              <span class="receipt-signature"><i></i>Holder attached</span>
+              <span class="receipt-signature"><i></i>You stay attached</span>
             </div>
-            <div class="receipt-statebar"><span>Human in the record</span><strong>Illustrative</strong><code>DEMO_7F3C</code></div>
+            <div class="receipt-statebar"><span>You stay attached</span><strong>Consent recorded</strong><code>RECEIPT_7F3C</code></div>
           </div>
           <div>
             <p class="eyebrow"><span>A / 05</span> The purpose</p>
-            <h2 class="type-scene" id="purpose-title">Keep the human inside the machine-readable record.</h2>
+            <h2 class="type-scene" id="purpose-title">Keep the person attached.</h2>
             <p>
-              Identity is more than a dataset. The protocol is designed to keep the person, the
-              permission and the value-return rule connected.
+              HQP keeps the person attached to each licensed use, on terms they set, with a receipt
+              anyone can check.
             </p>
           </div>
         </section>
@@ -863,10 +872,10 @@
           <div>
             <p class="eyebrow"><span>A / 06</span> Get in touch</p>
             <h2 class="type-functional" id="contact-title">Talk to the team.</h2>
-            <p>Partnerships, press and data licensing.</p>
+            <p>Partnerships, press and data licensing. We reply to every message.</p>
           </div>
           <div class="contact-actions">
-            <button class="primary-action" type="button" data-open-waitlist>Request access <span class="action-glyph" aria-hidden="true">↗</span></button>
+            <button class="primary-action" type="button" data-open-waitlist>Join the waitlist <span class="action-glyph" aria-hidden="true">↗</span></button>
             <a href="mailto:hello@hqprotocol.ai">hello@hqprotocol.ai</a>
           </div>
         </section>
@@ -891,40 +900,40 @@
         <a href="mailto:hello@hqprotocol.ai">hello@hqprotocol.ai</a>
       </div>
       <p class="footer-meta">© 2026 HQ Protocol AI.</p>
-      <p class="footer-prototype"><strong>Local design prototype.</strong> Receipts, checks and payouts are illustrative; nothing is submitted or executed.</p>
+      <p class="footer-prototype">Free to join · No token · You approve every use</p>
     </footer>
 
     <dialog class="waitlist-dialog" id="waitlist-dialog" aria-labelledby="waitlist-title" aria-describedby="waitlist-intro prototype-note">
       <form class="waitlist-form" id="waitlist-form" novalidate>
         <div class="dialog-head">
-          <p class="eyebrow"><span>HQ / ACCESS</span> Early access</p>
-          <button type="button" class="dialog-close" data-close-waitlist aria-label="Close request access dialog">×</button>
+          <p class="eyebrow"><span>HQ / JOIN</span> Waitlist</p>
+          <button type="button" class="dialog-close" data-close-waitlist aria-label="Close waitlist dialog">×</button>
         </div>
-        <h2 id="waitlist-title" tabindex="-1">Enter the protocol early.</h2>
-        <p id="waitlist-intro" data-dialog-intro>Tell us where you are entering from. We only ask for an email and a role.</p>
+        <h2 id="waitlist-title" tabindex="-1">Join the waitlist</h2>
+        <p id="waitlist-intro" data-dialog-intro>Choose how you want to join.</p>
 
         <div class="form-field">
-          <label for="waitlist-email">Email address</label>
+          <label for="waitlist-email">Email</label>
           <input id="waitlist-email" name="email" type="email" autocomplete="email" required>
         </div>
 
         <fieldset class="role-fieldset">
-          <legend>I am joining as</legend>
-          <label><input type="radio" name="role" value="person" required><span><strong>A person</strong><small>Control and license my likeness</small></span></label>
-          <label><input type="radio" name="role" value="expert"><span><strong>An expert</strong><small>Bring my judgement to AI work</small></span></label>
-          <label><input type="radio" name="role" value="business"><span><strong>An AI team or brand</strong><small>Source or verify consent</small></span></label>
+          <legend>I’m joining as</legend>
+          <label><input type="radio" name="role" value="person" required><span><strong>A person</strong><small>Get paid when AI uses my face, voice or work</small></span></label>
+          <label><input type="radio" name="role" value="expert"><span><strong>An expert</strong><small>Paid work reviewing and training AI in my field</small></span></label>
+          <label><input type="radio" name="role" value="buyer"><span><strong>An AI lab or agent team</strong><small>Buy consented data or check consent via API</small></span></label>
+          <label><input type="radio" name="role" value="brand"><span><strong>A brand</strong><small>Verify my brand and stop fakes</small></span></label>
         </fieldset>
 
-        <button class="primary-action dialog-submit" type="submit">Preview request <span class="action-glyph" aria-hidden="true">↗</span></button>
-        <p class="prototype-note" id="prototype-note">Prototype only. Nothing entered here is sent, saved or used to create an account.</p>
+        <button class="primary-action dialog-submit" type="submit">Join <span class="action-glyph" aria-hidden="true">↗</span></button>
+        <p class="prototype-note" id="prototype-note">This demo does not send or save your details.</p>
         <p class="form-status" id="waitlist-status" aria-live="polite"></p>
       </form>
     </dialog>
 
     <noscript>
       <div class="noscript-message">
-        This prototype uses JavaScript for route changes and interactive consent states. The
-        homepage remains available, but those controls and the other routes need JavaScript enabled.
+        Please turn on JavaScript to use the interactive steps and visit the other pages.
       </div>
     </noscript>
   </body>

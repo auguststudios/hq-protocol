@@ -1,27 +1,36 @@
 # HQ Protocol
 
-HQ Protocol is a local design prototype exploring a consent and value layer for human identity, likeness, voice and expertise in AI systems.
+HQ Protocol helps people decide how AI uses their face, voice and expertise — and get paid in their own currency every time it does.
 
-## Prototype status
+## For people
 
-- This build demonstrates interface, receipt and interaction concepts.
-- It is not a production service.
-- It does not issue receipts, enforce decisions, submit access-request data or execute payouts.
-- Governance, revocation, dispute handling, audit requirements and the operating value split are not yet specified in this build.
+- Scan to see where your face, voice and work already show up.
+- Set what can be used, by whom and for how long.
+- Keep a signed receipt for every consent.
+- Keep the majority of every licence, paid in your own currency.
 
-## Primary routes
+## For AI labs and agent teams
+
+- Buy human data that people chose to share.
+- Check a person’s or brand’s terms before you train, generate, publish or pay.
+- Get a signed receipt for every consent.
+
+## For brands
+
+- Verify your domain, ads and creators.
+- Sign what you publish.
+- Give shoppers a badge they can check.
+
+## Routes
 
 - Home: /#/home
-- Business: /#/business
+- For business: /#/business
 - About: /#/about
 
-## Core ideas
+## About this demo
 
-- People should be able to set explicit terms for how their identity and work may be used.
-- A permission could produce an inspectable consent receipt that keeps holder, purpose and term attached.
-- Agent and business systems could check those terms before acting.
-- A licensed use could return value to the human holder in local currency.
+This demo does not send forms, issue receipts or move money.
 
 ## Contact
 
-- Email: hello@hqprotocol.ai
+- hello@hqprotocol.ai

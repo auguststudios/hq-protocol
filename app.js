@@ -10,71 +10,71 @@
   const routeOrder = ["home", "business", "about"];
   const routeMeta = {
     home: {
-      title: "HQ Protocol — Own your likeness",
+      title: "HQ Protocol — AI learned from you. Now it pays you.",
       description:
-        "A design prototype exploring holder-defined terms, inspectable consent and human value return.",
+        "Decide how AI uses your face, voice and expertise — and get paid in your own currency every time it does.",
     },
     business: {
       title: "For business — HQ Protocol",
       description:
-        "A prototype for consent-forward human data, agent-readable terms and inspectable records.",
+        "Every consent is asked for, signed and receipted. Build on data people chose to share.",
     },
     about: {
       title: "About — HQ Protocol",
       description:
-        "The vision and current prototype for a human-held consent layer for the AI internet.",
+        "The consent layer for the AI internet.",
     },
   };
 
   const journeyStates = {
     detected: {
-      status: "Illustrative traces",
+      status: "Sample report",
       asset: "Face + voice",
-      use: "Public image, audio and text signals",
-      term: "No consent on file",
-      value: "Exposure detected",
-      request: "Scanning public sources",
-      code: 'demo.signal.detect(holder: "did:hqp:7f3c")',
+      use: "Possible public matches",
+      term: "Not set yet",
+      value: "Not set yet",
+      request: "See where you show up",
+      code: "Sample results · scan takes 60 seconds",
       index: "01 / 05",
     },
     terms: {
-      status: "Example terms",
+      status: "Your terms",
       asset: "Face + voice + expertise",
-      use: "AI training + research",
-      term: "12 months",
-      value: "Proposed holder share",
-      request: "Holder controls use",
-      code: 'demo.consent.set(use: ["training", "research"], term: "12 mo")',
+      use: "What you approve",
+      term: "You choose",
+      value: "Majority to you",
+      request: "You choose what can be used",
+      code: "Nothing is used without your consent",
       index: "02 / 05",
     },
     checked: {
-      status: "Prototype check",
+      status: "Consent checked",
       asset: "Face + voice",
-      use: "Model training",
+      use: "AI training",
       term: "12 months",
-      value: "Agent request",
-      request: "did:hqp:7f3c → verify",
-      code: 'demo.receipts.verify("did:hqp:7f3c", use: "model-training")',
+      value: "Majority to you",
+      request: "HQP checks your terms",
+      code: "Your terms say yes to this use",
       index: "03 / 05",
     },
     issued: {
-      status: "Example receipt",
+      status: "Your receipt",
       asset: "Voice",
-      use: "Model training",
+      use: "AI training",
       term: "12 months",
-      value: "Record DEMO_7F3C",
-      request: "Illustrative signature",
-      code: 'demo.receipt.preview(holder: "did:hqp:7f3c")',
+      value: "Majority to you",
+      request: "Every consent has a receipt",
+      code: "What you approved · who can use it · for how long",
       index: "04 / 05",
     },
     paid: {
-      status: "Example payout",
+      status: "Your wallet",
       asset: "Voice · isiZulu",
       use: "Voice licence · isiZulu",
       term: "Per use",
-      value: "Illustrative R 1,520",
-      request: "No payment executed",
-      code: 'demo.payout.preview(currency: "ZAR", executed: false)',
+      value: "+ R 1,520.00",
+      request: "Paid in your own currency",
+      code: "AI lab · majority to you",
       index: "05 / 05",
     },
   };
@@ -84,158 +84,158 @@
   const audienceStates = {
     people: {
       kicker: "For people",
-      title: "Your likeness can travel. Set the terms.",
+      title: "Your likeness is already working. Start getting paid for it.",
       body:
-        "See where your face, voice and work may appear. Decide what can be used, by whom, and for how long.",
+        "Scan to see where you show up. Consent to what you’re comfortable with. Keep the majority of every licence, paid to your own wallet in local currency.",
       stat: "Most",
-      statLabel: "is the proposed holder share for a licensed use; the operating split is not yet published.",
+      statLabel: "of every licence goes to you, every time it’s used.",
       points: [
-        "Explore a sample exposure report",
-        "Set permission by use and term",
-        "Preview local-currency value return",
+        "Free 60-second AI Exposure Report",
+        "You set what, for whom, and for how long",
+        "Paid in your own currency",
       ],
       cta: "Join as a person",
       role: "person",
       ctaRoute: null,
       receiptVariant: "issued",
-      holder: "Person",
-      permission: "Use + term",
-      proof: "Prototype consent receipt",
-      valueReturn: "Proposed local currency",
+      holder: "You",
+      permission: "What you approved",
+      proof: "Consent receipt",
+      valueReturn: "Your own currency",
     },
     experts: {
       kicker: "For experts",
-      title: "Human judgement should keep its author.",
+      title: "AI labs pay for human judgement. Bring yours.",
       body:
-        "Offer the knowledge AI teams need without losing attribution, terms or the record of how it was used.",
-      stat: "Credited",
-      statLabel: "work, prototype engagement records and terms kept beside each contribution.",
+        "Labs need reasoning from the people today’s training data leaves out. HQP routes paid engagements to experts and takes less than the marketplaces do.",
+      stat: "$2B",
+      statLabel: "Mercor’s annualised gross revenue, Jun 2026. Labs already pay for expert judgement.",
       points: [
-        "Preview paid review and training work",
-        "An illustrative record for each engagement",
-        "Your expertise stays connected to you",
+        "Paid engagements from AI labs",
+        "Your work stays credited to you",
+        "Consent receipt on every engagement",
       ],
       cta: "Join as an expert",
       role: "expert",
       ctaRoute: null,
       receiptVariant: "issued",
       holder: "Expert",
-      permission: "Engagement terms",
-      proof: "Prototype contribution record",
-      valueReturn: "Proposed paid work",
+      permission: "Your engagement terms",
+      proof: "Consent receipt",
+      valueReturn: "Paid work",
     },
     ai: {
-      kicker: "For AI teams",
-      title: "Human data with permission attached.",
+      kicker: "For AI labs and agent teams",
+      title: "Data a court won’t take back.",
       body:
-        "Explore how a requester could inspect holder terms before a model trains, generates or pays.",
-      stat: "One call",
-      statLabel: "demonstrates an allowed or denied response, a licence term and an inspectable record.",
+        "Sourcing risk now sits with the lab. Buy consented, verifiable human data — including languages and perspectives your models barely know — with a signed receipt per consent.",
+      stat: "0.05%",
+      statLabel: "of the web archive today’s models learned from is in any African language.",
       points: [
-        "Illustrative consent at the source",
-        "Terms an agent could check",
-        "A prototype record for a licensed use",
+        "Consented at the source, receipted per consent",
+        "Long-term, per-person data, not snapshots",
+        "Agent-checkable receipts via API",
       ],
-      cta: "Become a design partner",
-      role: "business",
-      ctaRoute: "business",
-      businessCase: "training",
+      cta: "Join as an AI team",
+      role: "buyer",
+      ctaRoute: null,
+      businessCase: null,
       receiptVariant: "allowed",
-      holder: "Human source",
-      permission: "Training terms",
-      proof: "Prototype agent check",
-      valueReturn: "Illustrative licence rule",
+      holder: "Person",
+      permission: "Use + term",
+      proof: "Signed receipt",
+      valueReturn: "Per licence",
     },
     brands: {
       kicker: "For brands",
-      title: "Make the real thing verifiable.",
+      title: "Make fake stores fail the check.",
       body:
-        "Explore a record that approved domains, creators and assets could verify against—and unauthorised copies could not.",
-      stat: "Inspectable",
-      statLabel: "prototype domain, creator and publishing records for genuine campaigns.",
+        "The rails that prove a person’s consent also prove a brand is real. Verify your domain, sign what you publish, and give shoppers a badge they can tap.",
+      stat: "30.2%",
+      statLabel: "of US scam victims say they’ll stop buying online from a brand that was impersonated. (BrandShield, 2026)",
       points: [
-        "Illustrative domain association",
-        "Prototype records for approved assets",
-        "A sample check before an ad runs",
+        "One DNS record to verify",
+        "Signed receipts on every real order",
+        "An API platforms call before an ad runs",
       ],
       cta: "Join as a brand",
-      role: "business",
-      ctaRoute: "business",
-      businessCase: "brand",
+      role: "brand",
+      ctaRoute: null,
+      businessCase: null,
       receiptVariant: "issued",
       holder: "Brand + creator",
-      permission: "Publishing scope",
-      proof: "Prototype campaign record",
-      valueReturn: "Inspectable trail",
+      permission: "What you approved",
+      proof: "Signed receipt",
+      valueReturn: "Verified brand",
     },
   };
 
   const businessCaseStates = {
     training: {
-      kicker: "Prototype scenario / AI labs",
-      title: "Consented training data, with the holder still visible.",
-      body: "An illustrative request connects a specific use and term to one example holder record.",
+      kicker: "AI labs",
+      title: "Consented training data",
+      body: "Human data originated with consent at the point of care and the point of work, tied to one person over time.",
       points: [
-        "Example consent recorded at the source",
-        "Language, use and duration remain attached",
-        "A requester can inspect the prototype record",
+        "Signed receipt per consent",
+        "Languages the open web barely holds",
+        "Licences priced per use and term",
       ],
       variant: "allowed",
-      status: "Example allowed",
-      holder: "Example holder",
+      status: "Consent recorded",
+      holder: "One person",
       asset: "Voice + likeness",
       request: "Model training",
-      term: "12 months · illustrative",
-      decision: "Allowed · example",
-      record: "DEMO_TRAIN_01",
-      origin: "Illustrative holder submission",
-      permissionEvidence: "Example holder-defined terms",
-      provenanceRecord: "Prototype receipt",
-      provenanceStatus: "No production verification performed",
+      term: "12 months",
+      decision: "Allowed",
+      record: "RECEIPT_TRAIN_01",
+      origin: "Shared by the person",
+      permissionEvidence: "Terms set by the person",
+      provenanceRecord: "Signed consent receipt",
+      provenanceStatus: "Allowed for this use",
     },
     agent: {
-      kicker: "Prototype scenario / Agent teams",
-      title: "A denied request should be as legible as an allowed one.",
-      body: "The same illustrative holder terms stop an advertising request before the example agent acts.",
+      kicker: "Agent teams",
+      title: "Consent checks in the loop",
+      body: "Let agents verify a person’s or brand’s terms before they train, generate, publish or pay.",
       points: [
-        "Purpose checked before generation",
-        "Denied reason travels with the response",
-        "The holder's approved uses remain unchanged",
+        "Machine-readable receipts",
+        "Allow / deny with terms attached",
+        "llms.txt and structured data on every page",
       ],
       variant: "denied",
-      status: "Example denied",
-      holder: "Example holder",
+      status: "Not allowed",
+      holder: "One person",
       asset: "Voice + likeness",
       request: "Advertising creative",
       term: "Not permitted",
-      decision: "Denied · example",
-      record: "DEMO_DENY_02",
-      origin: "Illustrative agent request",
-      permissionEvidence: "Example advertising restriction",
-      provenanceRecord: "Prototype denial response",
-      provenanceStatus: "No production enforcement performed",
+      decision: "Denied",
+      record: "RECEIPT_DENY_02",
+      origin: "Agent request",
+      permissionEvidence: "The person did not approve advertising",
+      provenanceRecord: "Consent check",
+      provenanceStatus: "Stopped before use",
     },
     brand: {
-      kicker: "Prototype scenario / Brands",
-      title: "Approved publishing can carry a record an unauthorised copy cannot verify against.",
-      body: "An illustrative campaign links a domain, approved creator assets and publishing scope.",
+      kicker: "Brands",
+      title: "Brand verification",
+      body: "Prove your store, ads and creators are real. A fake store cannot produce a receipt.",
       points: [
-        "Example domain and creator association",
-        "Approved asset scope remains attached",
-        "A checkable prototype publishing record",
+        "Domain verified with one DNS record",
+        "Shopify-style store app",
+        "Badge shoppers can tap",
       ],
       variant: "issued",
-      status: "Example issued",
-      holder: "Example brand + creator",
+      status: "Brand verified",
+      holder: "Brand + creator",
       asset: "Campaign likeness",
       request: "Approved publishing",
-      term: "Campaign term · illustrative",
-      decision: "Issued · example",
-      record: "DEMO_BRAND_03",
-      origin: "Illustrative brand submission",
-      permissionEvidence: "Example campaign scope",
-      provenanceRecord: "Prototype publishing receipt",
-      provenanceStatus: "No production domain check performed",
+      term: "Campaign term",
+      decision: "Verified",
+      record: "RECEIPT_BRAND_03",
+      origin: "Verified brand domain",
+      permissionEvidence: "Approved campaign scope",
+      provenanceRecord: "Signed order receipt",
+      provenanceStatus: "Ready for shoppers to check",
     },
   };
 
@@ -246,20 +246,20 @@
 
   const dialogVariants = {
     person: {
-      title: "Put your name on the permission.",
-      intro: "Request early access to the holder experience. This prototype only records your selection locally and sends nothing.",
+      title: "Join the waitlist",
+      intro: "Choose how you want to join.",
     },
     expert: {
-      title: "Bring human judgement—with terms attached.",
-      intro: "Tell us you are exploring the expert path. This prototype does not submit your email or create an account.",
+      title: "Join the waitlist",
+      intro: "Choose how you want to join.",
     },
     business: {
-      title: "Shape the consent layer with us.",
-      intro: "Request a design-partner conversation for consented data, agent checks or brand authenticity. Nothing is sent from this prototype.",
+      title: "Join the waitlist",
+      intro: "Choose how you want to join.",
     },
     general: {
-      title: "Enter the protocol early.",
-      intro: "Choose the path you want to explore. This local design prototype does not submit your information.",
+      title: "Join the waitlist",
+      intro: "Choose how you want to join.",
     },
   };
 
@@ -797,7 +797,7 @@
   function setBusinessCase(rawKey, { focus = false } = {}) {
     const key = rawKey in businessCaseStates ? rawKey : "training";
     const content = businessCaseStates[key];
-    const buttons = all("[data-business-case]");
+    const buttons = all(".business-usecase-selector [data-business-case]");
     const panel = one("#business-usecase-panel");
     const receipt = one("[data-business-receipt]");
     state.activeBusinessCase = key;
@@ -853,15 +853,15 @@
         ...base,
         index: "02 / DECISION",
         variant: allowed ? "allowed" : "denied",
-        status: allowed ? "Example allowed" : "Example denied",
-        kicker: "Illustrative decision",
-        title: allowed ? "The example terms allow this defined use." : "The example terms stop this request.",
-        copy: allowed ? "The purpose and term match the illustrative holder policy." : "Advertising is outside the illustrative holder's approved uses.",
-        decision: allowed ? "Allowed · example" : "Denied · example",
-        record: "DEMO_DECISION_02",
-        value: allowed ? "Example rule may continue" : "Not applicable",
-        footer: "Prototype comparison · no enforcement performed",
-        payload: `policy.check({\n  use: "${policy.slug}",\n  result: "${allowed ? "allowed" : "denied"}",\n  production: false\n})`,
+        status: allowed ? "Allowed" : "Not allowed",
+        kicker: "HQP checks the terms",
+        title: allowed ? "The person approved this use." : "The person did not approve this use.",
+        copy: allowed ? "The request matches the use and time the person chose." : "The person did not include advertising in their approved uses.",
+        decision: allowed ? "Allowed" : "Denied",
+        record: "CONSENT_CHECK_02",
+        value: allowed ? "Majority to the person" : "No payment",
+        footer: "The person’s terms stay attached",
+        payload: `GET /receipts/{id}\nuse: ${policy.slug}\nresult: ${allowed ? "allowed" : "denied"}`,
       };
     }
     if (step === "receipt") {
@@ -869,15 +869,15 @@
         ...base,
         index: "03 / RECEIPT",
         variant: allowed ? "issued" : "denied",
-        status: allowed ? "Example issued" : "Example denial record",
-        kicker: "Illustrative record",
-        title: allowed ? "The permitted use becomes one visible record." : "The denial remains visible and inspectable.",
-        copy: allowed ? "Holder, purpose, term and value-return rule stay attached in the demonstration." : "The reason for stopping the request remains attached in the demonstration.",
-        decision: allowed ? "Issued · example" : "Denied · example",
-        record: allowed ? "DEMO_RECEIPT_03" : "DEMO_DENIAL_03",
-        value: allowed ? "Illustrative rule attached" : "No value event",
-        footer: "Prototype record · no receipt issued",
-        payload: `record.preview({\n  id: "${allowed ? "DEMO_RECEIPT_03" : "DEMO_DENIAL_03"}",\n  state: "${allowed ? "issued" : "denied"}",\n  signature: "illustrative"\n})`,
+        status: allowed ? "Receipt ready" : "Denial recorded",
+        kicker: "Keep the receipt",
+        title: allowed ? "Every consent has a receipt." : "The receipt shows why HQP stopped the request.",
+        copy: allowed ? "It records the person, the use, the buyer, the term and the payment." : "It records the use the person did not approve.",
+        decision: allowed ? "Approved" : "Denied",
+        record: allowed ? "RECEIPT_03" : "DENIAL_03",
+        value: allowed ? "Majority to the person" : "No payment",
+        footer: "A receipt for every consent",
+        payload: `GET /receipts/{id}\nstate: ${allowed ? "issued" : "denied"}\nterms: attached`,
       };
     }
     if (step === "payout") {
@@ -885,30 +885,30 @@
         ...base,
         index: "04 / PAYOUT",
         variant: allowed ? "paid" : "denied",
-        status: allowed ? "Example instruction" : "Request stopped",
-        kicker: "Illustrative value return",
-        title: allowed ? "An example payout instruction closes the loop." : "A denied use creates no payout instruction.",
-        copy: allowed ? "The prototype shows the rule that could return value; it does not move money." : "The demonstration stops before use, receipt issuance or value return.",
-        decision: allowed ? "Allowed · example" : "Denied · example",
-        record: allowed ? "DEMO_PAYOUT_04" : "DEMO_STOPPED_04",
-        value: allowed ? "Example payout instruction" : "Not applicable",
-        footer: allowed ? "Prototype state · no payment executed" : "Prototype state · request stopped",
-        payload: `payout.preview({\n  receipt: "${allowed ? "DEMO_RECEIPT_03" : "none"}",\n  instruction: "${allowed ? "illustrative" : "not-applicable"}",\n  executed: false\n})`,
+        status: allowed ? "Payment ready" : "Request stopped",
+        kicker: "Pay the person",
+        title: allowed ? "The majority goes to the person." : "No approved use means no payment.",
+        copy: allowed ? "HQP pays them in their own currency every time the licence is used." : "HQP stops the request before anyone uses the data.",
+        decision: allowed ? "Allowed" : "Denied",
+        record: allowed ? "PAYMENT_04" : "STOPPED_04",
+        value: allowed ? "Majority to the person" : "No payment",
+        footer: allowed ? "Paid in the person’s own currency" : "The request stops here",
+        payload: `receipt: ${allowed ? "RECEIPT_03" : "none"}\npayment: ${allowed ? "majority to person" : "none"}\ncurrency: local`,
       };
     }
     return {
       ...base,
       index: "01 / REQUEST",
       variant: "checked",
-      status: "Prototype request",
-      kicker: "Illustrative request",
-      title: "A requester names the asset, purpose and term.",
-      copy: "No decision is implied until the example holder terms are checked.",
-      decision: "Pending check",
-      record: "DEMO_REQUEST_01",
-      value: "Illustrative rule attached",
-      footer: "Prototype state · no request sent",
-      payload: `request.create({\n  holder: "did:hqp:demo",\n  asset: "voice + likeness",\n  use: "${policy.slug}",\n  term: "12 months"\n})`,
+      status: "Use requested",
+      kicker: "A buyer asks",
+      title: "The request says what the buyer wants to use and for how long.",
+      copy: "HQP checks it against the person’s terms before anything happens.",
+      decision: "Waiting for check",
+      record: "REQUEST_01",
+      value: "Majority to the person",
+      footer: "The person’s terms stay attached",
+      payload: `POST /licences/query\nuse: ${policy.slug}\nterm: 12 months`,
     };
   }
 
@@ -973,9 +973,10 @@
     state.lastDialogTrigger = trigger || doc.activeElement;
 
     let requestedRole = roleSource && roleSource.dataset ? roleSource.dataset.role : "";
-    if (!requestedRole && state.route === "business") requestedRole = "business";
-    if (requestedRole === "buyer" || requestedRole === "brand") requestedRole = "business";
-    const dialogVariant = dialogVariants[requestedRole] || dialogVariants.general;
+    if (!requestedRole && state.route === "business") requestedRole = "buyer";
+    if (requestedRole === "business") requestedRole = "buyer";
+    const dialogVariantKey = requestedRole === "buyer" || requestedRole === "brand" ? "business" : requestedRole;
+    const dialogVariant = dialogVariants[dialogVariantKey] || dialogVariants.general;
     writeText("#waitlist-title", dialogVariant.title, dialog);
     writeText("[data-dialog-intro]", dialogVariant.intro, dialog);
     dialog.dataset.dialogVariant = requestedRole || "general";
@@ -1054,8 +1055,7 @@
         one("[data-form-status], .form-status, #waitlist-status", form) ||
         one("[data-form-status], .form-status, #waitlist-status", dialog);
       if (status) {
-        status.textContent =
-          "Prototype complete — nothing was sent or saved. A live version would submit this access request.";
+        status.textContent = "Ready to join. This demo did not send or save your details.";
         status.hidden = false;
         status.setAttribute("role", "status");
         status.setAttribute("aria-live", "polite");
@@ -1447,7 +1447,7 @@
     setupAudienceKeyboard(audienceTabs);
     setAudience(audienceTabs.find((tab) => tab.classList.contains("is-active"))?.dataset.audience || "people");
 
-    const businessCaseButtons = all("[data-business-case]");
+    const businessCaseButtons = all(".business-usecase-selector [data-business-case]");
     setupHorizontalKeyboard(businessCaseButtons, (button) => setBusinessCase(button.dataset.businessCase));
     setBusinessCase(businessCaseButtons.find((button) => button.getAttribute("aria-pressed") === "true")?.dataset.businessCase || "training");
 
