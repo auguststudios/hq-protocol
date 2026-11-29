@@ -554,6 +554,37 @@ main {
   margin-top: 2rem;
 }
 
+.inline-waitlist-form {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.inline-waitlist-form input {
+  width: min(20rem, 72vw);
+  min-height: 3.25rem;
+  padding: 0.75rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+}
+
+.inline-waitlist-form .form-status {
+  flex-basis: 100%;
+}
+
+.inline-waitlist-form--dark input {
+  border-bottom-color: var(--paper);
+  color: var(--paper);
+}
+
+.inline-waitlist-form--dark input::placeholder {
+  color: color-mix(in srgb, var(--paper) 72%, transparent);
+}
+
 .hero-note {
   display: flex;
   align-items: center;
@@ -3654,14 +3685,14 @@ fieldset {
   margin-bottom: 2rem;
 }
 
-.waitlist-form > h2 {
+.waitlist-form h2 {
   margin: 0;
   font-size: clamp(2.6rem, 6vw, 5.2rem);
   letter-spacing: -0.065em;
   line-height: 0.92;
 }
 
-.waitlist-form > h2 + p {
+.waitlist-form h2 + p {
   max-width: 36rem;
   color: var(--ink-soft);
 }
@@ -3678,13 +3709,54 @@ fieldset {
   font-weight: 760;
 }
 
-.form-field input {
+.form-field input,
+.form-field select {
   min-height: 3.5rem;
   padding: 0.75rem 0;
   border: 0;
   border-bottom: 1px solid var(--ink);
   border-radius: 0;
   background: transparent;
+}
+
+.language-fieldset {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 2rem 0;
+}
+
+.language-fieldset legend {
+  grid-column: 1 / -1;
+  font-size: 0.7rem;
+  font-weight: 760;
+}
+
+.language-fieldset .form-field {
+  margin-top: 0;
+}
+
+.consent-field {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-top: 2rem;
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.consent-field input {
+  margin-top: 0.2rem;
+  accent-color: var(--signal);
+}
+
+.secondary-action:is(button) {
+  border-top: 0;
+  border-right: 0;
+  border-left: 0;
+  background: transparent;
+  color: inherit;
 }
 
 .role-fieldset {
@@ -4129,6 +4201,11 @@ fieldset {
 
   .hero-actions .primary-action,
   .hero-actions .secondary-action {
+    width: 100%;
+  }
+
+  .hero-actions .inline-waitlist-form,
+  .hero-actions .inline-waitlist-form input {
     width: 100%;
   }
 
@@ -4641,6 +4718,10 @@ fieldset {
   }
 
   .role-fieldset {
+    grid-template-columns: 1fr;
+  }
+
+  .language-fieldset {
     grid-template-columns: 1fr;
   }
 

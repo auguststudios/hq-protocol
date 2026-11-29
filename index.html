@@ -18,12 +18,13 @@
     <meta name="twitter:description" content="Decide how AI uses your face, voice and expertise — and get paid every time it does.">
     <title>HQ Protocol — AI learned from you. Now it pays you.</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt">
     <link rel="preload" href="assets/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/instrument-serif-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="styles.css?v=20261127s">
+    <link rel="stylesheet" href="styles.css?v=20261129copy1">
     <link rel="stylesheet" href="award.css?v=20261127s">
     <link rel="stylesheet" href="experience.css?v=20261127t">
-    <script src="app.js?v=20261129d" defer></script>
+    <script src="app.js?v=20261129copy1" defer></script>
     <script src="award.js?v=20261127s" defer></script>
     <script src="experience.js?v=20261129c" defer></script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"HQ Protocol AI","alternateName":"HQP","url":"https://hq-protocol.vercel.app/","slogan":"AI learned from you. Now it pays you.","description":"The consent layer for the AI internet. People set terms for how AI uses their face, voice and expertise, get a signed receipt for every consent, and keep the majority of every licence in local currency.","email":"hello@hqprotocol.ai","potentialAction":{"@type":"JoinAction","name":"Join the waitlist","target":"https://hq-protocol.vercel.app/#/home"}}</script>
@@ -40,7 +41,7 @@
     <header class="site-header" data-site-header>
       <a class="brand" href="#/home" data-route-link="home" aria-label="HQ Protocol home">
         <span class="brand-mark" aria-hidden="true"></span>
-        <span class="brand-name">HQ Protocol</span>
+        <span class="brand-name">HQ PROTOCOL</span>
       </a>
 
       <nav class="desktop-nav" aria-label="Primary navigation">
@@ -52,7 +53,6 @@
       <div class="header-actions">
         <button class="text-button request-button" type="button" data-open-waitlist>
           Join waitlist
-          <span aria-hidden="true">↗</span>
         </button>
         <button
           class="mobile-menu-toggle"
@@ -71,7 +71,7 @@
         <a href="#/home" data-route-link="home"><span>01</span> How it works</a>
         <a href="#/business" data-route-link="business"><span>02</span> For business</a>
         <a href="#/about" data-route-link="about"><span>03</span> About</a>
-        <button type="button" data-open-waitlist>Join the waitlist <span aria-hidden="true">↗</span></button>
+        <button type="button" data-open-waitlist>Join the waitlist</button>
       </nav>
     </header>
 
@@ -89,11 +89,13 @@
               currency, every time it does.
             </p>
             <div class="hero-actions">
-              <button class="primary-action" type="button" data-open-waitlist>
-                Join the waitlist
-                <span class="action-glyph" aria-hidden="true">↗</span>
-              </button>
-              <a class="secondary-action" href="#human-signal" data-scroll-target="human-signal">Run the free scan →</a>
+              <form class="inline-waitlist-form" data-inline-waitlist novalidate>
+                <label class="visually-hidden" for="hero-email">Email address</label>
+                <input id="hero-email" name="email" type="email" autocomplete="email" placeholder="Your email address">
+                <button class="primary-action" type="submit">Join the waitlist</button>
+                <p class="form-status" data-inline-waitlist-status aria-live="polite"></p>
+              </form>
+              <a class="secondary-action" href="#human-signal" data-scroll-target="human-signal" data-run-sample-scan>Run the free scan →</a>
             </div>
             <ul class="hero-notes" aria-label="Access details">
               <li>Free to join</li>
@@ -243,8 +245,9 @@
               <span class="type-state type-state--return">Get paid.</span>
             </h2>
             <p>
-              See where your face, voice and work show up. Set your terms. Keep a receipt for every
-              consent. Get paid in your own currency when it’s used.
+              A free 60-second AI Exposure Report shows where you already appear. Nothing is used
+              without consent. Every consent has a receipt. The majority of every licence, in local
+              currency, every time it’s used.
             </p>
           </div>
 
@@ -260,12 +263,12 @@
                 aria-controls="journey-stage"
                 data-journey-step="0"
                 data-step-label="Scan"
-                data-step-title="See where you already appear."
-                data-step-copy="A free 60-second AI Exposure Report shows where your face, voice and work already show up."
+                data-step-title="AI Exposure Report"
+                data-step-copy="See what your report will look like: where your face, voice and work already show up in the data AI is built on."
               >
                 <span>01</span>
                 <strong>Scan</strong>
-                <small>Free exposure report</small>
+                <small>A free 60-second AI Exposure Report shows where you already appear.</small>
               </button>
               <button
                 id="journey-tab-1"
@@ -275,12 +278,12 @@
                 aria-controls="journey-stage"
                 data-journey-step="1"
                 data-step-label="Set terms"
-                data-step-title="Choose what can be used."
-                data-step-copy="You set what can be used, by whom and for how long. Nothing happens without your consent."
+                data-step-title="Set your terms."
+                data-step-copy="Nothing is used without consent. Every consent has a receipt."
               >
                 <span>02</span>
                 <strong>Set terms</strong>
-                <small>You choose</small>
+                <small>Nothing is used without consent. Every consent has a receipt.</small>
               </button>
               <button
                 id="journey-tab-2"
@@ -290,8 +293,8 @@
                 aria-controls="journey-stage"
                 data-journey-step="2"
                 data-step-label="Check consent"
-                data-step-title="Get a clear yes or no."
-                data-step-copy="HQP checks every request against the terms you set before anyone uses your data."
+                data-step-title="Consent an agent can check before it acts."
+                data-step-copy="Every consent on HQP is a signed receipt. Agents look it up before they train, generate, run an ad or pay — one call, a yes or no, and the terms attached."
               >
                 <span>03</span>
                 <strong>Check consent</strong>
@@ -305,8 +308,8 @@
                 aria-controls="journey-stage"
                 data-journey-step="3"
                 data-step-label="Keep the receipt"
-                data-step-title="Keep a receipt for every consent."
-                data-step-copy="The receipt records what you approved, who can use it and for how long."
+                data-step-title="Every consent has a receipt."
+                data-step-copy="A signed record of exactly what you consented to, to whom, for what use and for how long. Anyone — including an AI agent — can check it."
               >
                 <span>04</span>
                 <strong>Keep the receipt</strong>
@@ -320,12 +323,12 @@
                 aria-controls="journey-stage"
                 data-journey-step="4"
                 data-step-label="Get paid"
-                data-step-title="Get paid every time it’s used."
-                data-step-copy="The majority of every licence goes to you, in your own currency, every time it’s used."
+                data-step-title="Your wallet"
+                data-step-copy="The majority of every licence, in local currency, every time it’s used."
               >
                 <span>05</span>
                 <strong>Get paid</strong>
-                <small>Your own currency</small>
+                <small>The majority of every licence, in local currency, every time it’s used.</small>
               </button>
             </div>
             <p class="journey-overflow-cue" aria-hidden="true"><span>Swipe through the steps</span><strong>01—05</strong></p>
@@ -378,26 +381,31 @@
                   <span class="journey-progress-track"><i data-journey-progress></i></span>
                 </div>
                 <p class="journey-kicker" id="journey-kicker">Scan</p>
-                <h3 id="journey-stage-title">See where you already appear.</h3>
+                <h3 id="journey-stage-title">AI Exposure Report</h3>
                 <p id="journey-stage-copy">
-                  A free 60-second AI Exposure Report shows where your face, voice and work already show up.
+                  See what your report will look like: where your face, voice and work already show up in the data AI is built on.
                 </p>
 
                 <aside class="receipt receipt-journey consent-receipt consent-receipt--journey receipt-boundary" data-receipt-variant="detected" aria-label="Interactive consent receipt">
                   <div class="receipt-head consent-receipt__header">
-                    <span>HQ / RECEIPTS</span>
-                    <strong id="journey-status">Sample report</strong>
+                    <span id="journey-receipt-label">AI Exposure Report</span>
+                    <strong id="journey-status">Preview · sample data</strong>
                   </div>
                   <div class="consent-receipt__trace" aria-hidden="true"><i></i><i></i><i></i></div>
                   <dl class="consent-receipt__fields">
-                    <div><dt>Asset</dt><dd id="journey-asset">Face + voice</dd></div>
-                    <div><dt>Use</dt><dd id="journey-use">Possible public matches</dd></div>
-                    <div><dt>Term</dt><dd id="journey-term">Not set yet</dd></div>
-                    <div><dt>Payment</dt><dd id="journey-value">Not set yet</dd></div>
+                    <div><dt id="journey-label-asset">Face</dt><dd id="journey-asset">Photos and video in public image sets</dd></div>
+                    <div><dt id="journey-label-use">Voice</dt><dd id="journey-use">Recordings in public audio sets</dd></div>
+                    <div><dt id="journey-label-term">Work</dt><dd id="journey-term">Writing and expertise in web archives</dd></div>
+                    <div><dt id="journey-label-value">Lookalikes</dt><dd id="journey-value">Fake accounts and ads using you</dd></div>
                   </dl>
-                  <p class="receipt-code" id="journey-code">Sample results · scan takes 60 seconds</p>
-                  <div class="receipt-signature consent-receipt__footer"><span aria-hidden="true"></span>You stay attached</div>
+                  <p class="receipt-code" id="journey-code">Sample report · scan takes 60 seconds</p>
+                  <div class="receipt-signature consent-receipt__footer"><span aria-hidden="true"></span><span id="journey-footer">Run the sample scan to see the example results.</span></div>
                 </aside>
+                <div class="hero-actions journey-actions" data-journey-actions>
+                  <button class="primary-action" type="button" data-run-sample-scan>Run the sample scan</button>
+                  <button class="secondary-action" type="button" data-set-terms hidden>Set your terms →</button>
+                  <button class="secondary-action" type="button" data-open-report>Get my real report</button>
+                </div>
                 <p class="visually-hidden" data-journey-announcer aria-live="polite"></p>
                 </div>
               </div>
@@ -531,7 +539,10 @@
                   <li data-audience-point="1">You set what, for whom, and for how long</li>
                   <li data-audience-point="2">Paid in your own currency</li>
                 </ul>
-                <button type="button" data-audience-cta><span data-audience-cta-label>Join as a person</span> <span aria-hidden="true">↗</span></button>
+                <div class="hero-actions">
+                  <button type="button" data-audience-cta><span data-audience-cta-label>Join as a person</span></button>
+                  <a href="#/business" data-route-link="business">For business</a>
+                </div>
               </div>
               <div class="audience-panel__proof">
                 <p class="audience-proof-label">What stays with every licence</p>
@@ -631,10 +642,12 @@
             <h2 class="type-display type-final" id="final-action-title">
               <span>Your face.</span><span class="type-human-clause">Your terms.</span><span>Your money.</span>
             </h2>
-            <button class="primary-action primary-action-dark" type="button" data-open-waitlist>
-              Join the waitlist
-              <span class="action-glyph" aria-hidden="true">↗</span>
-            </button>
+            <form class="inline-waitlist-form inline-waitlist-form--dark" data-inline-waitlist novalidate>
+              <label class="visually-hidden" for="final-email">Email address</label>
+              <input id="final-email" name="email" type="email" autocomplete="email" placeholder="Your email address">
+              <button class="primary-action primary-action-dark" type="submit">Join the waitlist</button>
+              <p class="form-status" data-inline-waitlist-status aria-live="polite"></p>
+            </form>
           </div>
         </section>
       </article>
@@ -648,7 +661,7 @@
               Every consent is asked for, signed and receipted. Build on data people chose to share.
             </p>
             <div class="hero-actions">
-              <button class="primary-action" type="button" data-open-waitlist>Become a design partner <span class="action-glyph" aria-hidden="true">↗</span></button>
+              <a class="primary-action" href="mailto:hello@hqprotocol.ai?subject=Design%20partner">Become a design partner</a>
               <a class="secondary-action" href="llms.txt">llms.txt</a>
             </div>
           </div>
@@ -671,7 +684,7 @@
 
         <section class="buyer-paths" aria-labelledby="buyer-paths-title">
           <div class="section-heading">
-            <p class="eyebrow"><span>B / 02</span> What HQP gives your team</p>
+            <p class="eyebrow"><span>B / 02</span> For AI labs, agent teams and brands</p>
             <h2 class="type-section" id="buyer-paths-title">Build on data people chose to share.</h2>
           </div>
           <div class="business-usecase-shell">
@@ -723,16 +736,33 @@
         <section class="business-protocol" id="business-protocol" aria-labelledby="business-protocol-title">
           <div class="business-protocol-copy">
             <p class="eyebrow"><span>B / 03</span> API · early access</p>
-            <h2 class="type-functional" id="business-protocol-title">Nothing is used without consent. Every consent has a receipt.</h2>
-            <p>Choose a use. HQP checks it against the person’s terms and shows what happens next.</p>
+            <h2 class="type-functional" id="business-protocol-title">Three calls. Lawful by default.</h2>
+            <div class="ledger-comparison api-endpoint-table" role="table" aria-label="HQ Protocol API endpoints">
+              <div class="ledger-row ledger-head" role="row">
+                <span role="columnheader">Endpoint</span>
+                <span role="columnheader">What it does</span>
+              </div>
+              <div class="ledger-row" role="row">
+                <code role="cell">GET /receipts/{id}</code>
+                <strong role="cell">Verify a consent and its terms</strong>
+              </div>
+              <div class="ledger-row" role="row">
+                <code role="cell">POST /licences/query</code>
+                <strong role="cell">Find consented data by use, language, term</strong>
+              </div>
+              <div class="ledger-row" role="row">
+                <code role="cell">POST /brands/check</code>
+                <strong role="cell">Is this store, ad or face real?</strong>
+              </div>
+            </div>
 
             <div class="protocol-policy" role="group" aria-label="Choose a requested use">
-              <span>Requested use</span>
+              <span>Try a request</span>
               <button type="button" data-protocol-policy="training" aria-pressed="true">Model training</button>
               <button type="button" data-protocol-policy="advertising" aria-pressed="false">Advertising</button>
             </div>
 
-            <div class="protocol-steps" role="tablist" aria-label="Protocol walkthrough stages">
+            <div class="protocol-steps" role="tablist" aria-label="See how the request is checked">
               <button id="protocol-tab-request" type="button" role="tab" aria-selected="true" aria-controls="protocol-demo-stage" data-protocol-step="request"><span>01</span> Ask</button>
               <button id="protocol-tab-decision" type="button" role="tab" aria-selected="false" aria-controls="protocol-demo-stage" data-protocol-step="decision"><span>02</span> Check</button>
               <button id="protocol-tab-receipt" type="button" role="tab" aria-selected="false" aria-controls="protocol-demo-stage" data-protocol-step="receipt"><span>03</span> Receipt</button>
@@ -741,16 +771,23 @@
           </div>
 
           <article class="protocol-demo-stage consent-receipt receipt-boundary" id="protocol-demo-stage" role="tabpanel" tabindex="0" data-protocol-state="request" data-receipt-variant="checked" aria-labelledby="protocol-tab-request">
-            <div class="receipt-head consent-receipt__header"><span data-protocol-index>01 / REQUEST</span><strong data-protocol-status>Use requested</strong></div>
+            <div class="receipt-head consent-receipt__header"><span data-protocol-index>GET /v1/receipts/rcpt_9QX2</span><strong data-protocol-status>Consent receipt</strong></div>
             <div class="consent-receipt__trace" aria-hidden="true"><i></i><i></i><i></i></div>
             <div class="protocol-demo-copy">
-              <p data-protocol-kicker>A buyer asks</p>
-              <h3 data-protocol-title>The request says what the buyer wants to use and for how long.</h3>
-              <p data-protocol-copy>HQP checks it against the person’s terms before anything happens.</p>
+              <p data-protocol-kicker>GET /receipts/{id}</p>
+              <h3 data-protocol-title>Verify a consent and its terms</h3>
+              <p data-protocol-copy>Every consent is asked for, signed and receipted.</p>
             </div>
-            <pre class="protocol-demo-payload"><code data-protocol-payload>POST /licences/query
-use: model-training
-term: 12 months</code></pre>
+            <pre class="protocol-demo-payload"><code data-protocol-payload>{
+  "holder": "did:hqp:7f3c…e21a",
+  "consent": ["voice", "likeness"],
+  "language": "isiZulu",
+  "use": ["model-training"],
+  "term_months": 12,
+  "payout": "per use, majority to holder",
+  "currency": "ZAR",
+  "signature": "valid"
+}</code></pre>
             <dl class="consent-receipt__fields protocol-demo-fields">
               <div><dt>Person</dt><dd>Consent on file</dd></div>
               <div><dt>Use</dt><dd data-protocol-use>Model training</dd></div>
@@ -780,7 +817,7 @@ term: 12 months</code></pre>
           <p class="eyebrow"><span>B / 05</span> Design partners</p>
           <h2 class="type-section" id="partner-title">Build on data people chose to share.</h2>
           <p>Every consent is asked for, signed and receipted.</p>
-          <button class="primary-action" type="button" data-open-waitlist>Become a design partner <span class="action-glyph" aria-hidden="true">↗</span></button>
+          <a class="primary-action" href="mailto:hello@hqprotocol.ai?subject=Design%20partner">Become a design partner</a>
         </section>
       </article>
 
@@ -795,7 +832,7 @@ term: 12 months</code></pre>
           </div>
           <figure class="about-portrait">
             <img src="assets/about-human.jpg" alt="A human portrait representing identity held on personal terms" width="1672" height="941" loading="lazy" decoding="async">
-            <figcaption>Human first. Consent forward. Sovereign.</figcaption>
+            <figcaption>Human first. Consent-forward. Sovereign.</figcaption>
           </figure>
         </section>
 
@@ -833,16 +870,16 @@ term: 12 months</code></pre>
           </header>
 
           <dl class="stewardship-ledger">
-            <div class="stewardship-row stewardship-row--status"><dt>Now</dt><dd><strong>Early access</strong><span>People and teams are helping shape the first use cases</span></dd></div>
-            <div class="stewardship-row"><dt>Who it is for</dt><dd><strong>People, experts, AI teams and brands</strong><span>Four ways to join, one consent receipt</span></dd></div>
-            <div class="stewardship-row"><dt>What stays with you</dt><dd><strong>Your identity, your terms and every receipt</strong><span>You approve every use</span></dd></div>
-            <div class="stewardship-row"><dt>What comes next</dt><dd><strong>Testing real use cases with design partners</strong><span>Join the waitlist to help shape them</span></dd></div>
+            <div class="stewardship-row stewardship-row--status"><dt>Now</dt><dd><strong>Join the waitlist</strong><span>HQP is global. Join the waitlist to get access as it opens.</span></dd></div>
+            <div class="stewardship-row"><dt>Who it is for</dt><dd><strong>People, experts, AI teams and brands</strong><span>One protocol. Four ways in.</span></dd></div>
+            <div class="stewardship-row"><dt>What stays with you</dt><dd><strong>Each person holds their own identity.</strong><span>Nothing is used without consent. Every consent has a receipt.</span></dd></div>
+            <div class="stewardship-row"><dt>What comes next</dt><dd><strong>Paid every time it’s used</strong><span>The majority of every licence, in local currency, every time it’s used.</span></dd></div>
           </dl>
 
           <aside class="prototype-disclosure">
-            <span>About this demo</span>
-            <p>This demo does not send forms, issue receipts or move money.</p>
-            <button type="button" data-open-waitlist data-role="business">Become a design partner <span aria-hidden="true">↗</span></button>
+            <span>Free to join · No token · You approve every use</span>
+            <p>Nothing to join or scan. When your data is licensed, the majority of every payment goes to you.</p>
+            <button type="button" data-open-waitlist>Join the waitlist</button>
           </aside>
         </section>
 
@@ -875,7 +912,7 @@ term: 12 months</code></pre>
             <p>Partnerships, press and data licensing. We reply to every message.</p>
           </div>
           <div class="contact-actions">
-            <button class="primary-action" type="button" data-open-waitlist>Join the waitlist <span class="action-glyph" aria-hidden="true">↗</span></button>
+            <button class="primary-action" type="button" data-open-waitlist>Join the waitlist</button>
             <a href="mailto:hello@hqprotocol.ai">hello@hqprotocol.ai</a>
           </div>
         </section>
@@ -886,7 +923,7 @@ term: 12 months</code></pre>
       <div class="footer-brand">
         <a class="brand" href="#/home" data-route-link="home">
           <span class="brand-mark" aria-hidden="true"></span>
-          <span class="brand-name">HQ Protocol</span>
+          <span class="brand-name">HQ PROTOCOL</span>
         </a>
         <p>Consent-forward identity for the AI internet.</p>
       </div>
@@ -903,31 +940,123 @@ term: 12 months</code></pre>
       <p class="footer-prototype">Free to join · No token · You approve every use</p>
     </footer>
 
-    <dialog class="waitlist-dialog" id="waitlist-dialog" aria-labelledby="waitlist-title" aria-describedby="waitlist-intro prototype-note">
+    <dialog class="waitlist-dialog" id="waitlist-dialog" aria-labelledby="waitlist-title">
       <form class="waitlist-form" id="waitlist-form" novalidate>
-        <div class="dialog-head">
-          <p class="eyebrow"><span>HQ / JOIN</span> Waitlist</p>
-          <button type="button" class="dialog-close" data-close-waitlist aria-label="Close waitlist dialog">×</button>
+        <div data-waitlist-pending>
+          <div class="dialog-head">
+            <p class="eyebrow"><span>HQ / JOIN</span> Waitlist</p>
+            <button type="button" class="dialog-close" data-close-waitlist aria-label="Close waitlist dialog">×</button>
+          </div>
+          <h2 id="waitlist-title" tabindex="-1">Join the waitlist</h2>
+
+          <div class="form-field">
+            <label for="waitlist-email">Email</label>
+            <input id="waitlist-email" name="email" type="email" autocomplete="email">
+          </div>
+
+          <fieldset class="role-fieldset">
+            <legend>I’m joining as</legend>
+            <label><input type="radio" name="role" value="person"><span><strong>A person</strong><small>Get paid when AI uses my face, voice or work</small></span></label>
+            <label><input type="radio" name="role" value="expert"><span><strong>An expert</strong><small>Paid work reviewing and training AI in my field</small></span></label>
+            <label><input type="radio" name="role" value="buyer"><span><strong>An AI lab or agent team</strong><small>Buy consented data or check consent via API</small></span></label>
+            <label><input type="radio" name="role" value="brand"><span><strong>A brand</strong><small>Verify my brand and stop fakes</small></span></label>
+          </fieldset>
+
+          <div class="form-field">
+            <label for="waitlist-gender">Gender</label>
+            <select id="waitlist-gender" name="gender">
+              <option value="">Select…</option>
+              <option value="woman">Woman</option>
+              <option value="man">Man</option>
+              <option value="non-binary">Non-binary</option>
+              <option value="self-describe">Self-describe</option>
+              <option value="prefer-not">Prefer not to say</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="waitlist-country">Where you live</label>
+            <input id="waitlist-country" name="country" autocomplete="country-name" placeholder="Start typing your country">
+          </div>
+
+          <fieldset class="language-fieldset">
+            <legend>Your top 3 languages</legend>
+            <div class="form-field">
+              <label for="waitlist-language-1">Language 1</label>
+              <input id="waitlist-language-1" name="language1" placeholder="1. Language you speak best">
+            </div>
+            <div class="form-field">
+              <label for="waitlist-language-2">Language 2</label>
+              <input id="waitlist-language-2" name="language2" placeholder="2.">
+            </div>
+            <div class="form-field">
+              <label for="waitlist-language-3">Language 3</label>
+              <input id="waitlist-language-3" name="language3" placeholder="3.">
+            </div>
+          </fieldset>
+
+          <p class="form-status" id="waitlist-status" role="alert" aria-live="polite" hidden></p>
+          <div class="dialog-actions">
+            <button class="primary-action dialog-submit" type="submit" data-waitlist-submit>Join</button>
+            <button class="secondary-action" type="button" data-close-waitlist>Cancel</button>
+          </div>
+          <p class="prototype-note">Local preview only — nothing is sent or saved.</p>
         </div>
-        <h2 id="waitlist-title" tabindex="-1">Join the waitlist</h2>
-        <p id="waitlist-intro" data-dialog-intro>Choose how you want to join.</p>
 
-        <div class="form-field">
-          <label for="waitlist-email">Email</label>
-          <input id="waitlist-email" name="email" type="email" autocomplete="email" required>
+        <div data-waitlist-success role="status" hidden>
+          <div class="dialog-head">
+            <p class="eyebrow"><span>HQ / JOIN</span> Waitlist</p>
+            <button type="button" class="dialog-close" data-close-waitlist aria-label="Close waitlist dialog">×</button>
+          </div>
+          <h2>You’re on the list.</h2>
+          <p>Receipt <strong data-waitlist-receipt></strong> · <span data-waitlist-role-label></span> · launch updates only.</p>
+          <button class="primary-action dialog-submit" type="button" data-close-waitlist>Done</button>
+          <p class="prototype-note">Local preview only — nothing was sent or saved.</p>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="waitlist-dialog" id="report-dialog" aria-labelledby="report-title">
+      <form class="waitlist-form" id="report-form" novalidate>
+        <div data-report-pending>
+          <div class="dialog-head">
+            <p class="eyebrow"><span>HQ / SCAN</span> AI Exposure Report</p>
+            <button type="button" class="dialog-close" data-close-report aria-label="Close exposure report dialog">×</button>
+          </div>
+          <h2 id="report-title" tabindex="-1">Get your AI Exposure Report</h2>
+          <p>Tell us who to look for. We’ll email your report when scanning goes live. Free.</p>
+
+          <div class="form-field">
+            <label for="report-name">Full name</label>
+            <input id="report-name" name="name" autocomplete="name">
+          </div>
+          <div class="form-field">
+            <label for="report-email">Email</label>
+            <input id="report-email" name="email" type="email" autocomplete="email">
+          </div>
+          <div class="form-field">
+            <label for="report-handle">Social handle or website</label>
+            <input id="report-handle" name="handle" placeholder="@yourname">
+          </div>
+          <label class="consent-field"><input id="report-consent" type="checkbox"> <span>I consent to HQP using these details only to prepare my report.</span></label>
+          <p class="form-status" id="report-status" role="alert" aria-live="polite" hidden></p>
+          <div class="dialog-actions">
+            <button class="primary-action dialog-submit" type="submit" data-report-submit>Request my report</button>
+            <button class="secondary-action" type="button" data-close-report>Cancel</button>
+          </div>
+          <p class="prototype-note">Local preview only — nothing is sent or saved.</p>
         </div>
 
-        <fieldset class="role-fieldset">
-          <legend>I’m joining as</legend>
-          <label><input type="radio" name="role" value="person" required><span><strong>A person</strong><small>Get paid when AI uses my face, voice or work</small></span></label>
-          <label><input type="radio" name="role" value="expert"><span><strong>An expert</strong><small>Paid work reviewing and training AI in my field</small></span></label>
-          <label><input type="radio" name="role" value="buyer"><span><strong>An AI lab or agent team</strong><small>Buy consented data or check consent via API</small></span></label>
-          <label><input type="radio" name="role" value="brand"><span><strong>A brand</strong><small>Verify my brand and stop fakes</small></span></label>
-        </fieldset>
-
-        <button class="primary-action dialog-submit" type="submit">Join <span class="action-glyph" aria-hidden="true">↗</span></button>
-        <p class="prototype-note" id="prototype-note">This demo does not send or save your details.</p>
-        <p class="form-status" id="waitlist-status" aria-live="polite"></p>
+        <div data-report-success role="status" hidden>
+          <div class="dialog-head">
+            <p class="eyebrow"><span>HQ / SCAN</span> AI Exposure Report</p>
+            <button type="button" class="dialog-close" data-close-report aria-label="Close exposure report dialog">×</button>
+          </div>
+          <h2>Request received.</h2>
+          <p>Receipt <strong data-report-receipt></strong> · used only to prepare your report. We’ll email it when scanning goes live.</p>
+          <button class="primary-action dialog-submit" type="button" data-close-report>Done</button>
+          <p class="prototype-note">Local preview only — nothing was sent or saved.</p>
+        </div>
       </form>
     </dialog>
 

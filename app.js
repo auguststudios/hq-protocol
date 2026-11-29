@@ -28,56 +28,90 @@
 
   const journeyStates = {
     detected: {
-      status: "Sample report",
-      asset: "Face + voice",
-      use: "Possible public matches",
-      term: "Not set yet",
-      value: "Not set yet",
-      request: "See where you show up",
-      code: "Sample results · scan takes 60 seconds",
+      status: "Preview · sample data",
+      receiptLabel: "AI Exposure Report",
+      labels: ["Face", "Voice", "Work", "Lookalikes"],
+      asset: "Photos and video in public image sets",
+      use: "Recordings in public audio sets",
+      term: "Writing and expertise in web archives",
+      value: "Fake accounts and ads using you",
+      request: "See what your report will look like: where your face, voice and work already show up in the data AI is built on.",
+      code: "Thandi M. · Sample report · scan takes 60 seconds",
+      footer: "Run the sample scan to see the example results.",
       index: "01 / 05",
     },
     terms: {
-      status: "Your terms",
-      asset: "Face + voice + expertise",
-      use: "What you approve",
-      term: "You choose",
-      value: "Majority to you",
-      request: "You choose what can be used",
-      code: "Nothing is used without your consent",
+      status: "Your receipt",
+      receiptLabel: "Set terms",
+      labels: ["What you share", "What it can be used for", "For how long", "Your receipt"],
+      asset: "Face · Voice · Writing · Expertise",
+      use: "AI training · Research · Advertising",
+      term: "3 months · 12 months · 24 months",
+      value: "Updates as you choose",
+      request: "Nothing is used without consent. Every consent has a receipt.",
+      code: "You consent to face, voice and expertise for AI training and research, for 12 months. Not for advertising. You keep the majority of every licence.",
+      footer: "Nothing is used without consent. Every consent has a receipt.",
       index: "02 / 05",
     },
     checked: {
       status: "Consent checked",
-      asset: "Face + voice",
+      receiptLabel: "Consent check",
+      labels: ["Person", "Use", "Term", "Decision"],
+      asset: "Thandi M.",
       use: "AI training",
       term: "12 months",
-      value: "Majority to you",
-      request: "HQP checks your terms",
-      code: "Your terms say yes to this use",
+      value: "Allowed",
+      request: "Every consent on HQP is a signed receipt. Agents look it up before they train, generate, run an ad or pay — one call, a yes or no, and the terms attached.",
+      code: "A signed record of exactly what you consented to, to whom, for what use and for how long.",
+      footer: "Anyone — including an AI agent — can check it.",
       index: "03 / 05",
     },
     issued: {
       status: "Your receipt",
-      asset: "Voice",
-      use: "AI training",
-      term: "12 months",
-      value: "Majority to you",
-      request: "Every consent has a receipt",
-      code: "What you approved · who can use it · for how long",
+      receiptLabel: "Consent receipt",
+      labels: ["Consent", "To whom", "Use", "For how long"],
+      asset: "Face · Voice · Expertise",
+      use: "AI lab",
+      term: "AI training · Research",
+      value: "12 months",
+      request: "A signed record of exactly what you consented to, to whom, for what use and for how long. Anyone — including an AI agent — can check it.",
+      code: "You consent to face, voice and expertise for AI training and research, for 12 months. Not for advertising. You keep the majority of every licence.",
+      footer: "Every consent has a receipt.",
       index: "04 / 05",
     },
     paid: {
-      status: "Your wallet",
-      asset: "Voice · isiZulu",
-      use: "Voice licence · isiZulu",
-      term: "Per use",
-      value: "+ R 1,520.00",
-      request: "Paid in your own currency",
-      code: "AI lab · majority to you",
+      status: "Illustrative amounts",
+      receiptLabel: "Your wallet",
+      labels: ["Your wallet", "Voice licence · isiZulu speech set", "Expert review · 2 hours", "Face licence renewal"],
+      asset: "R 2,848.00",
+      use: "+ R 1,520.00 · AI lab · majority to you",
+      term: "+ R 1,040.00 · AI lab · paid in your currency",
+      value: "+ R 288.00 · Research use · month 4 of 12",
+      request: "The majority of every licence, in local currency, every time it’s used.",
+      code: "Paid in your own currency, straight to you. No bank wire fees. HQP’s rails cost a fraction of a cent.",
+      footer: "The majority of every licence, in local currency, every time it’s used.",
       index: "05 / 05",
     },
   };
+
+  const scanResultState = {
+    status: "Sample report · scan takes 60 seconds",
+    receiptLabel: "AI Exposure Report",
+    labels: ["Face", "Voice", "Lookalike accounts", "Licences you consented to"],
+    asset: "Likely matches in public image sets · 4",
+    use: "Clip found in a public audio set · 1",
+    term: "Profiles using your photos · 2",
+    value: "Consent receipts on file · 0",
+    code: "Results above are sample data. Request yours and we’ll send it when scanning goes live.",
+    footer: "None of these were licensed by you.",
+  };
+
+  const scanProgressLabels = [
+    "Image sets…",
+    "Audio sets…",
+    "Text and web archives…",
+    "Social lookalikes…",
+  ];
 
   const journeyAliases = ["detected", "terms", "checked", "issued", "paid"];
 
@@ -247,21 +281,18 @@
   const dialogVariants = {
     person: {
       title: "Join the waitlist",
-      intro: "Choose how you want to join.",
     },
     expert: {
       title: "Join the waitlist",
-      intro: "Choose how you want to join.",
     },
     business: {
       title: "Join the waitlist",
-      intro: "Choose how you want to join.",
     },
     general: {
       title: "Join the waitlist",
-      intro: "Choose how you want to join.",
     },
   };
+  const networkErrorMessage = "That didn’t go through. Check your connection and try again.";
 
   const state = {
     route: "home",
@@ -271,6 +302,8 @@
     activeProtocolStep: "request",
     activeProtocolPolicy: "training",
     lastDialogTrigger: null,
+    lastReportTrigger: null,
+    scanTimer: null,
     menuOpen: false,
     journeyObserver: null,
     journeyScrollMode: false,
@@ -488,6 +521,58 @@
     strip.scrollTo({ left: Math.max(0, left), behavior });
   }
 
+  function renderJourneyReceipt(content) {
+    const labels = content.labels || ["Asset", "Use", "Term", "Payment"];
+    writeChangedText("#journey-receipt-label", content.receiptLabel || "Consent receipt");
+    writeChangedText("#journey-status", content.status || "");
+    writeChangedText("#journey-label-asset", labels[0] || "Asset");
+    writeChangedText("#journey-label-use", labels[1] || "Use");
+    writeChangedText("#journey-label-term", labels[2] || "Term");
+    writeChangedText("#journey-label-value", labels[3] || "Payment");
+    writeChangedText("#journey-asset", content.asset || "");
+    writeChangedText("#journey-use", content.use || "");
+    writeChangedText("#journey-term", content.term || "");
+    writeChangedText("#journey-value", content.value || "");
+    writeChangedText("#journey-code", content.code || "");
+    writeChangedText("#journey-footer", content.footer || "");
+  }
+
+  function stopSampleScan() {
+    if (state.scanTimer) window.clearInterval(state.scanTimer);
+    state.scanTimer = null;
+    all("[data-run-sample-scan]").forEach((trigger) => {
+      if (trigger.tagName === "BUTTON") trigger.disabled = false;
+    });
+  }
+
+  function runSampleScan() {
+    stopSampleScan();
+    setJourney("detected", { source: "manual" });
+    const receipt = one(".consent-receipt--journey");
+    if (receipt) receipt.dataset.receiptVariant = "detected";
+    all("[data-run-sample-scan]").forEach((trigger) => {
+      if (trigger.tagName === "BUTTON") trigger.disabled = true;
+    });
+    writeChangedText("#journey-status", "Scanning public image, audio and text sets…");
+    let index = 0;
+    writeChangedText("#journey-code", scanProgressLabels[index]);
+    state.scanTimer = window.setInterval(() => {
+      index += 1;
+      if (index < scanProgressLabels.length) {
+        writeChangedText("#journey-code", scanProgressLabels[index]);
+        return;
+      }
+      stopSampleScan();
+      renderJourneyReceipt(scanResultState);
+      const setTermsAction = one("[data-set-terms]");
+      if (setTermsAction) setTermsAction.hidden = false;
+      writeText(
+        "[data-journey-announcer]",
+        "Sample report complete. None of these were licensed by you."
+      );
+    }, reducedMotion.matches ? 120 : 430);
+  }
+
   function setJourney(rawState, { focus = false, source = "program" } = {}) {
     const key = journeyKey(rawState);
     const content = journeyStates[key];
@@ -495,6 +580,7 @@
     const stage = one(".journey-stage, [data-journey-stage]");
     const previousKey = state.activeJourney;
     state.activeJourney = key;
+    if (key !== "detected") stopSampleScan();
     if (source === "manual") state.manualJourneyUntil = performance.now() + 1400;
 
     buttons.forEach((button) => {
@@ -526,12 +612,11 @@
 
     writeChangedText("[data-journey-index]", content.index);
     writeChangedText("#journey-step-count", content.index);
-    writeChangedText("#journey-status", content.status);
-    writeChangedText("#journey-asset", content.asset);
-    writeChangedText("#journey-use", content.use);
-    writeChangedText("#journey-term", content.term);
-    writeChangedText("#journey-value", content.value);
-    writeChangedText("#journey-code", content.code);
+    renderJourneyReceipt(content);
+    const journeyActions = one("[data-journey-actions]");
+    if (journeyActions) journeyActions.hidden = key !== "detected";
+    const setTermsAction = one("[data-set-terms]");
+    if (setTermsAction) setTermsAction.hidden = true;
 
     const activeButton = buttons.find(
       (button) => journeyKey(button.dataset.journeyStep) === key
@@ -898,17 +983,28 @@
     }
     return {
       ...base,
-      index: "01 / REQUEST",
-      variant: "checked",
-      status: "Use requested",
-      kicker: "A buyer asks",
-      title: "The request says what the buyer wants to use and for how long.",
-      copy: "HQP checks it against the person’s terms before anything happens.",
-      decision: "Waiting for check",
-      record: "REQUEST_01",
-      value: "Majority to the person",
-      footer: "The person’s terms stay attached",
-      payload: `POST /licences/query\nuse: ${policy.slug}\nterm: 12 months`,
+      index: "GET /v1/receipts/rcpt_9QX2",
+      variant: "issued",
+      status: "Consent receipt",
+      kicker: "GET /receipts/{id}",
+      title: "Verify a consent and its terms",
+      copy: "Every consent is asked for, signed and receipted.",
+      decision: allowed ? "Allowed" : "Not allowed",
+      record: "rcpt_9QX2",
+      value: allowed ? "Per use, majority to holder" : "No payment",
+      footer: "Signed receipt per consent",
+      payload: allowed
+        ? `{
+  "holder": "did:hqp:7f3c…e21a",
+  "consent": ["voice", "likeness"],
+  "language": "isiZulu",
+  "use": ["model-training"],
+  "term_months": 12,
+  "payout": "per use, majority to holder",
+  "currency": "ZAR",
+  "signature": "valid"
+}`
+        : `GET /receipts/{id}\nuse: ${policy.slug}\nresult: not allowed`,
     };
   }
 
@@ -967,6 +1063,13 @@
     );
   }
 
+  function syncDialogOpenState() {
+    const anyOpen = [one("#waitlist-dialog"), one("#report-dialog")].some(
+      (dialog) => dialog && (dialog.open || dialog.hasAttribute("open"))
+    );
+    doc.body.classList.toggle("dialog-open", anyOpen);
+  }
+
   function openDialog(trigger, roleSource = trigger) {
     const dialog = one("#waitlist-dialog");
     if (!dialog) return;
@@ -978,31 +1081,29 @@
     const dialogVariantKey = requestedRole === "buyer" || requestedRole === "brand" ? "business" : requestedRole;
     const dialogVariant = dialogVariants[dialogVariantKey] || dialogVariants.general;
     writeText("#waitlist-title", dialogVariant.title, dialog);
-    writeText("[data-dialog-intro]", dialogVariant.intro, dialog);
     dialog.dataset.dialogVariant = requestedRole || "general";
-    const existingStatus = one("#waitlist-status", dialog);
-    if (existingStatus) existingStatus.textContent = "";
+    const pending = one("[data-waitlist-pending]", dialog);
+    const success = one("[data-waitlist-success]", dialog);
+    if (pending) pending.hidden = false;
+    if (success) success.hidden = true;
+    const status = one("#waitlist-status", dialog);
+    if (status) {
+      status.textContent = "";
+      status.hidden = true;
+    }
     if (requestedRole) {
       const role = one(`[name="role"][value="${requestedRole}"]`, dialog);
       if (role) role.checked = true;
     }
 
     doc.body.classList.add("dialog-open");
-
     if (typeof dialog.showModal === "function") {
       if (!dialog.open) dialog.showModal();
     } else {
       dialog.setAttribute("open", "");
       dialog.classList.add("is-open");
     }
-
-    window.requestAnimationFrame(() => {
-      const title = one("#waitlist-title", dialog);
-      if (title) {
-        title.setAttribute("tabindex", "-1");
-        title.focus({ preventScroll: true });
-      }
-    });
+    window.requestAnimationFrame(() => one("#waitlist-title", dialog)?.focus({ preventScroll: true }));
   }
 
   function closeDialog() {
@@ -1012,7 +1113,7 @@
     else {
       dialog.removeAttribute("open");
       dialog.classList.remove("is-open");
-      doc.body.classList.remove("dialog-open");
+      syncDialogOpenState();
       restoreDialogFocus();
     }
   }
@@ -1029,37 +1130,202 @@
     const dialog = one("#waitlist-dialog");
     if (!dialog) return;
     dialog.addEventListener("close", () => {
-      doc.body.classList.remove("dialog-open");
+      syncDialogOpenState();
       restoreDialogFocus();
     });
-    dialog.addEventListener("cancel", () => {
-      doc.body.classList.remove("dialog-open");
-    });
+    dialog.addEventListener("cancel", () => window.requestAnimationFrame(syncDialogOpenState));
     dialog.addEventListener("click", (event) => {
       if (event.target !== dialog) return;
       const rect = dialog.getBoundingClientRect();
       const inside =
-        event.clientX >= rect.left &&
-        event.clientX <= rect.right &&
-        event.clientY >= rect.top &&
-        event.clientY <= rect.bottom;
+        event.clientX >= rect.left && event.clientX <= rect.right &&
+        event.clientY >= rect.top && event.clientY <= rect.bottom;
       if (!inside) closeDialog();
     });
 
-    const form = one("[data-waitlist-form]", dialog) || one("form", dialog);
+    const form = one("#waitlist-form", dialog);
     if (!form) return;
     form.addEventListener("submit", (event) => {
       event.preventDefault();
-      if (typeof form.reportValidity === "function" && !form.reportValidity()) return;
-      const status =
-        one("[data-form-status], .form-status, #waitlist-status", form) ||
-        one("[data-form-status], .form-status, #waitlist-status", dialog);
-      if (status) {
-        status.textContent = "Ready to join. This demo did not send or save your details.";
-        status.hidden = false;
-        status.setAttribute("role", "status");
-        status.setAttribute("aria-live", "polite");
+      const email = one("#waitlist-email", form)?.value.trim() || "";
+      const role = one('[name="role"]:checked', form)?.value || "";
+      const gender = one("#waitlist-gender", form)?.value || "";
+      const status = one("#waitlist-status", form);
+      const showError = (message, target) => {
+        if (status) {
+          status.textContent = message;
+          status.hidden = false;
+        }
+        target?.focus();
+      };
+      if (!/^\S+@\S+\.\S+$/.test(email)) {
+        showError("Enter a valid email address.", one("#waitlist-email", form));
+        return;
       }
+      if (!role) {
+        showError("Choose what you’re joining as.", one('[name="role"]', form));
+        return;
+      }
+      if (!gender) {
+        showError("Choose your gender.", one("#waitlist-gender", form));
+        return;
+      }
+      if (navigator.onLine === false) {
+        showError(networkErrorMessage, one("[data-waitlist-submit]", form));
+        return;
+      }
+
+      const submit = one("[data-waitlist-submit]", form);
+      if (submit) {
+        submit.disabled = true;
+        submit.textContent = "Sending…";
+      }
+      window.setTimeout(() => {
+        const roleLabels = { person: "Person", expert: "Expert", buyer: "AI lab or agent team", brand: "Brand" };
+        const receipt = `HQP-${Date.now().toString(36).toUpperCase().slice(-5)}${Math.random().toString(36).slice(2, 5).toUpperCase()}`;
+        writeText("[data-waitlist-receipt]", receipt, form);
+        writeText("[data-waitlist-role-label]", roleLabels[role] || role, form);
+        const pending = one("[data-waitlist-pending]", form);
+        const success = one("[data-waitlist-success]", form);
+        if (pending) pending.hidden = true;
+        if (success) success.hidden = false;
+        if (submit) {
+          submit.disabled = false;
+          submit.textContent = "Join";
+        }
+      }, reducedMotion.matches ? 0 : 180);
+    });
+  }
+
+  function setupInlineWaitlistForms() {
+    all("[data-inline-waitlist]").forEach((form) => {
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const emailField = one('input[type="email"]', form);
+        const email = emailField?.value.trim() || "";
+        const status = one("[data-inline-waitlist-status]", form);
+        if (!/^\S+@\S+\.\S+$/.test(email)) {
+          if (status) {
+            status.textContent = "Enter a valid email address.";
+            status.hidden = false;
+          }
+          emailField?.focus();
+          return;
+        }
+        if (status) {
+          status.textContent = "";
+          status.hidden = true;
+        }
+        const waitlistEmail = one("#waitlist-email");
+        if (waitlistEmail) waitlistEmail.value = email;
+        openDialog(form, form);
+      });
+    });
+  }
+
+  function openReportDialog(trigger) {
+    const dialog = one("#report-dialog");
+    if (!dialog) return;
+    state.lastReportTrigger = trigger || doc.activeElement;
+    const pending = one("[data-report-pending]", dialog);
+    const success = one("[data-report-success]", dialog);
+    const status = one("#report-status", dialog);
+    if (pending) pending.hidden = false;
+    if (success) success.hidden = true;
+    if (status) {
+      status.textContent = "";
+      status.hidden = true;
+    }
+    const reportEmail = one("#report-email", dialog);
+    const knownEmail = one("#waitlist-email")?.value.trim() || one('[data-inline-waitlist] input[type="email"]')?.value.trim() || "";
+    if (reportEmail && knownEmail && !reportEmail.value) reportEmail.value = knownEmail;
+    doc.body.classList.add("dialog-open");
+    if (typeof dialog.showModal === "function") {
+      if (!dialog.open) dialog.showModal();
+    } else {
+      dialog.setAttribute("open", "");
+      dialog.classList.add("is-open");
+    }
+    window.requestAnimationFrame(() => one("#report-title", dialog)?.focus({ preventScroll: true }));
+  }
+
+  function closeReportDialog() {
+    const dialog = one("#report-dialog");
+    if (!dialog) return;
+    if (typeof dialog.close === "function" && dialog.open) dialog.close();
+    else {
+      dialog.removeAttribute("open");
+      dialog.classList.remove("is-open");
+      syncDialogOpenState();
+      const trigger = state.lastReportTrigger;
+      state.lastReportTrigger = null;
+      trigger?.focus?.({ preventScroll: true });
+    }
+  }
+
+  function setupReportDialog() {
+    const dialog = one("#report-dialog");
+    const form = one("#report-form", dialog || doc);
+    if (!dialog || !form) return;
+    dialog.addEventListener("close", () => {
+      syncDialogOpenState();
+      const trigger = state.lastReportTrigger;
+      state.lastReportTrigger = null;
+      if (trigger && doc.contains(trigger)) trigger.focus?.({ preventScroll: true });
+    });
+    dialog.addEventListener("cancel", () => window.requestAnimationFrame(syncDialogOpenState));
+    dialog.addEventListener("click", (event) => {
+      if (event.target !== dialog) return;
+      const rect = dialog.getBoundingClientRect();
+      const inside = event.clientX >= rect.left && event.clientX <= rect.right && event.clientY >= rect.top && event.clientY <= rect.bottom;
+      if (!inside) closeReportDialog();
+    });
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const name = one("#report-name", form)?.value.trim() || "";
+      const email = one("#report-email", form)?.value.trim() || "";
+      const consent = Boolean(one("#report-consent", form)?.checked);
+      const status = one("#report-status", form);
+      const showError = (message, target) => {
+        if (status) {
+          status.textContent = message;
+          status.hidden = false;
+        }
+        target?.focus();
+      };
+      if (!name) {
+        showError("Enter your full name.", one("#report-name", form));
+        return;
+      }
+      if (!/^\S+@\S+\.\S+$/.test(email)) {
+        showError("Enter a valid email address.", one("#report-email", form));
+        return;
+      }
+      if (!consent) {
+        showError("Tick the consent box so we can prepare your report.", one("#report-consent", form));
+        return;
+      }
+      if (navigator.onLine === false) {
+        showError(networkErrorMessage, one("[data-report-submit]", form));
+        return;
+      }
+      const submit = one("[data-report-submit]", form);
+      if (submit) {
+        submit.disabled = true;
+        submit.textContent = "Sending…";
+      }
+      window.setTimeout(() => {
+        const receipt = `HQP-R${Date.now().toString(36).toUpperCase().slice(-5)}${Math.random().toString(36).slice(2, 4).toUpperCase()}`;
+        writeText("[data-report-receipt]", receipt, form);
+        const pending = one("[data-report-pending]", form);
+        const success = one("[data-report-success]", form);
+        if (pending) pending.hidden = true;
+        if (success) success.hidden = false;
+        if (submit) {
+          submit.disabled = false;
+          submit.textContent = "Request my report";
+        }
+      }, reducedMotion.matches ? 0 : 180);
     });
   }
 
@@ -1261,6 +1527,28 @@
         }
       }
 
+      const scanTrigger = event.target.closest("[data-run-sample-scan]");
+      if (scanTrigger) {
+        event.preventDefault();
+        const target = one("#human-signal");
+        if (target) {
+          target.scrollIntoView({
+            block: "start",
+            behavior: reducedMotion.matches ? "auto" : "smooth",
+          });
+        }
+        runSampleScan();
+        return;
+      }
+
+      const termsTrigger = event.target.closest("[data-set-terms]");
+      if (termsTrigger) {
+        event.preventDefault();
+        setJourney("terms", { source: "manual" });
+        if (!journeyUsesManualControl()) scrollToJourneyMarker("terms");
+        return;
+      }
+
       const scrollTrigger = event.target.closest("[data-scroll-target]");
       if (scrollTrigger) {
         const target = doc.getElementById(scrollTrigger.dataset.scrollTarget);
@@ -1305,6 +1593,20 @@
           : openTrigger;
         if (menuWasOpen) setMenu(false);
         openDialog(returnTarget, openTrigger);
+        return;
+      }
+
+      const reportTrigger = event.target.closest("[data-open-report]");
+      if (reportTrigger) {
+        event.preventDefault();
+        openReportDialog(reportTrigger);
+        return;
+      }
+
+      const reportClose = event.target.closest("[data-close-report]");
+      if (reportClose) {
+        event.preventDefault();
+        closeReportDialog();
         return;
       }
 
@@ -1433,6 +1735,8 @@
   function init() {
     bindEvents();
     setupDialog();
+    setupInlineWaitlistForms();
+    setupReportDialog();
     setupFaq();
     setupSignalPointer();
     setupReveals();
