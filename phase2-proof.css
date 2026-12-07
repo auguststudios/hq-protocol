@@ -1,0 +1,1033 @@
+/*
+ * Phase 2 proof scenes
+ *
+ * Production-only visual recomposition for Home 04 (value return) and
+ * Home 05 (agent check). The HTML, copy, controls, ARIA and JavaScript hooks
+ * remain owned by index.html, app.js, award.js and experience.js.
+ */
+
+html.experience-v3.story-v2 {
+  --proof2-line: var(--p0-line);
+  --proof2-line-dark: color-mix(in srgb, var(--p0-paper) 22%, transparent);
+  --proof2-signal-soft: var(--p0-glow-soft);
+  --proof2-ease: var(--p0-ease-out);
+}
+
+/* --------------------------------------------------------------------------
+   HOME 04 / VALUE RETURN
+
+   One paid use crosses one terms gate, becomes one durable receipt and then
+   resolves into a dominant holder return plus a quieter HQP branch.
+   -------------------------------------------------------------------------- */
+
+html.experience-v3.story-v2 .ownership-chapter {
+  overflow-x: clip;
+}
+
+html.experience-v3.story-v2 .ownership-chapter > .settlement-story {
+  container-type: inline-size;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid var(--ink);
+  background: var(--paper-bright);
+  box-shadow:
+    .85rem .85rem 0 color-mix(in srgb, var(--signal) 10%, transparent),
+    0 2rem 5rem color-mix(in srgb, var(--ink) 9%, transparent);
+}
+
+html.experience-v3.story-v2 .ownership-chapter > .settlement-story :is(
+  .settlement-story__caption,
+  .settlement-story__oneoff,
+  .settlement-flow,
+  .settlement-loop
+) {
+  position: relative;
+  z-index: 1;
+}
+
+html.experience-v3.story-v2 .ownership-chapter > .settlement-story :is(
+  .settlement-story__caption span,
+  .settlement-story__caption small,
+  .settlement-story__oneoff,
+  .settlement-node span,
+  .settlement-node small,
+  .settlement-node--check b,
+  .settlement-node--receipt dl,
+  .settlement-destination span,
+  .settlement-destination small,
+  .settlement-connector,
+  .settlement-loop
+) {
+  font-size: max(.75rem, 12px);
+  line-height: 1.35;
+}
+
+html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-story__caption {
+  grid-template-columns: minmax(9.5rem, .45fr) minmax(20rem, 1.2fr) minmax(17rem, .85fr);
+  gap: clamp(1rem, 2vw, 2rem);
+  min-height: 6rem;
+  padding: 1rem clamp(1rem, 2.2vw, 2.25rem);
+  background: var(--ink);
+}
+
+html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-story__caption strong {
+  max-width: 22ch;
+  font-size: clamp(1.45rem, 2vw, 2.25rem);
+  line-height: .98;
+  text-wrap: balance;
+}
+
+html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-story__oneoff {
+  grid-template-columns: auto minmax(9rem, auto) minmax(4rem, 1fr) minmax(9rem, auto) auto;
+  gap: clamp(.75rem, 1.5vw, 1.4rem);
+  min-height: 4.2rem;
+  padding: .8rem clamp(1rem, 2.2vw, 2.25rem);
+  background: color-mix(in srgb, var(--paper) 72%, var(--paper-bright));
+}
+
+html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-story__oneoff i {
+  position: relative;
+  overflow: visible;
+  height: 1px;
+  background: color-mix(in srgb, var(--ink) 32%, transparent);
+}
+
+html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-story__oneoff i::after {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: .55rem;
+  aspect-ratio: 1;
+  border: 1px solid var(--ink);
+  background: var(--paper-bright);
+  content: "";
+  transform: translate(50%, -50%) rotate(45deg);
+}
+
+html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-story__oneoff em {
+  position: relative;
+  white-space: nowrap;
+}
+
+html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-story__oneoff em::before {
+  position: absolute;
+  top: 50%;
+  left: -.65rem;
+  width: 2px;
+  height: 1.3rem;
+  background: var(--signal);
+  content: "";
+  transform: translateY(-50%) rotate(28deg);
+}
+
+html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-flow {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  min-height: clamp(25rem, 43svh, 31rem);
+  grid-template-columns:
+    minmax(10.5rem, .9fr)
+    minmax(3.5rem, .28fr)
+    minmax(12rem, 1fr)
+    minmax(3.5rem, .28fr)
+    minmax(13rem, 1.16fr)
+    minmax(18rem, 1.55fr);
+  overflow: hidden;
+  background-color: var(--paper-bright);
+  background-image:
+    linear-gradient(90deg, color-mix(in srgb, var(--ink) 5%, transparent) 1px, transparent 1px),
+    linear-gradient(color-mix(in srgb, var(--ink) 5%, transparent) 1px, transparent 1px);
+  background-size: 8.333% 100%, 100% 25%;
+}
+
+html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-flow::before {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  right: 22%;
+  left: 7%;
+  height: 2px;
+  background: var(--signal);
+  box-shadow: 0 0 1rem color-mix(in srgb, var(--signal) 20%, transparent);
+  content: "";
+  transform: scaleX(1);
+  transform-origin: left center;
+  transition: none;
+}
+
+html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-node,
+html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-destination {
+  min-width: 0;
+}
+
+html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-node {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  align-content: center;
+  gap: .9rem;
+  padding: clamp(1.15rem, 2.1vw, 2.25rem);
+  border-right: 1px solid var(--ink);
+  background: color-mix(in srgb, var(--paper-bright) 96%, transparent);
+}
+
+html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-node > strong,
+html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-destination > strong {
+  max-width: 12ch;
+  font-size: clamp(1.35rem, 2vw, 2.45rem);
+  line-height: .98;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-node--buyer {
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-node--buyer::before {
+  position: absolute;
+  right: -4rem;
+  bottom: -4.8rem;
+  width: 10.5rem;
+  aspect-ratio: 1;
+  border: 1px solid color-mix(in srgb, var(--signal) 58%, transparent);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 2.4rem color-mix(in srgb, var(--signal) 7%, transparent),
+    0 0 0 4.8rem color-mix(in srgb, var(--signal) 4%, transparent);
+  content: "";
+}
+
+html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-node > :is(span, strong, small, dl, b) {
+  position: relative;
+  z-index: 2;
+}
+
+html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-node--check b {
+  min-height: 2rem;
+  align-content: center;
+  padding: .4rem .55rem;
+}
+
+html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-node--receipt {
+  overflow: hidden;
+  background-color: var(--paper-bright);
+  background-size: 33.333% 100%, 100% 25%, auto;
+  box-shadow: inset .28rem 0 0 var(--signal);
+}
+
+html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-node--receipt dl {
+  gap: .5rem;
+  margin-top: .25rem;
+}
+
+html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-node--receipt dl div {
+  min-width: 0;
+  gap: .65rem;
+  padding-top: .45rem;
+}
+
+html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-node--receipt :is(dt, dd) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-connector {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  min-width: 0;
+  place-items: center;
+}
+
+html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-connector span {
+  top: calc(50% - 2.15rem);
+  white-space: nowrap;
+}
+
+html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-connector i {
+  width: 100%;
+  height: 2px;
+  background: var(--signal);
+}
+
+html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-destinations {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  min-width: 0;
+  grid-template-rows: 1.55fr .55fr;
+  overflow: hidden;
+  border-left: 1px solid var(--ink);
+}
+
+html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-destinations::before,
+html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-destinations::after {
+  position: absolute;
+  z-index: 6;
+  left: 0;
+  width: 3px;
+  background: var(--signal);
+  content: "";
+}
+
+html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-destinations::before {
+  top: 18%;
+  height: 32%;
+}
+
+html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-destinations::after {
+  top: 50%;
+  height: 34%;
+  opacity: .34;
+}
+
+html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-destination {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: center;
+  gap: .65rem;
+  overflow: hidden;
+  padding: clamp(1.15rem, 2.1vw, 2.25rem);
+}
+
+html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-destination > :is(span, strong, small) {
+  position: relative;
+  z-index: 3;
+}
+
+html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-destination--holder {
+  align-content: end;
+  padding-right: clamp(7.5rem, 11vw, 11rem);
+  background: var(--signal-deep);
+  color: var(--white);
+}
+
+html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-destination--holder::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background-color: var(--signal-deep);
+  background-image: url("assets/hero-human.jpg");
+  background-position: 66% 34%;
+  background-size: cover;
+  background-blend-mode: multiply;
+  content: "";
+  filter: grayscale(.3) contrast(1.16);
+  opacity: .58;
+}
+
+html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-destination--holder::after {
+  position: absolute;
+  z-index: 4;
+  top: 1.2rem;
+  right: 1.2rem;
+  width: .8rem;
+  aspect-ratio: 1;
+  border: 2px solid var(--white);
+  background: var(--signal);
+  box-shadow: 0 0 0 .38rem color-mix(in srgb, var(--white) 16%, transparent);
+  content: "";
+  transform: rotate(45deg);
+}
+
+html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-destination--holder > strong {
+  max-width: 10ch;
+  font-size: clamp(1.8rem, 2.65vw, 3.2rem);
+}
+
+html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-destination--operations {
+  border-top: 1px solid var(--ink);
+  background: color-mix(in srgb, var(--paper-bright) 94%, var(--paper));
+}
+
+html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-destination--operations > strong {
+  max-width: 15ch;
+  font-size: clamp(1.1rem, 1.45vw, 1.55rem);
+}
+
+/* Phase 2 owns the settled composition only. Phase 3 owns packet motion. */
+html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-packet {
+  z-index: 9;
+  top: calc(50% - .43rem);
+  left: 7%;
+  width: .86rem;
+  border: 1px solid color-mix(in srgb, var(--paper-bright) 78%, transparent);
+  box-shadow:
+    0 0 0 .28rem color-mix(in srgb, var(--signal) 14%, transparent),
+    0 0 1.8rem color-mix(in srgb, var(--signal) 72%, transparent);
+  opacity: 0;
+  animation: none;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-loop {
+  min-height: 4rem;
+  padding: .75rem clamp(1rem, 2.2vw, 2.25rem);
+  background: var(--paper-bright);
+}
+
+html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-loop i {
+  height: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-node,
+  html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-destination {
+    transition: border-color 360ms var(--proof2-ease), box-shadow 360ms var(--proof2-ease), filter 360ms ease;
+  }
+
+  html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-node:hover {
+    box-shadow: inset 0 -.24rem 0 var(--signal);
+    filter: saturate(1.06);
+  }
+
+  html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-destination--holder:hover::before {
+    filter: grayscale(.12) contrast(1.2);
+    opacity: .68;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   HOME 05 / AGENT CHECK
+
+   The injected beam remains the JavaScript-controlled proof surface. It is
+   restaged as outside request -> holder terms -> explicit decision -> record.
+   -------------------------------------------------------------------------- */
+
+html.experience-v3.story-v2 .technical-scene {
+  overflow-x: clip;
+}
+
+html.experience-v3.story-v2 .technical-scene .agent-demo-switch > span,
+html.experience-v3.story-v2 .technical-scene .agent-demo-switch button,
+html.experience-v3.story-v2 .technical-scene .request-beam__agent,
+html.experience-v3.story-v2 .technical-scene .request-beam__path small,
+html.experience-v3.story-v2 .technical-scene .request-beam strong,
+html.experience-v3.story-v2 .technical-scene > .verification-console .console-head,
+html.experience-v3.story-v2 .technical-scene > .verification-console .receipt-id,
+html.experience-v3.story-v2 .technical-scene > .verification-console .consent-receipt__fields,
+html.experience-v3.story-v2 .technical-scene > .verification-console .consent-receipt__footer {
+  font-size: max(.75rem, 12px);
+}
+
+html.experience-v3.story-v2 .technical-scene .agent-demo-switch button {
+  min-height: 2.75rem;
+  padding: .7rem 1rem;
+}
+
+html.experience-v3.story-v2 .technical-scene > .verification-console {
+  min-width: 0;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: auto auto auto minmax(13rem, auto) auto;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--paper) 30%, transparent);
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--paper) 5%, transparent), transparent 38%),
+    color-mix(in srgb, #000 18%, transparent);
+}
+
+html.experience-v3.story-v2 .technical-scene .request-beam {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  min-height: 10.5rem;
+  grid-column: 1 / -1;
+  grid-row: 2;
+  grid-template-columns: minmax(8.5rem, 2.1fr) minmax(9rem, 4.5fr) minmax(6.5rem, 1.5fr) minmax(11rem, 4fr);
+  align-items: stretch;
+  gap: 0;
+  border-bottom: 1px solid var(--proof2-line-dark);
+}
+
+html.experience-v3.story-v2 .technical-scene .request-beam__agent {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  grid-column: 1;
+  place-items: end start;
+  margin: 1rem .75rem 1rem 1rem;
+  padding: 2.65rem 1rem .9rem;
+  border: 1px solid color-mix(in srgb, var(--paper) 38%, transparent);
+  background: color-mix(in srgb, var(--paper) 4%, transparent);
+  font-weight: 800;
+  letter-spacing: .08em;
+}
+
+html.experience-v3.story-v2 .technical-scene .request-beam__agent::before {
+  position: absolute;
+  top: .85rem;
+  left: 1rem;
+  color: var(--signal-pale);
+  content: "OUTSIDE REQUEST";
+  font: 700 max(.75rem, 12px)/1.2 var(--mono);
+  letter-spacing: .09em;
+}
+
+html.experience-v3.story-v2 .technical-scene .request-beam__path {
+  position: relative;
+  display: block;
+  min-width: 0;
+  height: auto;
+  grid-column: 2;
+  align-self: stretch;
+  background: none;
+}
+
+html.experience-v3.story-v2 .technical-scene .request-beam__path::before,
+html.experience-v3.story-v2 .technical-scene .request-beam__path::after {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  left: 0;
+  height: 2px;
+  content: "";
+  transform-origin: left center;
+}
+
+html.experience-v3.story-v2 .technical-scene .request-beam__path::before {
+  background: color-mix(in srgb, var(--paper) 34%, transparent);
+}
+
+html.experience-v3.story-v2 .technical-scene .request-beam__path::after {
+  background: var(--agent5-tone);
+  box-shadow: 0 0 1rem color-mix(in srgb, var(--agent5-tone) 40%, transparent);
+  opacity: .82;
+}
+
+html.experience-v3.story-v2 .technical-scene .request-beam__path b {
+  z-index: 3;
+  top: calc(50% - .42rem);
+  left: 0;
+  width: .84rem;
+  height: .84rem;
+  border: 2px solid var(--ink);
+  background: var(--agent5-tone);
+  box-shadow: 0 0 1.15rem color-mix(in srgb, var(--agent5-tone) 58%, transparent);
+  animation: none;
+}
+
+html.experience-v3.story-v2 .technical-scene .request-beam__path small {
+  top: calc(50% + 1rem);
+  right: .5rem;
+  bottom: auto;
+  left: .5rem;
+  min-width: 0;
+  color: color-mix(in srgb, var(--paper) 76%, transparent);
+  letter-spacing: .05em;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+html.experience-v3.story-v2 .technical-scene .request-beam__gate {
+  position: relative;
+  z-index: 2;
+  isolation: isolate;
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  grid-column: 3;
+  place-items: center;
+  margin: 1rem .6rem;
+  padding: 1.3rem .45rem .5rem;
+  border: 1px solid var(--agent5-tone);
+  background: color-mix(in srgb, var(--ink) 86%, transparent);
+  color: var(--agent5-tone);
+  font-size: clamp(1.7rem, 2.5vw, 2.55rem);
+}
+
+html.experience-v3.story-v2 .technical-scene .request-beam__gate::after {
+  position: absolute;
+  top: .65rem;
+  right: .25rem;
+  left: .25rem;
+  color: color-mix(in srgb, var(--paper) 72%, transparent);
+  content: "YOUR TERMS";
+  font: 700 max(.75rem, 12px)/1.2 var(--mono);
+  letter-spacing: .05em;
+  text-align: center;
+}
+
+html.experience-v3.story-v2 .technical-scene .request-beam strong {
+  position: relative;
+  right: auto;
+  bottom: auto;
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  grid-column: 4;
+  align-content: center;
+  padding: 2.5rem 1.25rem 1.1rem;
+  border-left: 2px solid var(--agent5-tone);
+  background: var(--agent5-tone-soft);
+  color: var(--agent5-tone);
+  font-family: var(--mono);
+  font-weight: 780;
+  letter-spacing: .08em;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+html.experience-v3.story-v2 .technical-scene .request-beam strong::after {
+  position: absolute;
+  top: .85rem;
+  left: 1.25rem;
+  color: color-mix(in srgb, var(--paper) 62%, transparent);
+  content: "DECISION";
+  font: 700 max(.75rem, 12px)/1.2 var(--mono);
+  letter-spacing: .09em;
+}
+
+html.experience-v3.story-v2 .technical-scene[data-agent-decision="allowed"] .request-beam strong::after {
+  color: color-mix(in srgb, var(--ink) 68%, transparent);
+}
+
+html.experience-v3.story-v2 .technical-scene > .verification-console pre {
+  min-width: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+html.experience-v3.story-v2 .technical-scene > .verification-console .receipt-id,
+html.experience-v3.story-v2 .technical-scene > .verification-console .consent-receipt__fields,
+html.experience-v3.story-v2 .technical-scene > .verification-console .consent-receipt__fields > div,
+html.experience-v3.story-v2 .technical-scene > .verification-console .consent-receipt__fields :is(dt, dd) {
+  min-width: 0;
+}
+
+html.experience-v3.story-v2 .technical-scene > .verification-console .consent-receipt__fields :is(dt, dd) {
+  font-size: max(.75rem, 12px);
+  overflow-wrap: anywhere;
+}
+
+html.experience-v3.story-v2 .technical-scene .agent-demo-switch button:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--ink), 0 0 0 6px var(--signal);
+}
+
+html.experience-v3.story-v2 .technical-scene:has([data-agent-policy]:focus-visible) > .verification-console {
+  border-color: var(--agent5-tone);
+  box-shadow:
+    0 0 0 .15rem color-mix(in srgb, var(--agent5-tone) 46%, transparent),
+    0 2.2rem 6rem color-mix(in srgb, var(--agent5-tone) 16%, transparent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html.experience-v3.story-v2 .technical-scene .agent-demo-switch button:hover {
+    border-color: var(--signal);
+    color: var(--white);
+    box-shadow: inset 0 -.24rem 0 var(--signal), 0 .45rem 0 color-mix(in srgb, var(--signal) 26%, transparent);
+    transform: translateY(-.16rem);
+  }
+
+  html.experience-v3.story-v2 .technical-scene:has([data-agent-policy]:hover) > .verification-console {
+    border-color: var(--agent5-tone);
+    box-shadow:
+      0 0 0 .12rem color-mix(in srgb, var(--agent5-tone) 38%, transparent),
+      0 2.2rem 6rem color-mix(in srgb, var(--agent5-tone) 14%, transparent);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   SHORT DESKTOP / TABLET
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1180px) and (min-width: 641px) {
+  html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-story__caption {
+    grid-template-columns: minmax(8rem, .45fr) minmax(16rem, 1.15fr) minmax(13rem, .85fr);
+  }
+
+  html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-flow {
+    min-height: 0;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-node {
+    min-height: 17rem;
+  }
+
+  html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-connector,
+  html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-flow::before,
+  html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-packet {
+    display: none;
+  }
+
+  html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-destinations {
+    grid-column: 1 / -1;
+    grid-template-columns: 1.45fr .75fr;
+    grid-template-rows: 1fr;
+    border-top: 1px solid var(--ink);
+    border-left: 0;
+  }
+
+  html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-destination--holder {
+    min-height: 12rem;
+  }
+
+  html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-destination--operations {
+    border-top: 0;
+    border-left: 1px solid var(--ink);
+  }
+
+  html.experience-v3.story-v2 .technical-scene .request-beam {
+    grid-template-columns: minmax(8rem, 2.3fr) minmax(8rem, 4.2fr) minmax(6rem, 1.7fr) minmax(10rem, 3.8fr);
+  }
+}
+
+/* The base experience stacks the verification evidence below 760px. Remove
+   the desktop-only 13rem evidence row so the receipt ID cannot create an
+   empty tablet gutter between the code sample and its decision fields. */
+@media (min-width: 641px) and (max-width: 760px) {
+  html.experience-v3.story-v2 .technical-scene > .verification-console {
+    grid-template-rows: auto auto auto auto auto auto;
+  }
+}
+
+@media (max-height: 760px) and (min-width: 901px) {
+  html.experience-v3.story-v2 .ownership-chapter > .settlement-story {
+    margin-top: clamp(2.5rem, 4vw, 4rem);
+  }
+
+  html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-story__caption {
+    min-height: 4.8rem;
+  }
+
+  html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-story__oneoff {
+    min-height: 3.4rem;
+  }
+
+  html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-flow {
+    min-height: 21rem;
+  }
+
+  html.experience-v3.story-v2 .technical-scene .request-beam {
+    min-height: 8.8rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   MOBILE / 390 × 844
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 640px) {
+  html.experience-v3.story-v2 .ownership-chapter > .settlement-story {
+    width: 100%;
+    max-width: 100%;
+    margin-top: 2.5rem;
+    box-shadow: .5rem .5rem 0 color-mix(in srgb, var(--signal) 10%, transparent);
+  }
+
+  html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-story__caption {
+    grid-template-columns: 1fr;
+    gap: .45rem;
+    min-height: 0;
+    padding: 1rem;
+  }
+
+  html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-story__caption strong {
+    font-size: clamp(1.35rem, 6vw, 1.75rem);
+  }
+
+  html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-story__oneoff {
+    grid-template-columns: 1fr auto;
+    gap: .4rem .8rem;
+    padding: .85rem 1rem;
+  }
+
+  html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-story__oneoff > span {
+    grid-column: 1 / -1;
+  }
+
+  html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-story__oneoff i {
+    display: none;
+  }
+
+  html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-story__oneoff {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-story__oneoff em {
+    grid-column: 1 / -1;
+  }
+
+  html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-flow {
+    display: grid;
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr) !important;
+    background-size: 25% 100%, 100% 4rem;
+  }
+
+  html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-flow > :is(
+    .settlement-node,
+    .settlement-connector,
+    .settlement-destinations
+  ) {
+    grid-column: 1 !important;
+    grid-row: auto !important;
+    width: auto !important;
+  }
+
+  html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-flow::before,
+  html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-packet {
+    display: none;
+  }
+
+  html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-node {
+    min-height: 7.8rem;
+    padding: 1rem;
+    border-right: 0;
+    border-bottom: 1px solid var(--ink);
+  }
+
+  html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-node > strong {
+    max-width: 18ch;
+    font-size: clamp(1.2rem, 5.6vw, 1.55rem);
+  }
+
+  html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-node--receipt {
+    min-height: 10.8rem;
+  }
+
+  html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-connector {
+    display: grid;
+    min-height: 2.6rem;
+    place-items: center start;
+    padding-inline: 1rem;
+    border-bottom: 1px solid var(--ink);
+  }
+
+  html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-connector span {
+    position: static;
+  }
+
+  html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-connector i {
+    position: absolute;
+    top: 50%;
+    right: 1rem;
+    left: 6rem;
+    width: auto;
+  }
+
+  html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-destinations {
+    grid-column: 1;
+    grid-template-columns: minmax(0, 1.18fr) minmax(0, .92fr);
+    grid-template-rows: 1fr;
+    border-top: 0;
+    border-left: 0;
+  }
+
+  html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-destinations::before,
+  html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-destinations::after {
+    display: none;
+  }
+
+  html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-destination {
+    min-height: 11.5rem;
+    padding: 1rem;
+  }
+
+  html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-destination--holder {
+    align-content: end;
+    padding-right: 1rem;
+  }
+
+  html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-destination--holder > strong {
+    font-size: clamp(1.15rem, 5.2vw, 1.45rem);
+  }
+
+  html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-destination--holder::after {
+    top: .8rem;
+    right: .8rem;
+    width: .65rem;
+  }
+
+  html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-destination--operations {
+    border-top: 0;
+    border-left: 1px solid var(--ink);
+  }
+
+  html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-destination--operations > strong {
+    font-size: clamp(1rem, 4.4vw, 1.2rem);
+  }
+
+  html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-loop {
+    grid-template-columns: 1fr auto;
+    gap: .75rem;
+    padding: .85rem 1rem;
+  }
+
+  html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-loop i {
+    display: none;
+  }
+
+  html.experience-v3.story-v2 .technical-scene > .verification-console {
+    width: 100%;
+    max-width: 100%;
+    grid-template-rows: auto auto auto auto auto auto;
+  }
+
+  html.experience-v3.story-v2 .technical-scene .request-beam {
+    min-height: 12.5rem;
+    grid-template-columns: minmax(5.25rem, 2.4fr) minmax(6rem, 4fr) minmax(4.5rem, 2fr);
+    grid-template-rows: 7.2rem auto;
+  }
+
+  html.experience-v3.story-v2 .technical-scene .request-beam__agent {
+    grid-column: 1;
+    grid-row: 1;
+    margin: .7rem .25rem .7rem .7rem;
+    padding: 2.45rem .6rem .7rem;
+    letter-spacing: .04em;
+  }
+
+  html.experience-v3.story-v2 .technical-scene .request-beam__agent::before {
+    top: .65rem;
+    left: .6rem;
+    max-width: 7ch;
+    letter-spacing: .04em;
+  }
+
+  html.experience-v3.story-v2 .technical-scene .request-beam__path {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  html.experience-v3.story-v2 .technical-scene .request-beam__path small {
+    top: calc(50% + .85rem);
+    right: .2rem;
+    left: .2rem;
+    letter-spacing: .02em;
+  }
+
+  html.experience-v3.story-v2 .technical-scene .request-beam__gate {
+    grid-column: 3;
+    grid-row: 1;
+    margin: .55rem .7rem .55rem .25rem;
+    padding: 1.8rem .2rem .35rem;
+  }
+
+  html.experience-v3.story-v2 .technical-scene .request-beam__gate::after {
+    top: .5rem;
+    font-size: 12px;
+    letter-spacing: 0;
+  }
+
+  html.experience-v3.story-v2 .technical-scene .request-beam strong,
+  html.experience-v3.story-v2 .technical-scene[data-agent-decision="allowed"] .request-beam strong {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    min-height: 5.1rem;
+    padding: 2.2rem 1rem .85rem;
+    border-top: 1px solid var(--agent5-tone);
+    border-left: 0;
+  }
+
+  html.experience-v3.story-v2 .technical-scene .request-beam strong::after {
+    top: .65rem;
+    left: 1rem;
+  }
+
+  html.experience-v3.story-v2 .technical-scene > .verification-console pre {
+    min-height: 10rem;
+    grid-column: 1 / -1;
+    grid-row: 3;
+    padding: 1.25rem 1rem;
+    border-right: 0;
+    border-bottom: 1px solid var(--proof2-line-dark);
+    font-size: max(.75rem, 12px);
+  }
+
+  html.experience-v3.story-v2 .technical-scene > .verification-console .receipt-id {
+    grid-column: 1 / -1;
+    grid-row: 4;
+  }
+
+  html.experience-v3.story-v2 .technical-scene > .verification-console .consent-receipt__fields {
+    grid-column: 1 / -1;
+    grid-row: 5;
+  }
+
+  html.experience-v3.story-v2 .technical-scene > .verification-console .consent-receipt__fields::before {
+    top: -3.6rem;
+    left: 1rem;
+    height: 3.6rem;
+  }
+
+  html.experience-v3.story-v2 .technical-scene > .verification-console .consent-receipt__fields > div {
+    min-height: 4.2rem;
+    padding: .8rem 1rem;
+  }
+
+  html.experience-v3.story-v2 .technical-scene > .verification-console .consent-receipt__footer {
+    grid-column: 1 / -1;
+    grid-row: 6;
+    min-height: 4.25rem;
+    padding: .85rem 1rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   ACCESSIBILITY MODES
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html.experience-v3.story-v2 .ownership-chapter > .settlement-story,
+  html.experience-v3.story-v2 .ownership-chapter > .settlement-story *,
+  html.experience-v3.story-v2 .ownership-chapter > .settlement-story *::before,
+  html.experience-v3.story-v2 .ownership-chapter > .settlement-story *::after,
+  html.experience-v3.story-v2 .technical-scene,
+  html.experience-v3.story-v2 .technical-scene *,
+  html.experience-v3.story-v2 .technical-scene *::before,
+  html.experience-v3.story-v2 .technical-scene *::after {
+    animation: none !important;
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+
+  html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-packet,
+  html.experience-v3.story-v2 .technical-scene .request-beam__path b {
+    display: none !important;
+  }
+
+  html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-node,
+  html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-destination,
+  html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-loop,
+  html.experience-v3.story-v2 .ownership-chapter > .settlement-story .settlement-flow::before,
+  html.experience-v3.story-v2 .technical-scene .request-beam__path::before,
+  html.experience-v3.story-v2 .technical-scene .request-beam__path::after,
+  html.experience-v3.story-v2 .technical-scene .consent-receipt__fields::before,
+  html.experience-v3.story-v2 .technical-scene .consent-receipt__footer::before {
+    clip-path: none !important;
+    filter: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  html.experience-v3.story-v2 .ownership-chapter > .settlement-story,
+  html.experience-v3.story-v2 .ownership-chapter > .settlement-story :is(.settlement-node, .settlement-destination),
+  html.experience-v3.story-v2 .technical-scene > .verification-console,
+  html.experience-v3.story-v2 .technical-scene .request-beam__agent,
+  html.experience-v3.story-v2 .technical-scene .request-beam__gate,
+  html.experience-v3.story-v2 .technical-scene .request-beam strong {
+    border-color: CanvasText;
+    background: Canvas;
+    color: CanvasText;
+    box-shadow: none;
+    forced-color-adjust: auto;
+  }
+
+  html.experience-v3.story-v2 .technical-scene .agent-demo-switch button:focus-visible {
+    outline-color: Highlight;
+    box-shadow: none;
+  }
+}

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="experience-v3">
+<html lang="en" class="experience-v3 story-v0 story-v2 story-v3 story-v4 story-v5 story-v6 story-v7 story-v8">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -22,11 +22,26 @@
     <link rel="preload" href="assets/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/instrument-serif-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="styles.css?v=20261129copy1">
-    <link rel="stylesheet" href="award.css?v=20261127s">
-    <link rel="stylesheet" href="experience.css?v=20261127t">
+    <link rel="stylesheet" href="award.css?v=20261203p2">
+    <link rel="stylesheet" href="experience.css?v=20261204p9continuity1">
+    <link rel="stylesheet" href="phase0.css?v=20261205p0">
+    <link rel="stylesheet" href="phase2.css?v=20261205p2">
+    <link rel="stylesheet" href="phase2-home.css?v=20261205p2">
+    <link rel="stylesheet" href="phase2-proof.css?v=20261205p2">
+    <link rel="stylesheet" href="phase2-routes.css?v=20261205p2">
+    <link rel="stylesheet" href="phase3.css?v=20261205p3">
+    <link rel="stylesheet" href="phase3-route-motion.css?v=20261205p3">
+    <link rel="stylesheet" href="phase4-home.css?v=20261205p4">
+    <link rel="stylesheet" href="phase5.css?v=20261206p5">
+    <link rel="stylesheet" href="phase7.css?v=20261206p7">
+    <link rel="stylesheet" href="phase8.css?v=20261206p8">
+    <link rel="stylesheet" href="home-act-one.css?v=20261207visual3">
+    <link rel="stylesheet" href="home-act-two.css?v=20261207visual4">
+    <link rel="stylesheet" href="business-studio.css?v=20261207studio5">
     <script src="app.js?v=20261129copy1" defer></script>
-    <script src="award.js?v=20261127s" defer></script>
-    <script src="experience.js?v=20261129c" defer></script>
+    <script src="award.js?v=20261207studio5" defer></script>
+    <script src="experience.js?v=20261207studio5" defer></script>
+    <script src="phase3-motion.js?v=20261207studio5" defer></script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"HQ Protocol AI","alternateName":"HQP","url":"https://hq-protocol.vercel.app/","slogan":"AI learned from you. Now it pays you.","description":"The consent layer for the AI internet. People set terms for how AI uses their face, voice and expertise, get a signed receipt for every consent, and keep the majority of every licence in local currency.","email":"hello@hqprotocol.ai","potentialAction":{"@type":"JoinAction","name":"Join the waitlist","target":"https://hq-protocol.vercel.app/#/home"}}</script>
   </head>
   <body>
@@ -88,6 +103,11 @@
               Decide how AI uses your face, your voice and your expertise. Get paid in your own
               currency, every time it does.
             </p>
+            <aside class="mobile-consent-stub" aria-label="Sample consent receipt">
+              <img src="assets/hero-human.jpg" width="40" height="48" alt="">
+              <div><small>Sample consent receipt</small><strong>AI training · 12 months</strong></div>
+              <span>You approved it</span>
+            </aside>
             <div class="hero-actions">
               <form class="inline-waitlist-form" data-inline-waitlist novalidate>
                 <label class="visually-hidden" for="hero-email">Email address</label>
@@ -104,68 +124,55 @@
             </ul>
           </div>
 
-          <div class="signal-stage receipt-system receipt-system--hero" data-signal-stage>
-            <figure class="signal-portrait">
-              <img
-                src="assets/hero-human.jpg"
-                alt="A person whose face, voice and expertise stay connected to them"
-                width="1024"
-                height="1536"
-                decoding="async"
-                fetchpriority="high"
-              >
-            </figure>
-
-            <svg class="signal-map" viewBox="0 0 720 760" aria-hidden="true">
-              <path class="signal-path signal-path-a receipt-path" d="M64 144C198 102 254 229 373 207S536 74 677 138"></path>
-              <path class="signal-path signal-path-b receipt-path" d="M37 518C180 464 250 575 370 545S516 366 700 420"></path>
-              <path class="signal-path signal-path-c receipt-path receipt-path--return" d="M126 71C142 234 69 319 171 454S390 568 568 690"></path>
-              <circle class="signal-node node-a" cx="64" cy="144" r="5"></circle>
-              <circle class="signal-node node-b" cx="373" cy="207" r="5"></circle>
-              <circle class="signal-node node-c" cx="677" cy="138" r="5"></circle>
-              <circle class="signal-node node-d" cx="370" cy="545" r="5"></circle>
-            </svg>
-
-            <div class="signal-label signal-label-face receipt-node receipt-node--holder">
-              <span>01</span>
-              <strong>Face</strong>
-              <small>You decide</small>
-            </div>
-            <div class="signal-label signal-label-voice receipt-node receipt-node--permission">
-              <span>02</span>
-              <strong>Voice</strong>
-              <small>You set the terms</small>
-            </div>
-            <div class="signal-label signal-label-work receipt-node receipt-node--value">
-              <span>03</span>
-              <strong>Expertise</strong>
-              <small>You get paid</small>
-            </div>
-
-            <aside class="receipt receipt-hero consent-receipt consent-receipt--hero receipt-boundary" data-receipt-variant="issued" aria-label="Sample consent receipt">
-              <div class="receipt-head consent-receipt__header">
-                <span>Sample consent receipt</span>
-                <strong data-hero-receipt-status>You approved it</strong>
+          <figure class="likeness-proof">
+            <figcaption class="likeness-proof__caption">You decide how your identity is used.</figcaption>
+            <div class="likeness-proof__spread">
+              <div class="likeness-proof__source">
+                <div class="likeness-proof__photograph">
+                  <img
+                    src="assets/hero-human.jpg"
+                    alt="A person whose face, voice and expertise stay connected to them"
+                    width="1024"
+                    height="1536"
+                    decoding="async"
+                    fetchpriority="high"
+                  >
+                </div>
+                <div class="likeness-proof__identity">
+                  <strong>You</strong>
+                  <span>Face · Voice · Expertise</span>
+                </div>
               </div>
-              <div class="consent-receipt__trace" aria-hidden="true"><i></i><i></i><i></i></div>
-              <p class="receipt-id consent-receipt__id">RECEIPT / 7F3C-E21A</p>
-              <dl class="consent-receipt__fields">
-                <div><dt>Person</dt><dd>You</dd></div>
-                <div><dt>Use</dt><dd>AI training</dd></div>
-                <div><dt>Term</dt><dd>12 months</dd></div>
-                <div><dt>Advertising</dt><dd class="status-denied">Not allowed</dd></div>
-              </dl>
-              <div class="receipt-signature consent-receipt__footer">
-                <span aria-hidden="true"></span>
-                Your terms stay attached
+              <div class="likeness-proof__transaction">
+                <div class="likeness-proof__terms">
+                  <strong>You set the terms</strong>
+                  <dl>
+                    <div><dt>Use</dt><dd>AI training</dd></div>
+                    <div><dt>Term</dt><dd>12 months</dd></div>
+                    <div><dt>Advertising</dt><dd>Not allowed</dd></div>
+                  </dl>
+                </div>
+                <div class="likeness-proof__request">
+                  <span class="likeness-proof__label">AI lab request</span>
+                  <span>AI training · 12 months</span>
+                </div>
+                <div class="likeness-proof__decision"><i aria-hidden="true"></i>Approved use</div>
+                <aside class="likeness-proof__receipt" aria-label="Sample consent receipt">
+                  <div class="likeness-proof__slip">
+                    <span class="likeness-proof__label">Sample consent receipt</span>
+                    <strong>You approved it</strong>
+                    <dl><div><dt>Person</dt><dd class="likeness-proof__imprint"><img src="assets/hero-human.jpg" alt="" width="30" height="30">You</dd></div></dl>
+                    <p>RECEIPT / 9QX2</p>
+                    <small>Your terms stay attached</small>
+                  </div>
+                </aside>
               </div>
-            </aside>
-
-            <p class="stage-caption">You decide how your identity is used.</p>
-            <div class="hero-protocol-legend" aria-hidden="true">
-              <span>You</span><i></i><span>Your terms</span><i></i><span>Approved use</span><i></i><span>Your payment</span>
+              <div class="likeness-proof__return">
+                <span class="likeness-proof__return-path" aria-hidden="true"></span>
+                <span class="likeness-proof__payment">You get paid</span>
+              </div>
             </div>
-          </div>
+          </figure>
         </section>
 
         <section class="stakes-scene" aria-labelledby="problem-title" data-consent-scene="stakes">
@@ -182,25 +189,27 @@
             </p>
           </header>
 
-          <figure class="stakes-scene__portrait">
+          <figure class="imbalance-plate">
             <img
               src="assets/human-context.jpg"
               alt="A person whose language, likeness and expertise form part of the human signal"
-                width="1774"
-                height="887"
-                loading="lazy"
-                decoding="async"
+              width="1774"
+              height="887"
+              loading="lazy"
+              decoding="async"
             >
-            <figcaption>The data is finished.</figcaption>
-            <div class="scarcity-field" aria-hidden="true">
-              <p>It’s overwhelmingly Western.</p>
-              <div class="scarcity-field__row scarcity-field__row--english">
-                <span>English</span><i></i><strong>40.6%</strong>
+            <figcaption class="imbalance-plate__caption">
+              <span class="imbalance-plate__title">The data is finished.</span>
+              <div class="imbalance-chart" aria-hidden="true">
+                <p>It’s overwhelmingly Western.</p>
+                <div class="imbalance-chart__row">
+                  <span>English</span><i style="--share: 40.6%"></i><strong>40.6%</strong>
+                </div>
+                <div class="imbalance-chart__row">
+                  <span>Every African language combined</span><i style="--share: 0.05%"></i><strong>0.05%</strong>
+                </div>
               </div>
-              <div class="scarcity-field__row scarcity-field__row--africa">
-                <span>Every African language combined</span><i></i><strong>0.05%</strong>
-              </div>
-            </div>
+            </figcaption>
           </figure>
 
           <div class="stakes-scene__human">
@@ -343,37 +352,73 @@
                 tabindex="0"
                 data-active-step="0"
               >
-              <div class="journey-visual receipt-topology" aria-hidden="true">
-                <div class="consent-morph">
-                  <svg viewBox="0 0 640 560" preserveAspectRatio="xMidYMid meet">
-                    <path class="consent-morph__raw" pathLength="1" d="M72 298C150 205 230 372 318 270S474 148 568 238"></path>
-                    <path class="consent-morph__boundary" pathLength="1" d="M190 112H452Q500 112 500 160V400Q500 448 452 448H190Q142 448 142 400V160Q142 112 190 112Z"></path>
-                    <path class="consent-morph__request" pathLength="1" d="M24 280H260"></path>
-                    <path class="consent-morph__return" pathLength="1" d="M430 332C538 354 558 454 458 488C334 530 204 474 134 390"></path>
-                  </svg>
-                  <span class="consent-morph__holder"><i>H</i><b data-morph-holder>Face · Voice · Work</b></span>
-                  <span class="consent-morph__packet"><i></i><b data-morph-packet>Where you show up</b></span>
-                  <span class="consent-morph__gate"><i></i><b data-morph-gate>Your terms</b></span>
-                  <span class="consent-morph__receipt"><i></i><i></i><i></i><b data-morph-receipt>Your receipt</b></span>
-                  <span class="consent-morph__value"><i></i><b data-morph-value>Your payment</b></span>
+                <div class="journey-film" aria-hidden="true">
+                  <div class="jf-mount">
+                    <div class="jf-sequence">
+                      <div class="jf-person">
+                        <div class="jf-portrait"><img src="assets/hero-human.jpg" width="1024" height="1536" loading="lazy" decoding="async" alt=""></div>
+                        <div class="jf-id"><small>Person / 7F3C</small><strong>Thandi M.</strong></div>
+                      </div>
+                      <div class="jf-forward"></div>
+                      <div class="jf-evidence">
+                        <div class="jf-sheet jf-exposure">
+                          <small>Sample report</small>
+                          <strong class="jf-title">Where you show up</strong>
+                          <div class="jf-specimens">
+                            <div><i class="jf-photo-mark"></i><span>Face<small>Public images</small></span></div>
+                            <div><i class="jf-wave-mark"></i><span>Voice<small>Audio sets</small></span></div>
+                            <div><i class="jf-text-mark"></i><span>Work<small>Web archives</small></span></div>
+                          </div>
+                          <div class="jf-scan-result">Consent receipts on file <b>0</b></div>
+                        </div>
+                        <div class="jf-sheet jf-terms">
+                          <small>Thandi’s terms</small>
+                          <strong class="jf-title">Face, voice &amp; expertise</strong>
+                          <div class="jf-rules">
+                            <div><small>Use</small><b>AI training · Research</b></div>
+                            <div><small>Term</small><b>12 months</b></div>
+                            <div class="jf-excluded"><small>Excluded</small><b>Advertising</b></div>
+                          </div>
+                        </div>
+                        <div class="jf-sheet jf-check">
+                          <div class="jf-incoming"><small>Request from</small><strong>AI lab</strong></div>
+                          <div class="jf-compare">
+                            <div class="jf-comparison-head"><small>Requested</small><small>Thandi’s terms</small></div>
+                            <div><span>Voice</span><b>✓ Voice</b></div>
+                            <div><span>AI training</span><b>✓ AI training</b></div>
+                            <div><span>12 months</span><b>✓ 12 months</b></div>
+                          </div>
+                          <strong class="jf-decision">Allowed <i></i></strong>
+                        </div>
+                        <div class="jf-sheet jf-receipt">
+                          <small>Receipt / 9QX2</small>
+                          <strong class="jf-title">Consent receipt</strong>
+                          <div class="jf-rules">
+                            <div><small>Person</small><b>7F3C · Thandi M.</b></div>
+                            <div><small>Allowed</small><b>AI lab · AI training</b></div>
+                            <div><small>Term</small><b>12 months</b></div>
+                          </div>
+                          <span class="jf-signature">Thandi M.</span>
+                        </div>
+                        <div class="jf-sheet jf-paid">
+                          <div class="jf-stub"><small>Receipt / 9QX2</small><b>Voice licence</b><span>AI lab · Person / 7F3C</span></div>
+                          <div class="jf-credit"><small>To Thandi’s wallet</small><strong>+ R 1,520.00</strong><span>Illustrative amount</span></div>
+                        </div>
+                      </div>
+                      <div class="jf-return">
+                        <svg viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
+                          <g class="jf-wide-route">
+                            <path d="M99 0V96"></path><path d="M99 96H1"></path><path d="M1 96V2"></path>
+                          </g>
+                          <g class="jf-narrow-route">
+                            <path d="M100 99H3"></path><path d="M3 99V1"></path><path d="M3 1H98"></path>
+                          </g>
+                        </svg>
+                        <i></i>
+                      </div>
+                    </div>
+                  </div>
                 </div>
-                <div class="identity-core receipt-core">
-                  <span class="identity-ring ring-one"></span>
-                  <span class="identity-ring ring-two"></span>
-                  <span class="identity-ring ring-three"></span>
-                  <span class="identity-glyph">H</span>
-                </div>
-                <svg viewBox="0 0 720 520">
-                  <path class="journey-line line-one receipt-path" d="M360 260C260 160 170 153 58 111"></path>
-                  <path class="journey-line line-two receipt-path" d="M360 260C480 148 555 175 670 85"></path>
-                  <path class="journey-line line-three receipt-path receipt-path--return" d="M360 260C238 342 175 358 64 425"></path>
-                  <path class="journey-line line-four receipt-path receipt-path--return" d="M360 260C475 357 558 334 682 432"></path>
-                </svg>
-                <span class="journey-node journey-node-a receipt-node">Face</span>
-                <span class="journey-node journey-node-b receipt-node">Voice</span>
-                <span class="journey-node journey-node-c receipt-node">Work</span>
-                <span class="journey-node journey-node-d receipt-node">Expertise</span>
-              </div>
 
                 <div class="journey-story">
                 <div class="journey-progress">
@@ -430,73 +475,62 @@
               majority of every licence goes to you, for as long as your data is licensed.
             </p>
           </div>
-          <figure class="settlement-story" aria-labelledby="settlement-visual-title" aria-describedby="settlement-visual-note">
-            <figcaption class="settlement-story__caption">
+          <figure class="licence-loop" aria-labelledby="settlement-visual-title" aria-describedby="settlement-visual-note">
+            <figcaption class="licence-loop__caption">
               <span>04.1 / Every licensed use</span>
               <strong id="settlement-visual-title">One licence. One payment to you.</strong>
               <small id="settlement-visual-note">The majority goes to you in your own currency.</small>
             </figcaption>
 
-            <div class="settlement-story__oneoff" aria-label="Typical one-off marketplace path">
-              <span>Typical marketplace</span>
-              <b>Person contributes</b>
-              <i aria-hidden="true"></i>
-              <b>Platform pays once</b>
-              <em>Relationship ends</em>
-            </div>
-
-            <div class="settlement-flow" aria-label="How HQ Protocol pays the person behind every licensed use">
-              <article class="settlement-node settlement-node--buyer">
-                <span>01 / Licence</span>
+            <div class="licence-loop__flow" aria-label="How HQ Protocol pays the person behind every licensed use">
+              <article class="licence-loop__buyer">
+                <span class="licence-loop__index">01 / Licence</span>
                 <strong>Buyer pays for one use</strong>
                 <small>Face · voice · expertise</small>
               </article>
-
-              <div class="settlement-connector settlement-connector--first" aria-hidden="true">
+              <div class="licence-loop__link licence-loop__link--request" aria-hidden="true">
                 <span>Request</span><i></i>
               </div>
-
-              <article class="settlement-node settlement-node--check">
-                <span>02 / Your terms</span>
+              <article class="licence-loop__terms">
+                <span class="licence-loop__index">02 / Your terms</span>
                 <strong>HQP checks what you approved</strong>
                 <small>Use + buyer + term</small>
-                <b>Allowed</b>
+                <b class="licence-loop__decision"><i aria-hidden="true"></i>Allowed</b>
               </article>
-
-              <div class="settlement-connector settlement-connector--second" aria-hidden="true">
+              <div class="licence-loop__link licence-loop__link--check" aria-hidden="true">
                 <span>Check</span><i></i>
               </div>
-
-              <article class="settlement-node settlement-node--receipt">
-                <span>03 / Your receipt</span>
+              <article class="licence-loop__receipt">
+                <span class="licence-loop__index">03 / Your receipt</span>
                 <strong>You stay attached</strong>
                 <dl>
-                  <div><dt>Person</dt><dd>You</dd></div>
+                  <div><dt>Person</dt><dd><img src="assets/hero-human.jpg" alt="" width="1024" height="1536" loading="lazy">You</dd></div>
                   <div><dt>Use</dt><dd>Approved</dd></div>
                   <div><dt>Term</dt><dd>On your terms</dd></div>
                 </dl>
               </article>
 
-              <div class="settlement-destinations">
-                <article class="settlement-destination settlement-destination--holder">
-                  <span>04A / Yours</span>
+              <article class="licence-loop__holder">
+                <img src="assets/hero-human.jpg" alt="" width="1024" height="1536" loading="lazy" decoding="async">
+                <div>
+                  <span class="licence-loop__index">04A / Yours</span>
                   <strong>The majority goes to you</strong>
                   <small>Paid in your own currency</small>
-                </article>
-                <article class="settlement-destination settlement-destination--operations">
-                  <span>04B / HQP</span>
-                  <strong>The rest supports HQP</strong>
-                  <small>So each new licence can pay you again</small>
-                </article>
-              </div>
-
-              <span class="settlement-packet" aria-hidden="true"></span>
+                </div>
+              </article>
+              <div class="licence-loop__return" aria-hidden="true"><i></i><b></b></div>
+              <article class="licence-loop__operations">
+                <span class="licence-loop__index">04B / HQP</span>
+                <strong>The rest supports HQP</strong>
+                <small>So each new licence can pay you again</small>
+              </article>
             </div>
 
-            <div class="settlement-loop" aria-hidden="true">
-              <span>Every approved use gives you a new receipt</span>
-              <i></i><b></b>
+            <div class="licence-loop__comparison" aria-label="Typical one-off marketplace path">
+              <span>Typical marketplace</span>
+              <b>Person contributes</b><i aria-hidden="true"></i><b>Platform pays once</b><em>Relationship ends</em>
             </div>
+            <p class="licence-loop__note" aria-hidden="true">Every approved use gives you a new receipt</p>
           </figure>
           <div class="ledger-comparison" role="table" aria-label="Typical marketplace and HQ Protocol comparison">
             <div class="ledger-row ledger-head" role="row">
@@ -544,16 +578,47 @@
                   <a href="#/business" data-route-link="business">For business</a>
                 </div>
               </div>
-              <div class="audience-panel__proof">
-                <p class="audience-proof-label">What stays with every licence</p>
-                <dl class="audience-proof-ledger">
-                  <div><dt>Person</dt><dd data-audience-holder>You</dd></div>
-                  <div><dt>Your choice</dt><dd data-audience-permission>What you approved</dd></div>
-                  <div><dt>Your record</dt><dd data-audience-proof>Consent receipt</dd></div>
-                  <div><dt>Your payment</dt><dd data-audience-return>Your own currency</dd></div>
-                </dl>
-                <div class="audience-proof-state"><span data-audience-stat>Most</span><p data-audience-stat-label>of every licence goes to you, every time it’s used.</p></div>
-              </div>
+              <figure class="audience-lens">
+                <figcaption>What stays with every licence</figcaption>
+                <div class="audience-lens__sheet">
+                  <div class="audience-lens__source">
+                    <img src="assets/hero-human.jpg" alt="" width="1024" height="1536" loading="lazy" decoding="async">
+                    <div><small>Sample · Person / 7F3C</small><strong>Thandi M.</strong></div>
+                  </div>
+                  <div class="audience-lens__object">
+                    <div class="lens-sample lens-sample--voice" data-lens-role="people">
+                      <small>Voice licence</small>
+                      <i class="lens-wave" aria-hidden="true"></i>
+                      <strong>isiZulu speech set</strong>
+                    </div>
+                    <div class="lens-sample lens-sample--review" data-lens-role="experts">
+                      <small>Expert review</small>
+                      <i class="lens-manuscript" aria-hidden="true"></i>
+                      <strong>2 hours of judgement</strong>
+                    </div>
+                    <div class="lens-sample lens-sample--request" data-lens-role="teams">
+                      <small>Request from an AI lab</small>
+                      <span class="lens-request-use">Voice</span>
+                      <strong>AI training · 12 months</strong>
+                    </div>
+                    <div class="lens-sample lens-sample--order" data-lens-role="brands">
+                      <small>Brand + creator</small>
+                      <span class="lens-domain"><i aria-hidden="true"></i>Verified domain</span>
+                      <strong>Signed order</strong>
+                    </div>
+                  </div>
+                  <dl class="audience-lens__record">
+                    <div><dt>Person</dt><dd data-audience-holder>You</dd></div>
+                    <div><dt><span data-lens-role="people experts">Your choice</span><span data-lens-role="teams">Terms to check</span><span data-lens-role="brands">Publisher’s permission</span></dt><dd><span data-audience-permission>What you approved</span><small data-lens-role="people">AI training · 12 months</small></dd></div>
+                    <div><dt>Your record</dt><dd data-audience-proof>Consent receipt</dd></div>
+                    <div><dt><span data-lens-role="people experts">Your payment</span><span data-lens-role="teams">Payment to the person</span><span data-lens-role="brands">What shoppers see</span></dt><dd data-audience-return>Your own currency</dd></div>
+                  </dl>
+                </div>
+                <div class="audience-lens__context">
+                  <span data-audience-stat>Most</span>
+                  <p data-audience-stat-label>of every licence goes to you, every time it’s used.</p>
+                </div>
+              </figure>
             </article>
           </div>
           </div>
@@ -578,24 +643,66 @@
             </div>
           </div>
 
-          <div class="verification-console receipt consent-receipt consent-receipt--terminal receipt-boundary receipt-system receipt-system--terminal" data-receipt-variant="denied" aria-label="Denied consent verification receipt">
-            <div class="console-head receipt-head consent-receipt__header">
-              <span>HQ / RECEIPTS.VERIFY</span>
-              <strong class="status status-denied" data-agent-status>Not allowed</strong>
+          <figure class="permission-check" data-receipt-variant="denied" aria-label="Denied consent verification receipt">
+            <figcaption class="pc-heading">
+              <strong>Consent check</strong>
+              <span>DEMO / CHECK-7F3C</span>
+            </figcaption>
+            <table class="pc-fields">
+              <thead>
+                <tr>
+                  <th scope="col"><span class="visually-hidden">Field</span></th>
+                  <th scope="col"><small>Request from</small><strong>AI lab</strong></th>
+                  <th scope="col"><small>Terms set by</small><strong>Thandi M.</strong></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Asset</th>
+                  <td>Face + voice</td>
+                  <td><span class="pc-rule"><i aria-hidden="true"></i>Face + voice</span></td>
+                </tr>
+                <tr class="pc-use">
+                  <th scope="row">Use</th>
+                  <td data-agent-use>Advertising</td>
+                  <td>
+                    <span class="pc-rule">
+                      <i aria-hidden="true"></i>
+                      <span class="pc-policy"><span>AI training allowed</span><span>Advertising excluded</span></span>
+                    </span>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">Term</th>
+                  <td>12 months</td>
+                  <td><span class="pc-rule"><i aria-hidden="true"></i>12 months</span></td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="pc-route" aria-hidden="true">
+              <span>Request</span><span>Your terms</span><span>Use</span>
+              <div class="pc-track"><i class="pc-trace"></i><i class="pc-gate"></i><i class="pc-tip"></i></div>
             </div>
-            <div class="consent-receipt__trace" aria-hidden="true"><i></i><i></i><i></i></div>
-            <p class="receipt-id consent-receipt__id">DEMO / CHECK-7F3C</p>
-            <pre><code>verify("did:hqp:7f3c", {
-  use: "<span data-agent-code-use>ad-creative</span>"
-})</code></pre>
-            <dl class="consent-receipt__fields">
-              <div><dt>Decision</dt><dd data-agent-decision>Request stopped</dd></div>
-              <div><dt>Reason</dt><dd data-agent-reason>Advertising not permitted</dd></div>
-              <div><dt>Terms checked</dt><dd data-agent-terms>Your terms</dd></div>
-            </dl>
-            <div class="receipt-signature consent-receipt__footer"><span aria-hidden="true"></span><span data-agent-footer>Your terms stay attached</span></div>
+            <div class="pc-record">
+              <div class="pc-verdict">
+                <span class="pc-record-label">Decision</span>
+                <strong data-agent-status>Not allowed</strong>
+                <span data-agent-decision>Request stopped</span>
+              </div>
+              <dl class="pc-details">
+                <div><dt>Reason</dt><dd data-agent-reason>Advertising not permitted</dd></div>
+                <div><dt>Terms checked</dt><dd data-agent-terms>Your terms</dd></div>
+              </dl>
+            </div>
+            <div class="pc-foot">
+              <div class="pc-sample">
+                <span>HQ / RECEIPTS.VERIFY</span>
+                <code>verify("did:hqp:7f3c", { use: "<span data-agent-code-use>ad-creative</span>" })</code>
+              </div>
+              <span class="pc-seal" data-agent-footer>Your terms stay attached</span>
+            </div>
             <p class="visually-hidden" data-agent-announcement aria-live="polite"></p>
-          </div>
+          </figure>
         </section>
 
         <section class="faq-section" aria-labelledby="faq-title">
@@ -626,17 +733,18 @@
         </section>
 
         <section class="final-action" aria-labelledby="final-action-title">
-          <div class="consent-topology consent-topology--final" data-receipt-variant="paid" aria-hidden="true">
-            <div class="consent-topology__boundary">
-              <svg viewBox="0 0 700 640"><path class="receipt-path" d="M112 132C216 168 244 260 350 320"></path><path class="receipt-path" d="M588 132C484 168 456 260 350 320"></path><path class="receipt-path receipt-path--return" d="M350 320C444 386 490 468 582 522"></path></svg>
-              <span class="receipt-node receipt-node--holder"><small>01 / Your face</small><strong>You</strong></span>
-              <span class="receipt-node receipt-node--permission"><small>02 / Your terms</small><strong>You approve</strong></span>
-              <span class="receipt-node receipt-node--value"><small>03 / Your money</small><strong>You get paid</strong></span>
-              <span class="receipt-core"><b>HQ</b><small>Receipt</small></span>
-              <span class="receipt-signature"><i></i>A receipt for every consent</span>
+          <figure class="closing-print">
+            <div class="closing-print__photo">
+              <img src="assets/hero-human.jpg" alt="" width="1024" height="1536" loading="lazy" decoding="async">
             </div>
-            <div class="receipt-statebar"><span>Paid in your own currency</span><strong>Majority to you</strong><code>RECEIPT_9QX2</code></div>
-          </div>
+            <figcaption class="closing-print__receipt">
+              <div class="closing-print__serial"><span>Sample consent receipt</span><span>RECEIPT_9QX2</span></div>
+              <div class="closing-print__return">
+                <span class="closing-print__arrow" aria-hidden="true"></span>
+                <div><strong>Majority to you</strong><span>Paid in your own currency</span></div>
+              </div>
+            </figcaption>
+          </figure>
           <div>
             <p class="eyebrow">Free to join · No token · You approve every use</p>
             <h2 class="type-display type-final" id="final-action-title">
@@ -665,21 +773,55 @@
               <a class="secondary-action" href="llms.txt">llms.txt</a>
             </div>
           </div>
-          <div class="business-network consent-topology consent-topology--business" data-receipt-variant="allowed" aria-label="A person connected to their terms, consent receipt and payment">
-            <div class="consent-topology__boundary">
-              <figure class="business-human-record">
-                <img src="assets/hero-human.jpg" alt="" width="1024" height="1536" loading="lazy" decoding="async">
-                <figcaption><span>One person</span><strong>Face · voice · expertise</strong><small>Their terms stay attached</small></figcaption>
-              </figure>
-              <svg viewBox="0 0 700 640" aria-hidden="true"><path class="receipt-path" d="M106 128C220 164 250 252 350 320"></path><path class="receipt-path" d="M594 128C480 164 450 252 350 320"></path><path class="receipt-path receipt-path--return" d="M350 320C442 390 500 462 594 518"></path></svg>
-              <span class="receipt-node receipt-node--holder"><small>01 / Person</small><strong>Human</strong></span>
-              <span class="receipt-node receipt-node--permission"><small>02 / Consent</small><strong>Checked</strong></span>
-              <span class="receipt-node receipt-node--value"><small>03 / Licence</small><strong>Paid</strong></span>
-              <span class="receipt-core"><b>HQ</b><small>Receipt</small></span>
-              <span class="receipt-signature"><i></i>Signed receipt per consent</span>
+          <figure class="proof-overview">
+            <figcaption class="po-mast">
+              <strong data-po-case="training agent">Consent check</strong><strong data-po-case="brand">Brand verification</strong>
+              <span>Sample transaction</span>
+            </figcaption>
+            <div class="po-folio">
+              <div class="po-origin">
+                <div class="po-portrait"><img src="assets/hero-human.jpg" alt="" width="1024" height="1536" decoding="async"></div>
+                <div class="po-signer"><small>Person / 7F3C</small><strong>Thandi M.</strong></div>
+              </div>
+              <div class="po-terms">
+                <small>Terms set by Thandi</small>
+                <strong data-po-case="training agent">Voice + likeness</strong><strong data-po-case="brand">Campaign likeness</strong>
+                <dl data-po-case="training agent">
+                  <div><dt>Permitted use</dt><dd>Model training</dd></div>
+                  <div><dt>Term</dt><dd>12 months</dd></div>
+                  <div><dt>Excluded</dt><dd>Advertising</dd></div>
+                </dl>
+                <dl data-po-case="brand">
+                  <div><dt>Publisher</dt><dd>Verified brand domain</dd></div>
+                  <div><dt>Scope</dt><dd>Approved campaign</dd></div>
+                  <div><dt>Term</dt><dd>Campaign term</dd></div>
+                </dl>
+              </div>
+              <div class="po-request">
+                <small data-po-case="training">Request from an AI lab</small><small data-po-case="agent">Request from an agent</small><small data-po-case="brand">Request from a brand</small>
+                <strong data-po-case="training">Model training</strong><strong data-po-case="agent">Advertising creative</strong><strong data-po-case="brand">Approved publishing</strong>
+                <span data-po-case="training agent">Voice + likeness · 12 months</span><span data-po-case="brand">Creator + brand domain</span>
+              </div>
+              <div class="po-ruling">
+                <div class="po-crossing" aria-hidden="true"><i></i></div>
+                <div class="po-verdict" data-po-case="training"><small>Matches her terms</small><strong>Allowed</strong><span>Signed consent receipt</span><code>RECEIPT_TRAIN_01</code></div>
+                <div class="po-verdict" data-po-case="agent"><small>Advertising excluded</small><strong>Stopped</strong><span>Denial record</span><code>RECEIPT_DENY_02</code></div>
+                <div class="po-verdict" data-po-case="brand"><small>Domain + signed order match</small><strong>Verified</strong><span>Signed order receipt</span><code>RECEIPT_BRAND_03</code></div>
+              </div>
+              <div class="po-outcome" data-po-case="training">
+                <i class="po-return-mark" aria-hidden="true"></i>
+                <div><small>Illustrative payment · local currency</small><strong>Majority to Thandi</strong></div>
+              </div>
+              <div class="po-outcome" data-po-case="agent">
+                <i class="po-stop-mark" aria-hidden="true"></i>
+                <div><small>Request stopped before use</small><strong>No licence. No payment.</strong></div>
+              </div>
+              <div class="po-outcome" data-po-case="brand">
+                <i class="po-verification-mark" aria-hidden="true"></i>
+                <div><small>Verified brand + creator</small><strong>A badge shoppers can check</strong></div>
+              </div>
             </div>
-            <div class="receipt-statebar"><span>Consent check</span><strong>Allowed</strong><code>RECEIPT_9QX2</code></div>
-          </div>
+          </figure>
         </section>
 
         <section class="buyer-paths" aria-labelledby="buyer-paths-title">
@@ -706,29 +848,65 @@
                 </ul>
               </div>
 
-              <div class="business-proof-column">
-                <aside class="receipt consent-receipt consent-receipt--business receipt-boundary" data-business-receipt data-receipt-variant="allowed" aria-label="Business consent receipt">
-                  <div class="receipt-head consent-receipt__header"><span>HQ / CONSENT RECEIPT</span><strong data-business-status>Consent recorded</strong></div>
-                  <div class="consent-receipt__trace" aria-hidden="true"><i></i><i></i><i></i></div>
-                  <p class="receipt-id consent-receipt__id" data-business-record>RECEIPT_TRAIN_01</p>
-                  <dl class="consent-receipt__fields">
-                    <div><dt>Person</dt><dd data-business-holder>One person</dd></div>
-                    <div><dt>Asset</dt><dd data-business-asset>Voice + likeness</dd></div>
-                    <div><dt>Request</dt><dd data-business-request>Model training</dd></div>
-                    <div><dt>Term</dt><dd data-business-term>12 months</dd></div>
-                    <div><dt>Decision</dt><dd data-business-decision>Allowed</dd></div>
-                  </dl>
-                  <div class="receipt-signature consent-receipt__footer"><span aria-hidden="true"></span>Signed receipt per consent</div>
-                </aside>
+              <figure class="case-proof" data-business-receipt data-receipt-variant="allowed">
+                <figcaption class="case-proof__caption">
+                  <span>Sample request</span>
+                  <strong data-business-request>Model training</strong>
+                  <span data-business-asset>Voice + likeness</span>
+                </figcaption>
 
-                <dl class="provenance-ledger">
+                <div class="case-proof__stage">
+                  <div class="case-proof__sample cs-training">
+                    <div class="cs-track">
+                      <small>Voice sample</small>
+                      <i class="cs-wave" aria-hidden="true"></i>
+                      <strong>isiZulu speech set</strong>
+                    </div>
+                    <i class="cs-transfer" aria-hidden="true"></i>
+                    <div class="cs-credit">
+                      <small>Per licensed use</small>
+                      <strong>Wallet credit</strong>
+                      <span>Majority to the person</span>
+                    </div>
+                  </div>
+                  <div class="case-proof__sample cs-advertising">
+                    <div class="cs-ad">
+                      <small>Requested placement</small>
+                      <strong>Ad creative</strong>
+                      <i class="cs-ad__trace" aria-hidden="true"></i>
+                    </div>
+                    <div class="cs-stop">
+                      <small>Excluded use</small>
+                      <strong>Advertising</strong>
+                      <span>No licence or payment</span>
+                    </div>
+                  </div>
+                  <div class="case-proof__sample cs-brand">
+                    <div class="cs-counterparts">
+                      <div><small>Publisher</small><strong>Verified domain</strong><i aria-hidden="true"></i></div>
+                      <div><small>Creator</small><strong>Signed order</strong><i aria-hidden="true"></i></div>
+                    </div>
+                    <div class="cs-brand__result">
+                      <i class="cs-imprint" aria-hidden="true"></i>
+                      <strong>Verified</strong><small>Shopper badge</small>
+                    </div>
+                  </div>
+                </div>
+
+                <dl class="case-proof__details">
+                  <div><dt>Person</dt><dd data-business-holder>One person</dd></div>
                   <div><dt>Origin</dt><dd data-provenance-origin>Shared by the person</dd></div>
                   <div><dt>Permission</dt><dd data-provenance-permission>Terms set by the person</dd></div>
+                  <div><dt>Term</dt><dd data-business-term>12 months</dd></div>
                   <div><dt>Record</dt><dd data-provenance-record>Signed consent receipt</dd></div>
                   <div><dt>Check</dt><dd data-provenance-status>Allowed for this use</dd></div>
                 </dl>
+                <div class="case-proof__result">
+                  <div><strong data-business-decision>Allowed</strong><span data-business-status>Consent recorded</span></div>
+                  <code data-business-record>RECEIPT_TRAIN_01</code>
+                </div>
                 <p class="visually-hidden" data-business-announcement aria-live="polite"></p>
-              </div>
+              </figure>
             </article>
           </div>
         </section>
@@ -770,32 +948,56 @@
             </div>
           </div>
 
-          <article class="protocol-demo-stage consent-receipt receipt-boundary" id="protocol-demo-stage" role="tabpanel" tabindex="0" data-protocol-state="request" data-receipt-variant="checked" aria-labelledby="protocol-tab-request">
-            <div class="receipt-head consent-receipt__header"><span data-protocol-index>GET /v1/receipts/rcpt_9QX2</span><strong data-protocol-status>Consent receipt</strong></div>
-            <div class="consent-receipt__trace" aria-hidden="true"><i></i><i></i><i></i></div>
-            <div class="protocol-demo-copy">
-              <p data-protocol-kicker>GET /receipts/{id}</p>
+          <article class="proof-audit" id="protocol-demo-stage" role="tabpanel" tabindex="0" data-protocol-state="request" data-receipt-variant="checked" aria-labelledby="protocol-tab-request">
+            <header class="proof-audit__mast">
+              <span>Sample transaction</span>
+              <strong data-audit-case="training agent">Thandi M. / 7F3C</strong>
+              <strong data-audit-case="brand">Brand + creator / signed order</strong>
+            </header>
+            <ol class="audit-ledger">
+              <li class="audit-event audit-ask">
+                <div class="audit-spine"><i aria-hidden="true"></i><span>01 / Ask</span></div>
+                <div class="audit-evidence">
+                  <div data-audit-case="training"><small>AI lab</small><strong>Model training</strong><span>isiZulu · Voice + likeness · 12 months</span></div>
+                  <div data-audit-case="agent"><small>Agent request</small><strong>Advertising creative</strong><span>Voice + likeness · 12 months</span></div>
+                  <div data-audit-case="brand"><small>Brand + creator</small><strong>Verify this campaign</strong><span>Campaign likeness · Publishing domain</span></div>
+                </div>
+              </li>
+              <li class="audit-event audit-check">
+                <div class="audit-spine"><i aria-hidden="true"></i><span>02 / Check</span></div>
+                <span class="audit-pending">Awaiting check</span>
+                <div class="audit-evidence">
+                  <div data-audit-case="training"><small>Person’s terms</small><strong>Allowed</strong><span>Model training · 12 months approved</span></div>
+                  <div data-audit-case="agent"><small>Person’s terms</small><strong>Request stopped</strong><span>Advertising excluded</span></div>
+                  <div data-audit-case="brand"><small>Provenance check</small><strong>Origin matches</strong><span>Brand domain + creator’s signed order</span></div>
+                </div>
+              </li>
+              <li class="audit-event audit-receipt">
+                <div class="audit-spine"><i aria-hidden="true"></i><span>03 / Receipt</span></div>
+                <span class="audit-pending">Awaiting record</span>
+                <div class="audit-evidence">
+                  <div data-audit-case="training"><small>Signed consent receipt</small><strong class="audit-record-id">RECEIPT_TRAIN_01</strong><span>Holder / 7F3C · Terms attached</span></div>
+                  <div data-audit-case="agent"><small>Denial record</small><strong class="audit-record-id">RECEIPT_DENY_02</strong><span>Excluded use recorded</span></div>
+                  <div data-audit-case="brand"><small>Signed order receipt</small><strong class="audit-record-id">RECEIPT_BRAND_03</strong><span>Brand + creator · Campaign scope</span></div>
+                </div>
+              </li>
+              <li class="audit-event audit-pay">
+                <div class="audit-spine"><i aria-hidden="true"></i><span>04 / Pay</span></div>
+                <span class="audit-pending">Awaiting outcome</span>
+                <div class="audit-evidence">
+                  <div data-audit-case="training"><small>Per licensed use</small><strong>Majority to Thandi</strong><span>Local currency · ZAR</span></div>
+                  <div data-audit-case="agent"><small>Use blocked</small><strong>No payment</strong><span>No licence issued</span></div>
+                  <div data-audit-case="brand"><small>Brand verified</small><strong>Verification seal</strong><span>For shoppers to check · No payout</span></div>
+                </div>
+              </li>
+            </ol>
+            <div class="audit-inspector">
+              <div class="audit-inspector__status"><span data-protocol-index>01 / REQUEST</span><b data-protocol-status>Requested</b></div>
               <h3 data-protocol-title>Verify a consent and its terms</h3>
               <p data-protocol-copy>Every consent is asked for, signed and receipted.</p>
+              <pre><code data-protocol-payload>use: model-training
+term_months: 12</code></pre>
             </div>
-            <pre class="protocol-demo-payload"><code data-protocol-payload>{
-  "holder": "did:hqp:7f3c…e21a",
-  "consent": ["voice", "likeness"],
-  "language": "isiZulu",
-  "use": ["model-training"],
-  "term_months": 12,
-  "payout": "per use, majority to holder",
-  "currency": "ZAR",
-  "signature": "valid"
-}</code></pre>
-            <dl class="consent-receipt__fields protocol-demo-fields">
-              <div><dt>Person</dt><dd>Consent on file</dd></div>
-              <div><dt>Use</dt><dd data-protocol-use>Model training</dd></div>
-              <div><dt>Decision</dt><dd data-protocol-decision>Waiting for check</dd></div>
-              <div><dt>Record</dt><dd data-protocol-record>REQUEST_01</dd></div>
-              <div><dt>Payment</dt><dd data-protocol-value>Majority to the person</dd></div>
-            </dl>
-            <div class="receipt-signature consent-receipt__footer"><span aria-hidden="true"></span><span data-protocol-footer>Terms stay attached</span></div>
           </article>
           <p class="visually-hidden" data-protocol-announcement aria-live="polite"></p>
         </section>

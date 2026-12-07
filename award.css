@@ -405,3 +405,119 @@
 }
 
 .award-page-hidden *,.award-page-hidden *::before,.award-page-hidden *::after{animation-play-state:paused!important}
+
+/* Phase 2 / Hero: the signal map is now the sole meaning-bearing visual.
+   Keep the retired atmospheric helpers inert even if an older cached script
+   briefly leaves one in the DOM. */
+.award-v2 .hero :is(.living-field,.human-spectrum){
+  display:none!important;
+  animation:none!important;
+}
+
+.award-v2 .hero :is(.living-field,.human-spectrum),
+.award-v2 .hero :is(.living-field,.human-spectrum) *,
+.award-v2 .hero :is(.living-field,.human-spectrum) *::before,
+.award-v2 .hero :is(.living-field,.human-spectrum) *::after{
+  animation:none!important;
+  transition:none!important;
+}
+
+/* Phase 1: the cinematic director owns when every expressive layer performs.
+   Product-state selectors still decide what the layer means. */
+:root.has-cinema-director {
+  --cinema-micro: 160ms;
+  --cinema-state: 360ms;
+  --cinema-story: 720ms;
+  --cinema-scene: 1200ms;
+  --cinema-beat: 90ms;
+  --cinema-delay-eyebrow: 32ms;
+  --cinema-delay-heading: 104ms;
+  --cinema-delay-visual: 216ms;
+  --cinema-delay-copy: 207ms;
+  --cinema-delay-actions: 293ms;
+  --cinema-delay-proof: 369ms;
+  --cinema-visual-duration: 920ms;
+  --cinema-ease-out: cubic-bezier(.16, 1, .3, 1);
+  --cinema-ease-io: cubic-bezier(.76, 0, .24, 1);
+}
+
+/* Visual enhancements are injected before first paint. Visibility is gated only
+   until the complete visual layer is present, so layout space is reserved and
+   the page cannot perform a second post-load composition. */
+html.has-cinema-director:not([data-cinema-ready="true"]) [data-award-visual] {
+  visibility: hidden;
+}
+
+html.has-cinema-director[data-cinema-ready="true"] [data-award-visual] {
+  visibility: visible;
+}
+
+.has-cinema-director [data-award-scene] {
+  --cinema-progress: 0;
+  --cinema-depth: 0px;
+  --cinema-light: 0;
+}
+
+/* Primed and offscreen scenes keep their composed frame but stop consuming
+   animation time. Entering and settled scenes resume from the same state. */
+.has-cinema-director [data-award-scene][data-cinema-phase="primed"] *,
+.has-cinema-director [data-award-scene][data-cinema-phase="primed"] *::before,
+.has-cinema-director [data-award-scene][data-cinema-phase="primed"] *::after,
+.has-cinema-director [data-award-scene][data-cinema-phase="offscreen"] *,
+.has-cinema-director [data-award-scene][data-cinema-phase="offscreen"] *::before,
+.has-cinema-director [data-award-scene][data-cinema-phase="offscreen"] *::after {
+  animation-play-state: paused !important;
+}
+
+/* The primary beats arrive in a fixed order while each scene keeps its own
+   art direction and internal animation. */
+.has-cinema-director [data-award-scene][data-cinema-phase="entering"] .eyebrow {
+  transition-delay: var(--cinema-delay-eyebrow);
+}
+
+.has-cinema-director [data-award-scene][data-cinema-phase="entering"] :is(.type-display,.type-scene,.type-section,.type-functional) {
+  transition-delay: var(--cinema-delay-heading);
+}
+
+.has-cinema-director [data-award-scene][data-cinema-phase="entering"] [data-award-visual] {
+  animation: cinema-visual-resolve var(--cinema-visual-duration) var(--cinema-delay-visual) var(--cinema-ease-out) both;
+}
+
+.has-cinema-director [data-award-scene][data-cinema-phase="entering"] :is(
+  .signal-portrait,
+  .stakes-scene__portrait,
+  .about-portrait,
+  .business-human-record,
+  [data-award-visual]
+) {
+  will-change: opacity, filter, transform, clip-path;
+}
+
+.has-cinema-director [data-award-scene]:is([data-cinema-phase="settled"],[data-cinema-phase="offscreen"]) :is(
+  .signal-portrait,
+  .stakes-scene__portrait,
+  .about-portrait,
+  .business-human-record,
+  [data-award-visual]
+) {
+  will-change: auto;
+}
+
+.has-cinema-director [data-award-scene][data-cinema-phase="offscreen"] {
+  --scene-shift: 0px !important;
+}
+
+@keyframes cinema-visual-resolve {
+  0% { opacity: 0; filter: saturate(.62) contrast(.96) brightness(1.08); }
+  42% { opacity: 1; filter: saturate(.88) contrast(1.02) brightness(1.025); }
+  100% { opacity: 1; filter: saturate(1) contrast(1) brightness(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.has-cinema-director [data-award-visual] { visibility: visible; }
+  .has-cinema-director [data-award-scene][data-cinema-phase] [data-award-visual] {
+    animation: none !important;
+    filter: none !important;
+    opacity: 1 !important;
+  }
+}

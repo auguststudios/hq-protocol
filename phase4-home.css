@@ -1,0 +1,858 @@
+/* ========================================================================== 
+   HQ Protocol / Phase 4 — Home story
+
+   Phase 4 composes the Problem, Journey, Value Return, Audience and Agent
+   chapters into one legible narrative. It changes only visual composition,
+   motion and interaction feedback. Product copy and state remain untouched.
+   ========================================================================== */
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 {
+  --p4-rule: color-mix(in srgb, var(--p0-ink) 20%, transparent);
+  --p4-rule-dark: color-mix(in srgb, var(--p0-paper) 18%, transparent);
+  --p4-panel: color-mix(in srgb, var(--p0-paper-bright) 97%, var(--p0-paper));
+  --p4-shadow: 0 2rem 5rem color-mix(in srgb, var(--p0-ink) 10%, transparent);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .route-home > :is(
+  .stakes-scene,
+  .journey,
+  .ownership-chapter,
+  .technical-scene
+) {
+  scroll-margin-top: var(--header-h);
+}
+
+/* The spine keeps the existing continuous progress model so its line and
+   marker always share one position source. Phase 4 only refines its finish. */
+html.story-v4 body[data-current-route="home"] .story-spine__track i {
+  transition: height var(--p0-preview) linear;
+}
+
+html.story-v4 body[data-current-route="home"] .story-spine__track b {
+  box-shadow: 0 0 0 .2rem var(--p0-paper-bright), 0 0 0 .28rem var(--p0-ink);
+}
+
+/* --------------------------------------------------------------------------
+   02 / Problem — evidence first, then the human consequence.
+   -------------------------------------------------------------------------- */
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .stakes-scene {
+  min-height: 0 !important;
+  display: grid !important;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: auto auto auto;
+  gap: clamp(2rem, 4vw, 4.5rem);
+  padding: clamp(4.5rem, 8svh, 7rem) var(--gutter) clamp(5rem, 9svh, 8rem) !important;
+  overflow: clip;
+  background: var(--p0-paper-bright);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .stakes-scene::before {
+  display: none;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .stakes-scene__intro {
+  grid-column: 1 / span 5 !important;
+  grid-row: 1 !important;
+  align-self: center;
+  padding: 0 !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .stakes-scene__intro h2 {
+  max-width: 8.4ch;
+  font-size: clamp(4.1rem, 6.6vw, 7.65rem);
+  line-height: .86;
+  text-wrap: balance;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .stakes-scene__intro > p:last-child {
+  max-width: 43ch;
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .stakes-scene__portrait {
+  grid-column: 6 / -1 !important;
+  grid-row: 1 !important;
+  min-height: 32rem !important;
+  max-height: min(46rem, calc(100svh - 10rem));
+  aspect-ratio: 7 / 6;
+  align-self: stretch;
+  border: 1px solid var(--p0-ink);
+  box-shadow: .75rem .75rem 0 color-mix(in srgb, var(--p0-ink) 7%, transparent);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .stakes-scene__portrait img {
+  object-position: 34% center;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .stakes-scene__human {
+  grid-column: 1 / span 5 !important;
+  grid-row: 2 !important;
+  align-self: start;
+  margin: 0 !important;
+  padding: clamp(2rem, 3vw, 3rem) 0 0;
+  border-top: 1px solid var(--p0-ink);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .stakes-scene__human h3 {
+  max-width: 13ch;
+  margin-top: .8rem;
+  font-size: clamp(2.5rem, 4vw, 4.5rem);
+  line-height: .94;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .stakes-scene__facts {
+  grid-column: 6 / -1 !important;
+  grid-row: 2 !important;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-self: start;
+  margin: 0 !important;
+  border-top: 1px solid var(--p0-ink);
+  border-bottom: 1px solid var(--p0-ink);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .stakes-scene__facts > div {
+  min-width: 0;
+  min-height: 19rem;
+  display: grid;
+  align-content: start;
+  grid-template-rows: auto 1fr auto;
+  gap: 1rem;
+  padding: clamp(1.35rem, 2vw, 2rem);
+  border-right: 1px solid var(--p4-rule);
+  background: transparent;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .stakes-scene__facts > div:last-child {
+  border-right: 0;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .stakes-scene__facts dt {
+  font-size: clamp(3.15rem, 4.7vw, 5.6rem);
+  letter-spacing: -.08em;
+  line-height: .82;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .stakes-scene__facts > div:nth-child(2) dt {
+  color: var(--p0-signal);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .stakes-scene__resolution {
+  grid-column: 6 / -1 !important;
+  grid-row: 3 !important;
+  max-width: 29ch;
+  margin: 0 !important;
+  padding: clamp(2rem, 3vw, 3.5rem) 0 0 clamp(1rem, 4vw, 4rem);
+  border-left: 2px solid var(--p0-signal);
+  font-family: var(--human);
+  font-size: clamp(2rem, 3.15vw, 3.8rem);
+  font-style: italic;
+  line-height: .98;
+}
+
+/* Phase 4 story response is additive: every settled element remains visible. */
+html.story-v4 .stakes-scene.phase4-response[data-phase4-mode="story"] .stakes-scene__portrait {
+  animation: p4-problem-picture 1.15s var(--p0-ease-out) 1 both;
+}
+
+html.story-v4 .stakes-scene.phase4-response[data-phase4-mode="story"] .stakes-scene__facts > div {
+  animation: p4-evidence-arrive .72s var(--p0-ease-out) 1 both;
+}
+
+html.story-v4 .stakes-scene.phase4-response[data-phase4-mode="story"] .stakes-scene__facts > div:nth-child(2) { animation-delay: 90ms; }
+html.story-v4 .stakes-scene.phase4-response[data-phase4-mode="story"] .stakes-scene__facts > div:nth-child(3) { animation-delay: 180ms; }
+
+@keyframes p4-problem-picture {
+  0% { clip-path: inset(0); filter: grayscale(.72) contrast(.94); transform: scale(1.012); }
+  70% { clip-path: inset(0); filter: grayscale(.18) contrast(1.04); transform: scale(1); }
+  100% { clip-path: inset(0); filter: none; transform: none; }
+}
+
+@keyframes p4-evidence-arrive {
+  0% { opacity: .58; transform: translateY(1.25rem); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* --------------------------------------------------------------------------
+   03 / Journey — one person, five stable states.
+   -------------------------------------------------------------------------- */
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .journey {
+  padding-top: clamp(4.5rem, 8svh, 7rem);
+  padding-bottom: clamp(5rem, 9svh, 8rem);
+  background: var(--p0-paper);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .journey-intro {
+  margin-bottom: clamp(2rem, 4vw, 4rem);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .journey-tabs button {
+  position: relative;
+  overflow: visible;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .journey-tabs button::after {
+  position: absolute;
+  z-index: 5;
+  top: 50%;
+  right: -1px;
+  width: clamp(1rem, 2vw, 2rem);
+  height: 2px;
+  background: var(--p0-signal);
+  content: "";
+  opacity: 0;
+  transform: translate(100%, -50%) scaleX(0);
+  transform-origin: left;
+  transition: opacity var(--p0-preview) ease, transform var(--p0-commit) var(--p0-ease-out);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .journey-tabs button[aria-selected="true"]::after {
+  opacity: 1;
+  transform: translate(100%, -50%) scaleX(1);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .journey-tabs button[aria-selected="true"] {
+  box-shadow: inset .35rem 0 0 var(--p0-signal);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .journey-stage {
+  box-shadow: .75rem .75rem 0 color-mix(in srgb, var(--p0-ink) 7%, transparent), var(--p4-shadow);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .journey:is(
+  [data-award-state="detected"],
+  [data-award-state="terms"],
+  [data-award-state="checked"]
+) .receipt-journey .receipt-signature > span[aria-hidden="true"] {
+  background: var(--p0-ink-soft);
+  box-shadow: none;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .journey:is(
+  [data-award-state="issued"],
+  [data-award-state="paid"]
+) .receipt-journey {
+  box-shadow: inset .3rem 0 0 var(--p0-signal);
+}
+
+/* --------------------------------------------------------------------------
+   04 / Value return — one event, one receipt, one dominant return.
+   -------------------------------------------------------------------------- */
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .ownership-chapter {
+  display: block !important;
+  min-height: 0;
+  padding-top: clamp(4.5rem, 8svh, 7rem) !important;
+  padding-bottom: 0 !important;
+  background: linear-gradient(180deg, var(--p0-paper), var(--p0-paper-bright));
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .ownership-chapter > .value-statement {
+  min-height: 0 !important;
+  display: grid !important;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: end;
+  gap: clamp(1.5rem, 3vw, 3rem);
+  padding: 0 0 clamp(3rem, 5vw, 5rem) !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .ownership-chapter > .value-statement h2 {
+  grid-column: 1 / span 6 !important;
+  max-width: 8ch;
+  font-size: clamp(4.4rem, 7.2vw, 8.2rem);
+  line-height: .83;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .ownership-chapter > .value-statement > p {
+  grid-column: 9 / -1 !important;
+  align-self: center;
+  max-width: 32rem;
+  padding: 0 !important;
+  font-size: clamp(1.05rem, 1.35vw, 1.3rem);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .ownership-chapter > .settlement-story {
+  margin-top: 0 !important;
+  box-shadow: .75rem .75rem 0 color-mix(in srgb, var(--p0-ink) 7%, transparent), var(--p4-shadow);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .settlement-node--buyer::before {
+  animation: none !important;
+  opacity: .32;
+  box-shadow: none !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .settlement-connector i::after {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: .65rem;
+  aspect-ratio: 1;
+  border-top: 2px solid var(--p0-signal);
+  border-right: 2px solid var(--p0-signal);
+  content: "";
+  transform: translate(-.1rem, -50%) rotate(45deg);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .settlement-destination--operations {
+  animation: none !important;
+  filter: saturate(.55) !important;
+  opacity: .74 !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .ledger-comparison {
+  margin-top: clamp(2.5rem, 4vw, 4.5rem) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Audience — replace the abstract prism with the same relationship record.
+   -------------------------------------------------------------------------- */
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .audience-section {
+  margin-top: clamp(5rem, 9vw, 9rem);
+  border-right: 0;
+  border-left: 0;
+  box-shadow: none;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .audience-heading {
+  padding: clamp(2rem, 3vw, 3rem);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .audience-selector {
+  padding-inline: clamp(2rem, 3vw, 3rem);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .audience-panel--live {
+  min-height: 38rem;
+  grid-template-columns: minmax(0, 1.08fr) minmax(28rem, .92fr);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .audience-panel__proof {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  align-content: start;
+  gap: clamp(1.5rem, 2.5vw, 2.5rem);
+  padding: clamp(2rem, 3.5vw, 4rem);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .identity-prism {
+  position: relative;
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
+  gap: clamp(.65rem, 1vw, 1rem);
+  margin: 0;
+  padding: 1rem 0;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .identity-prism::before {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  right: 4%;
+  left: 4%;
+  height: 2px;
+  background: var(--p0-signal);
+  content: "";
+  transform: translateY(-50%);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .identity-prism::after {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  right: 3.5%;
+  width: .7rem;
+  aspect-ratio: 1;
+  border-top: 2px solid var(--p0-signal);
+  border-right: 2px solid var(--p0-signal);
+  content: "";
+  transform: translateY(-50%) rotate(45deg);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .identity-prism__halo {
+  display: none !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .identity-prism__core,
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .identity-prism__orbit {
+  position: relative !important;
+  z-index: 2;
+  inset: auto !important;
+  width: auto;
+  min-width: 0;
+  min-height: 7.5rem;
+  aspect-ratio: auto;
+  display: grid;
+  place-content: center;
+  padding: 1rem;
+  border: 1px solid var(--p4-rule-dark);
+  border-radius: 0 !important;
+  background: var(--p0-dark);
+  box-shadow: none;
+  color: var(--p0-paper);
+  font: 700 var(--p0-label)/1.25 var(--mono);
+  letter-spacing: .07em;
+  text-align: center;
+  transform: none;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .identity-prism__core {
+  border-color: var(--p0-signal-deep);
+  background: var(--p0-signal-deep);
+  color: white;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .identity-prism__orbit:last-child {
+  border-color: var(--p0-signal);
+  box-shadow: inset 0 -.28rem 0 var(--p0-signal);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .identity-prism__core::after,
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .identity-prism__orbit::after {
+  position: absolute;
+  right: -.55rem;
+  bottom: -.55rem;
+  width: .7rem;
+  aspect-ratio: 1;
+  border: 2px solid var(--p0-dark);
+  background: var(--p0-paper-bright);
+  content: "";
+  transform: rotate(45deg);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .identity-prism__core::after {
+  background: var(--p0-signal);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .audience-proof-ledger {
+  border-top: 1px solid var(--p4-rule-dark);
+  border-bottom: 1px solid var(--p4-rule-dark);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .audience-proof-ledger > div {
+  min-height: 4.5rem;
+  display: grid;
+  align-content: center;
+  padding: .8rem 0;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .audience-proof-state {
+  border-left: 3px solid var(--p0-signal);
+  padding-left: 1.25rem;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .audience-section:is(:has(.audience-selector button:hover), :has(.audience-selector button:focus-visible)) .audience-panel__proof {
+  box-shadow: inset 0 0 0 1px var(--p0-signal);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .audience-section.phase4-response[data-phase4-family="audience"] .identity-prism__core {
+  animation: p4-record-node .64s var(--p0-ease-out) 1 both;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .audience-section.phase4-response[data-phase4-family="audience"] .identity-prism__orbit {
+  animation: p4-record-node .64s var(--p0-ease-out) 1 both;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .audience-section.phase4-response[data-phase4-family="audience"] .identity-prism__orbit--a { animation-delay: 120ms; }
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .audience-section.phase4-response[data-phase4-family="audience"] .identity-prism__orbit--b { animation-delay: 240ms; }
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .audience-section.phase4-response[data-phase4-family="audience"] .identity-prism__orbit--c { animation-delay: 360ms; }
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .audience-section.phase4-response[data-phase4-family="audience"] .audience-proof-ledger > div {
+  animation: p4-ledger-lock .55s var(--p0-ease-out) 1 both;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .audience-section.phase4-response[data-phase4-family="audience"] .audience-proof-ledger > div:nth-child(2) { animation-delay: 100ms; }
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .audience-section.phase4-response[data-phase4-family="audience"] .audience-proof-ledger > div:nth-child(3) { animation-delay: 200ms; }
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .audience-section.phase4-response[data-phase4-family="audience"] .audience-proof-ledger > div:nth-child(4) { animation-delay: 300ms; }
+
+@keyframes p4-record-node {
+  0% { opacity: .58; transform: translateX(-1rem) scale(.96); filter: saturate(.6); }
+  65% { opacity: 1; transform: translateX(0) scale(1.03); filter: saturate(1.1); }
+  100% { opacity: 1; transform: none; filter: none; }
+}
+
+@keyframes p4-ledger-lock {
+  0% { opacity: .62; border-color: transparent; transform: translateY(.65rem); }
+  100% { opacity: 1; border-color: var(--p4-rule-dark); transform: none; }
+}
+
+/* --------------------------------------------------------------------------
+   05 / Agent check — request, terms gate, decision, inspectable record.
+   -------------------------------------------------------------------------- */
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .technical-scene {
+  min-height: max(46rem, 88svh) !important;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(2rem, 4vw, 4.5rem);
+  align-items: center;
+  padding: clamp(4.5rem, 8svh, 7rem) var(--gutter) !important;
+  background: var(--p0-dark);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .technical-copy {
+  grid-column: 1 / span 4;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .technical-copy h2 {
+  max-width: 9.5ch;
+  font-size: clamp(3.45rem, 5vw, 6.2rem);
+  line-height: .88;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .technical-scene > .verification-console {
+  grid-column: 5 / -1;
+  width: 100%;
+  max-width: none;
+  box-shadow: .85rem .85rem 0 color-mix(in srgb, var(--p0-signal) 12%, transparent), var(--p4-shadow);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .technical-scene .request-beam__path {
+  isolation: isolate;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .technical-scene .request-beam__path::before {
+  transform-origin: left center;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .technical-scene .request-beam__path::after {
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  border: 0;
+  border-radius: 0;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .agent-demo-switch button[aria-pressed="true"] {
+  box-shadow: inset 0 -.25rem 0 color-mix(in srgb, white 35%, transparent), 0 0 1.2rem var(--p0-glow-soft);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .audience-selector button[aria-selected="true"],
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .agent-demo-switch button[aria-pressed="true"] {
+  border-color: var(--p0-signal-deep);
+  background: var(--p0-signal-deep);
+  color: white;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .agent-demo-switch button[aria-pressed="true"]::before {
+  background: var(--p0-signal-deep);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .technical-scene[data-agent-decision="denied"] {
+  --agent5-tone: var(--signal-pale);
+  --agent5-tone-soft: color-mix(in srgb, var(--signal-pale) 15%, transparent);
+  --agent5-tone-faint: color-mix(in srgb, var(--signal-pale) 6%, transparent);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4 .technical-scene:is(:has([data-agent-policy]:hover), :has([data-agent-policy]:focus-visible)) > .verification-console {
+  border-color: var(--p0-signal);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive composition — designed, not merely scaled.
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1100px) {
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .stakes-scene__intro {
+    grid-column: 1 / -1 !important;
+    grid-row: 1 !important;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .stakes-scene__facts {
+    grid-column: 1 / -1 !important;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .stakes-scene__facts > div { min-height: 14rem; }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .journey-tabs button::after { display: none; }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .journey-tabs button[aria-selected="true"] {
+    box-shadow: inset 0 -.3rem 0 var(--p0-signal);
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .identity-prism {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .identity-prism::before,
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .identity-prism::after {
+    display: none;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .technical-copy { grid-column: 1 / span 5; }
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .technical-scene > .verification-console { grid-column: 6 / -1; }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 :is(
+    .journey-tabs button,
+    .audience-selector button
+  ):focus-visible {
+    outline-offset: -3px;
+    box-shadow: inset 0 0 0 3px var(--p0-signal);
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1100px) {
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .stakes-scene__portrait {
+    grid-column: 1 / span 7 !important;
+    grid-row: 2 !important;
+    min-height: 0 !important;
+    max-height: none;
+    aspect-ratio: 16 / 9;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .stakes-scene__human {
+    grid-column: 8 / -1 !important;
+    grid-row: 2 !important;
+    align-self: center;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .stakes-scene__facts { grid-row: 3 !important; }
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .stakes-scene__resolution { grid-column: 3 / -1 !important; grid-row: 4 !important; }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .audience-panel--live {
+    grid-template-columns: minmax(0, 1fr) minmax(24rem, .92fr);
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .audience-panel__copy {
+    border-right: 1px solid var(--p0-ink);
+    border-bottom: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .stakes-scene {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(5, auto);
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .stakes-scene__intro,
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .stakes-scene__portrait,
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .stakes-scene__human,
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .stakes-scene__facts,
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .stakes-scene__resolution {
+    grid-column: 1 / -1 !important;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .stakes-scene__portrait {
+    grid-row: 2 !important;
+    min-height: 0 !important;
+    max-height: none;
+    aspect-ratio: 16 / 10;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .stakes-scene__human { grid-row: 3 !important; }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .stakes-scene__facts {
+    grid-row: 4 !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .stakes-scene__facts > div:last-child {
+    grid-column: 1 / -1;
+    border-top: 1px solid var(--p4-rule);
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .stakes-scene__resolution { grid-row: 5 !important; }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .journey-stage {
+    grid-template-columns: 1fr;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .journey-visual {
+    min-height: clamp(31rem, 78vw, 38rem);
+    border-right: 0;
+    border-bottom: 1px solid var(--p0-ink);
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .journey-story {
+    min-height: 0;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .ownership-chapter > .value-statement {
+    display: block !important;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .ownership-chapter > .value-statement > p {
+    margin-top: 1.75rem;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .audience-panel--live {
+    min-height: 0;
+    grid-template-columns: 1fr;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .audience-panel__copy {
+    border-right: 0;
+    border-bottom: 1px solid var(--p0-ink);
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .technical-scene {
+    display: block !important;
+    min-height: 0 !important;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .technical-scene > .verification-console {
+    margin-top: 3rem;
+  }
+}
+
+@media (max-width: 760px) {
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .stakes-scene {
+    display: block !important;
+    padding: 4rem var(--gutter) 5rem !important;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .stakes-scene__intro h2 {
+    max-width: 9ch;
+    font-size: clamp(3.45rem, 16vw, 5rem);
+    line-height: .88;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .stakes-scene__portrait {
+    min-height: 25rem !important;
+    max-height: none;
+    margin-top: 2.5rem;
+    aspect-ratio: 4 / 5;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .stakes-scene__human {
+    margin-top: 3.5rem !important;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .stakes-scene__facts {
+    grid-template-columns: 1fr;
+    margin-top: 2.5rem !important;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .stakes-scene__facts > div {
+    min-height: 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--p4-rule);
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .stakes-scene__facts > div:last-child { border-bottom: 0; }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .stakes-scene__resolution {
+    margin-top: 3rem !important;
+    padding: 1.5rem 0 0 1.25rem;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .journey {
+    padding-top: 4rem;
+    padding-bottom: 5rem;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .journey-tabs button::after { display: none; }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .ownership-chapter {
+    padding-top: 4rem !important;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .ownership-chapter > .value-statement {
+    display: block !important;
+    padding-bottom: 2.75rem !important;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .ownership-chapter > .value-statement h2 {
+    max-width: 7.5ch;
+    font-size: clamp(3.75rem, 18vw, 5.4rem);
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .ownership-chapter > .value-statement > p {
+    margin-top: 1.75rem;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .audience-section {
+    margin-top: 4rem;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .audience-selector {
+    padding-inline: 1rem;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .audience-panel--live {
+    min-height: 0;
+    grid-template-columns: 1fr;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .audience-panel__proof {
+    padding: 2rem 1rem;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .identity-prism {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .identity-prism__core,
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .identity-prism__orbit {
+    min-height: 6rem;
+    padding: .75rem;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .technical-scene {
+    display: block !important;
+    min-height: 0 !important;
+    padding: 4rem var(--gutter) 5rem !important;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .technical-scene > .verification-console {
+    margin-top: 3rem;
+  }
+}
+
+@media (min-width: 1101px) and (max-height: 760px) {
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .stakes-scene {
+    padding-top: 3rem !important;
+    padding-bottom: 4rem !important;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .stakes-scene__portrait {
+    min-height: 26rem !important;
+    max-height: 34rem;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .journey {
+    min-height: 0 !important;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .journey-markers {
+    display: none !important;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .ownership-chapter > .value-statement {
+    padding-bottom: 2.5rem !important;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .technical-scene {
+    min-height: 44rem !important;
+    padding-top: 3rem !important;
+    padding-bottom: 3rem !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .phase4-response,
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .phase4-response *,
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .phase4-response *::before,
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .phase4-response *::after {
+    animation: none !important;
+    transition-duration: 1ms !important;
+  }
+}
+
+@media (forced-colors: active) {
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .identity-prism::before,
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .settlement-connector i {
+    background: CanvasText !important;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .identity-prism__core,
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .identity-prism__orbit,
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4 .audience-panel__proof {
+    border: 1px solid CanvasText !important;
+  }
+}

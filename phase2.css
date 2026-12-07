@@ -1,0 +1,82 @@
+/*
+ * Phase 2 production translation
+ *
+ * This layer carries the approved Phase 1 storyboard grammar into the live
+ * routes. It intentionally owns composition only. Copy, route structure,
+ * forms, state and interaction logic remain in the existing production files.
+ */
+
+html.experience-v3.story-v2 {
+  --p2-paper: var(--p0-paper);
+  --p2-ink: var(--p0-ink);
+  --p2-signal: var(--p0-signal);
+  --p2-signal-deep: var(--p0-signal-deep);
+  --p2-line: var(--p0-line);
+  --p2-line-soft: var(--p0-line-soft);
+  --p2-panel: color-mix(in srgb, var(--p0-paper-bright) 94%, white);
+  --p2-dark: var(--p0-dark);
+  --p2-ease: var(--p0-ease-out);
+  --p2-outline: 2px solid currentColor;
+}
+
+html.experience-v3.story-v2 :is(
+  .signal-stage,
+  .journey-stage,
+  .settlement-story,
+  .verification-console,
+  .business-network,
+  .purpose-signal
+) {
+  isolation: isolate;
+}
+
+html.experience-v3.story-v2 :is(
+  .journey-tabs button,
+  .agent-demo-switch button,
+  .hero-actions a,
+  .hero-actions button
+):focus-visible {
+  outline: var(--p2-outline);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.experience-v3.story-v2 :is(
+    .signal-stage,
+    .journey,
+    .settlement-story,
+    .technical-scene,
+    .business-hero,
+    .purpose-scene
+  ),
+  html.experience-v3.story-v2 :is(
+    .signal-stage,
+    .journey,
+    .settlement-story,
+    .technical-scene,
+    .business-hero,
+    .purpose-scene
+  ) *,
+  html.experience-v3.story-v2 :is(
+    .signal-stage,
+    .journey,
+    .settlement-story,
+    .technical-scene,
+    .business-hero,
+    .purpose-scene
+  ) *::before,
+  html.experience-v3.story-v2 :is(
+    .signal-stage,
+    .journey,
+    .settlement-story,
+    .technical-scene,
+    .business-hero,
+    .purpose-scene
+  ) *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 1ms !important;
+  }
+}

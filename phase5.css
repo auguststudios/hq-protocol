@@ -1,0 +1,1156 @@
+/* ========================================================================== 
+   HQ Protocol / Phase 5 — Decision and return scenes
+
+   This layer owns the two causal proof sequences on Home:
+   04 / a licensed use becomes a receipt, splits, and returns value;
+   05 / an outside request reaches the holder's terms and becomes a record.
+
+   Phase 5 changes no product copy, state, controls, DOM order or semantics.
+   Every frame is comprehensible when still; motion only reveals causality.
+   ========================================================================== */
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 {
+  --p5-forward: color-mix(in srgb, var(--p0-ink) 42%, transparent);
+  --p5-forward-dark: color-mix(in srgb, var(--p0-paper) 34%, transparent);
+  --p5-return: var(--p0-signal);
+  --p5-return-deep: var(--p0-signal-deep);
+  --p5-proof-ease: cubic-bezier(.16, 1, .3, 1);
+  --p5-route-ease: cubic-bezier(.62, 0, .18, 1);
+  --p5-value-duration: 5.15s;
+}
+
+/* --------------------------------------------------------------------------
+   04 / VALUE RETURN — stable proof frame
+
+   The forward rail is deliberately neutral. Signal red is reserved for the
+   decision, signed receipt, branch, and the reverse return rail.
+   -------------------------------------------------------------------------- */
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-flow::before {
+  height: 1px;
+  background: var(--p5-forward);
+  box-shadow: none;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-connector i {
+  height: 1px;
+  background: var(--p5-forward);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-connector i::after {
+  border-color: var(--p5-forward);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-node--check {
+  box-shadow: inset 0 -.24rem 0 color-mix(in srgb, var(--p5-return) 14%, transparent);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-node--check b {
+  border-color: var(--p5-return);
+  background: color-mix(in srgb, var(--p5-return) 5%, var(--p0-paper-bright));
+  color: var(--p5-return-deep);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-node--receipt {
+  box-shadow: inset .28rem 0 0 var(--p5-return);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-node--receipt::before {
+  transform-origin: top center;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-flow::after {
+  border-color: var(--p5-return);
+  box-shadow: 0 0 0 .3rem color-mix(in srgb, var(--p5-return) 10%, transparent);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-destinations::before {
+  background: var(--p5-return);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-destinations::after {
+  background: color-mix(in srgb, var(--p5-return) 38%, var(--p0-ink) 16%);
+  opacity: .58;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-destination--operations {
+  filter: none !important;
+  opacity: 1 !important;
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--p0-ink) 4%, transparent) 1px, transparent 1px),
+    color-mix(in srgb, var(--p0-paper-bright) 94%, var(--p0-paper));
+  background-size: 25% 100%, auto;
+  color: color-mix(in srgb, var(--p0-ink) 78%, transparent);
+}
+
+/* The bottom strip is a receipt-recurrence trace, not a second value route.
+   Its source diamond and arrow read with the existing approved-use statement:
+   another approved use produces another inspectable receipt. */
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-loop {
+  grid-template-columns: minmax(11rem, auto) auto minmax(4rem, 1fr);
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--p5-return) 4%, transparent), transparent 55%),
+    var(--p0-paper-bright);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-loop > span {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-loop i {
+  position: relative;
+  display: block;
+  grid-column: 3;
+  grid-row: 1;
+  height: 2px;
+  background: var(--p5-return);
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-loop i::before {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: .62rem;
+  aspect-ratio: 1;
+  border-top: 2px solid var(--p5-return);
+  border-right: 2px solid var(--p5-return);
+  content: "";
+  transform: translate(-.05rem, -50%) rotate(45deg);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-loop b {
+  grid-column: 2;
+  grid-row: 1;
+  border-color: var(--p5-return);
+  background: var(--p0-paper-bright);
+  box-shadow: 0 0 0 .26rem color-mix(in srgb, var(--p5-return) 9%, transparent);
+}
+
+/* Remove inherited timelines only inside the two Phase 5 proof scenes. One
+   cue-driven choreography below becomes the single animation owner. */
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story :is(
+  .settlement-story__oneoff i,
+  .settlement-connector i,
+  .settlement-node--check,
+  .settlement-node--check b,
+  .settlement-node--receipt,
+  .settlement-node--receipt dl div,
+  .settlement-destinations,
+  .settlement-destination--holder,
+  .settlement-destination--operations,
+  .settlement-packet,
+  .settlement-loop i,
+  .settlement-loop b
+) {
+  animation: none !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-story__oneoff em::before,
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-node--buyer::before,
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-node--receipt::before,
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-node--receipt dl div:first-child::before,
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-flow::before,
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-flow::after,
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-destinations::before,
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-destinations::after,
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-destination--holder::before,
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-destination--holder::after {
+  animation: none !important;
+}
+
+/* One licensed event: origin -> terms -> receipt -> split -> holder -> back. */
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter.phase3-replay > .settlement-story .settlement-node--buyer::before {
+  animation: p5-value-origin .8s .04s var(--p5-proof-ease) 1 both !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter.phase3-replay > .settlement-story .settlement-flow::before {
+  animation: p5-value-forward-rail 2.45s .12s var(--p5-route-ease) 1 both !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter.phase3-replay > .settlement-story .settlement-connector--first i {
+  animation: p5-value-connector .68s .48s var(--p5-route-ease) 1 both !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter.phase3-replay > .settlement-story .settlement-node--check {
+  animation: p5-value-check .82s 1.02s var(--p5-proof-ease) 1 both !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter.phase3-replay > .settlement-story .settlement-node--check b {
+  animation: p5-value-decision .72s 1.18s var(--p5-proof-ease) 1 both !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter.phase3-replay > .settlement-story .settlement-connector--second i {
+  animation: p5-value-connector .72s 1.55s var(--p5-route-ease) 1 both !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter.phase3-replay > .settlement-story .settlement-node--receipt {
+  animation: p5-value-receipt .92s 2.02s var(--p5-proof-ease) 1 both !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter.phase3-replay > .settlement-story .settlement-node--receipt::before {
+  animation: p5-value-receipt-spine .76s 2.08s var(--p5-route-ease) 1 both !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter.phase3-replay > .settlement-story .settlement-node--receipt dl div {
+  animation: p5-value-row .5s var(--p5-proof-ease) 1 both !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter.phase3-replay > .settlement-story .settlement-node--receipt dl div:nth-child(1) { animation-delay: 2.28s !important; }
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter.phase3-replay > .settlement-story .settlement-node--receipt dl div:nth-child(2) { animation-delay: 2.42s !important; }
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter.phase3-replay > .settlement-story .settlement-node--receipt dl div:nth-child(3) { animation-delay: 2.56s !important; }
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter.phase3-replay > .settlement-story .settlement-node--receipt dl div:first-child::before {
+  animation: p5-value-proof-lock .68s 2.58s var(--p5-proof-ease) 1 both !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter.phase3-replay > .settlement-story .settlement-flow::after {
+  animation: p5-value-junction .7s 2.9s var(--p5-proof-ease) 1 both !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter.phase3-replay > .settlement-story .settlement-destinations::before {
+  animation: p5-value-holder-branch .78s 3.08s var(--p5-route-ease) 1 both !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter.phase3-replay > .settlement-story .settlement-destinations::after {
+  animation: p5-value-operations-branch .66s 3.42s var(--p5-route-ease) 1 both !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter.phase3-replay > .settlement-story .settlement-destination--holder {
+  animation: p5-value-holder .9s 3.28s var(--p5-proof-ease) 1 both !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter.phase3-replay > .settlement-story .settlement-destination--holder::before {
+  animation: p5-value-human .96s 3.3s var(--p5-proof-ease) 1 both !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter.phase3-replay > .settlement-story .settlement-destination--holder::after {
+  animation: p5-value-holder-seal .74s 3.66s var(--p5-proof-ease) 1 both !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter.phase3-replay > .settlement-story .settlement-destination--operations {
+  animation: p5-value-operations .66s 3.62s var(--p5-proof-ease) 1 both !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter.phase3-replay > .settlement-story .settlement-loop b {
+  animation: p5-value-return-source .58s 3.88s var(--p5-proof-ease) 1 both !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter.phase3-replay > .settlement-story .settlement-loop i {
+  animation: p5-value-return-rail .98s 4.08s var(--p5-route-ease) 1 both !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter.phase3-replay > .settlement-story .settlement-packet {
+  display: block;
+  animation: p5-value-packet var(--p5-value-duration) .02s var(--p5-route-ease) 1 both !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter.phase3-replay > .settlement-story .settlement-node--receipt > strong {
+  animation: p5-value-return-arrival .58s 4.62s var(--p5-proof-ease) 1 both !important;
+}
+
+@keyframes p5-value-origin {
+  0% { opacity: .18; transform: scale(.78); }
+  65% { opacity: .58; transform: scale(1.08); }
+  100% { opacity: .32; transform: none; }
+}
+
+@keyframes p5-value-forward-rail {
+  0% { background-color: var(--p5-forward); box-shadow: none; opacity: .28; transform: scaleX(.035); }
+  44% { background-color: var(--p5-return); box-shadow: 0 0 1rem color-mix(in srgb, var(--p5-return) 35%, transparent); opacity: 1; transform: scaleX(.42); }
+  78% { background-color: var(--p5-return); box-shadow: 0 0 1rem color-mix(in srgb, var(--p5-return) 24%, transparent); opacity: 1; transform: scaleX(1); }
+  100% { background-color: var(--p5-forward); box-shadow: none; opacity: 1; transform: scaleX(1); }
+}
+
+@keyframes p5-value-connector {
+  0% { background-color: var(--p5-forward); box-shadow: none; opacity: .34; transform: scaleX(.08); }
+  65% { background-color: var(--p5-return); box-shadow: 0 0 .9rem color-mix(in srgb, var(--p5-return) 44%, transparent); opacity: 1; transform: scaleX(1); }
+  100% { background-color: var(--p5-forward); box-shadow: none; opacity: 1; transform: scaleX(1); }
+}
+
+@keyframes p5-value-check {
+  0% { box-shadow: inset 0 -.24rem 0 color-mix(in srgb, var(--p5-return) 14%, transparent); filter: saturate(.72) brightness(.96); }
+  62% { box-shadow: inset 0 -.35rem 0 var(--p5-return), 0 0 2rem color-mix(in srgb, var(--p5-return) 22%, transparent); filter: saturate(1.16) brightness(1.04); }
+  100% { box-shadow: inset 0 -.24rem 0 color-mix(in srgb, var(--p5-return) 14%, transparent); filter: none; }
+}
+
+@keyframes p5-value-decision {
+  0% { background: transparent; box-shadow: none; transform: scale(.88); }
+  62% { background: var(--p5-return); box-shadow: 0 0 1.4rem color-mix(in srgb, var(--p5-return) 40%, transparent); color: white; transform: scale(1.08); }
+  100% { background: color-mix(in srgb, var(--p5-return) 5%, var(--p0-paper-bright)); box-shadow: none; color: var(--p5-return-deep); transform: none; }
+}
+
+@keyframes p5-value-receipt {
+  0% { background-position: 1rem 0, 0 1rem, 0 0; box-shadow: inset 0 0 0 transparent; filter: brightness(.9) saturate(.72); }
+  72% { background-position: 0 0, 0 0, 0 0; box-shadow: inset .36rem 0 0 var(--p5-return), 0 0 1.8rem color-mix(in srgb, var(--p5-return) 18%, transparent); filter: brightness(1.04) saturate(1.08); }
+  100% { background-position: 0 0, 0 0, 0 0; box-shadow: inset .28rem 0 0 var(--p5-return); filter: none; }
+}
+
+@keyframes p5-value-receipt-spine {
+  0% { opacity: .22; transform: scaleY(0); }
+  100% { opacity: 1; transform: scaleY(1); }
+}
+
+@keyframes p5-value-row {
+  0% { filter: blur(.12rem) brightness(.82); opacity: .45; transform: translateX(-.65rem); }
+  100% { filter: none; opacity: 1; transform: none; }
+}
+
+@keyframes p5-value-proof-lock {
+  0% { box-shadow: 0 0 0 0 transparent; transform: translateY(-50%) rotate(45deg) scale(.35); }
+  68% { box-shadow: 0 0 0 .5rem color-mix(in srgb, var(--p5-return) 15%, transparent), 0 0 1.4rem color-mix(in srgb, var(--p5-return) 38%, transparent); transform: translateY(-50%) rotate(225deg) scale(1.35); }
+  100% { box-shadow: 0 0 0 .28rem color-mix(in srgb, var(--p5-return) 10%, transparent); transform: translateY(-50%) rotate(405deg) scale(1); }
+}
+
+@keyframes p5-value-junction {
+  0% { opacity: .28; transform: rotate(45deg) scale(.35); }
+  65% { box-shadow: 0 0 0 .55rem color-mix(in srgb, var(--p5-return) 14%, transparent), 0 0 1.7rem color-mix(in srgb, var(--p5-return) 48%, transparent); opacity: 1; transform: rotate(225deg) scale(1.35); }
+  100% { box-shadow: 0 0 0 .3rem color-mix(in srgb, var(--p5-return) 10%, transparent); opacity: 1; transform: rotate(405deg) scale(1); }
+}
+
+@keyframes p5-value-holder-branch {
+  0% { opacity: .2; transform: scaleY(0); }
+  100% { opacity: 1; transform: scaleY(1); }
+}
+
+@keyframes p5-value-operations-branch {
+  0% { opacity: .12; transform: scaleY(0); }
+  100% { opacity: .58; transform: scaleY(1); }
+}
+
+@keyframes p5-value-holder {
+  0% { box-shadow: inset .5rem 0 0 color-mix(in srgb, white 35%, transparent); filter: saturate(.72) brightness(.88); }
+  66% { box-shadow: inset .5rem 0 0 white, 0 0 2.8rem color-mix(in srgb, var(--p5-return) 44%, transparent); filter: saturate(1.18) brightness(1.08); }
+  100% { box-shadow: none; filter: none; }
+}
+
+@keyframes p5-value-human {
+  0% { filter: grayscale(.85) contrast(1.08); opacity: .38; transform: scale(1.045); }
+  72% { filter: grayscale(0) contrast(1.24) brightness(1.08); opacity: .76; transform: scale(1); }
+  100% { filter: grayscale(.35) contrast(1.18); opacity: .58; transform: none; }
+}
+
+@keyframes p5-value-holder-seal {
+  0% { opacity: .35; transform: rotate(45deg) scale(.45); }
+  66% { box-shadow: 0 0 0 .72rem color-mix(in srgb, white 22%, transparent), 0 0 2.8rem white; opacity: 1; transform: rotate(225deg) scale(1.38); }
+  100% { box-shadow: 0 0 0 .42rem color-mix(in srgb, white 16%, transparent), 0 0 2.2rem color-mix(in srgb, white 38%, transparent); opacity: 1; transform: rotate(405deg) scale(1); }
+}
+
+@keyframes p5-value-operations {
+  0% { background-color: color-mix(in srgb, var(--p5-return) 9%, var(--p0-paper-bright)); filter: saturate(.7); }
+  70% { background-color: color-mix(in srgb, var(--p5-return) 13%, var(--p0-paper-bright)); filter: saturate(.92); }
+  100% { background-color: color-mix(in srgb, var(--p0-paper-bright) 94%, var(--p0-paper)); filter: none; }
+}
+
+@keyframes p5-value-return-source {
+  0% { background: var(--p0-paper-bright); box-shadow: 0 0 0 0 transparent; transform: rotate(45deg) scale(.45); }
+  66% { background: var(--p5-return); box-shadow: 0 0 0 .5rem color-mix(in srgb, var(--p5-return) 14%, transparent), 0 0 1.5rem var(--p5-return); transform: rotate(225deg) scale(1.28); }
+  100% { background: var(--p0-paper-bright); box-shadow: 0 0 0 .26rem color-mix(in srgb, var(--p5-return) 9%, transparent); transform: rotate(405deg) scale(1); }
+}
+
+@keyframes p5-value-return-rail {
+  0% { box-shadow: none; opacity: .18; transform: scaleX(.02); }
+  68% { box-shadow: 0 0 1.5rem color-mix(in srgb, var(--p5-return) 64%, transparent); opacity: 1; transform: scaleX(1); }
+  100% { box-shadow: none; opacity: 1; transform: scaleX(1); }
+}
+
+@keyframes p5-value-return-arrival {
+  0% { box-shadow: inset 0 0 0 0 transparent; filter: brightness(.82); }
+  62% { box-shadow: inset 0 0 0 .25rem var(--p5-return), 0 0 2rem color-mix(in srgb, var(--p5-return) 42%, transparent); filter: brightness(1.25); }
+  100% { box-shadow: none; filter: none; }
+}
+
+@keyframes p5-value-packet {
+  0%, 5% { top: calc(50% - .46rem); left: var(--settlement-origin, 7%); opacity: 0; transform: translateX(-50%) rotate(45deg) scale(.55); }
+  9% { top: calc(50% - .46rem); left: var(--settlement-origin, 7%); opacity: 1; transform: translateX(-50%) rotate(45deg) scale(1); }
+  24%, 31% { top: calc(50% - .46rem); left: var(--settlement-stop-1, 30%); opacity: 1; transform: translateX(-50%) rotate(135deg) scale(1); }
+  46%, 54% { top: calc(50% - .46rem); left: var(--settlement-stop-2, 53%); opacity: 1; transform: translateX(-50%) rotate(225deg) scale(1); }
+  63%, 69% { top: calc(50% - .46rem); left: var(--settlement-stop-3, 76%); opacity: 1; transform: translateX(-50%) rotate(315deg) scale(1.15); }
+  78%, 87% { top: 25%; left: calc(var(--settlement-stop-3, 76%) + 11%); opacity: 1; transform: translateX(-50%) rotate(405deg) scale(1.32); }
+  92% { top: 25%; left: calc(var(--settlement-stop-3, 76%) + 11%); opacity: 1; transform: translateX(-50%) rotate(585deg) scale(1.65); }
+  100% { top: 25%; left: calc(var(--settlement-stop-3, 76%) + 11%); opacity: 0; transform: translateX(-50%) rotate(585deg) scale(.55); }
+}
+
+/* Relational hover: static records do not pretend to be cards/buttons. */
+@media (hover: hover) and (pointer: fine) {
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-node:hover {
+    filter: none;
+    transform: none;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-node--buyer:hover {
+    background: var(--p0-ink);
+    box-shadow: none;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-node--check:hover {
+    background-color: color-mix(in srgb, var(--p0-paper-bright) 96%, transparent);
+    box-shadow: inset 0 -.24rem 0 color-mix(in srgb, var(--p5-return) 14%, transparent);
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-node--receipt:hover {
+    background-color: var(--p0-paper-bright);
+    box-shadow: inset .28rem 0 0 var(--p5-return);
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-flow:has(.settlement-node--receipt:hover) + .settlement-loop i,
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-flow:has(.settlement-destination--holder:hover) + .settlement-loop i {
+    box-shadow: 0 0 1.3rem color-mix(in srgb, var(--p5-return) 52%, transparent);
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-flow:has(.settlement-node--receipt:hover) .settlement-destination--holder::after,
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-flow:has(.settlement-destination--holder:hover) .settlement-node--receipt dl div:first-child::before {
+    box-shadow: 0 0 0 .62rem color-mix(in srgb, white 18%, transparent), 0 0 2.6rem color-mix(in srgb, var(--p5-return) 62%, transparent);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   05 / AGENT CHECK — stable allowed and denied proof frames
+
+   Allowed has an open continuation into a signed record. Denied has a hard
+   stop at the terms gate and a separate, inspectable denial record.
+   -------------------------------------------------------------------------- */
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .technical-scene {
+  --p5-agent-tone: var(--p5-return);
+  --p5-agent-soft: color-mix(in srgb, var(--p5-agent-tone) 12%, transparent);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .technical-scene[data-agent-decision="allowed"] {
+  --p5-agent-tone: var(--signal-pale);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .technical-scene[data-agent-decision="denied"] {
+  --p5-agent-tone: var(--p5-return);
+  --agent5-tone: var(--signal-pale);
+  --agent5-tone-soft: color-mix(in srgb, var(--p5-return) 13%, transparent);
+  --agent5-tone-faint: color-mix(in srgb, var(--p5-return) 6%, transparent);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .technical-scene > .verification-console {
+  border-color: color-mix(in srgb, var(--p0-paper) 28%, transparent);
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--p0-paper) 3.5%, transparent) 1px, transparent 1px),
+    linear-gradient(color-mix(in srgb, var(--p0-paper) 3.5%, transparent) 1px, transparent 1px),
+    color-mix(in srgb, #000 18%, transparent);
+  background-size: 8.333% 100%, 100% 25%, auto;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .technical-scene > .verification-console .console-head strong {
+  font-size: max(.75rem, 12px);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .technical-scene .request-beam__path::before {
+  height: 1px;
+  background: var(--p5-forward-dark);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .technical-scene .request-beam__path::after {
+  height: 2px;
+  border: 0;
+  border-radius: 0;
+  background: var(--p5-agent-tone);
+  box-shadow: 0 0 1rem color-mix(in srgb, var(--p5-agent-tone) 42%, transparent);
+  clip-path: none;
+  opacity: .86;
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .technical-scene .request-beam__path b {
+  background: var(--p5-agent-tone);
+  box-shadow: 0 0 1.15rem color-mix(in srgb, var(--p5-agent-tone) 62%, transparent);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .technical-scene .request-beam__gate::before {
+  display: none;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .technical-scene .request-beam__gate {
+  border-color: var(--p5-agent-tone);
+  color: var(--p5-agent-tone);
+  transition: none;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .technical-scene[data-agent-decision="allowed"] .request-beam__gate {
+  border-color: var(--signal-pale);
+  background: var(--signal-pale);
+  color: var(--p0-ink);
+  box-shadow: inset 0 -.34rem 0 color-mix(in srgb, var(--p0-ink) 18%, transparent), 0 0 1.5rem color-mix(in srgb, var(--signal-pale) 18%, transparent);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .technical-scene[data-agent-decision="denied"] .request-beam__gate {
+  border-color: var(--p5-return);
+  background: color-mix(in srgb, var(--p5-return) 8%, var(--p0-dark));
+  color: var(--p5-return);
+  box-shadow: inset .34rem 0 0 var(--p5-return), inset -.34rem 0 0 var(--p5-return);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .technical-scene .request-beam strong {
+  border-left-color: var(--p5-agent-tone);
+  background: var(--p5-agent-soft);
+  color: var(--p5-agent-tone);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .technical-scene[data-agent-decision="allowed"] .request-beam strong {
+  border-left: 0;
+  background: var(--signal-pale);
+  color: var(--p0-ink);
+  box-shadow: inset 0 -.34rem 0 color-mix(in srgb, var(--p0-ink) 12%, transparent);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .technical-scene[data-agent-decision="allowed"] .request-beam strong::before {
+  top: 50%;
+  left: -1.5rem;
+  width: 2.2rem;
+  height: 2px;
+  background: var(--signal-pale);
+  box-shadow: 0 0 1rem color-mix(in srgb, var(--signal-pale) 48%, transparent);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .technical-scene[data-agent-decision="denied"] .request-beam strong {
+  border-left: 3px double var(--p5-return);
+  background:
+    repeating-linear-gradient(135deg, color-mix(in srgb, var(--p5-return) 7%, transparent) 0 .35rem, transparent .35rem .7rem),
+    var(--p5-agent-soft);
+  color: var(--signal-pale);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .technical-scene[data-agent-decision="denied"] .request-beam strong::before {
+  top: 15%;
+  left: -3px;
+  width: 3px;
+  height: 70%;
+  background: var(--p5-return);
+  box-shadow: 0 0 1rem color-mix(in srgb, var(--p5-return) 60%, transparent);
+}
+
+/* Outcome evidence, not the code sample, is the dominant half of the record. */
+@media (min-width: 761px) {
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .technical-scene > .verification-console pre {
+    grid-column: 1 / span 5;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .technical-scene > .verification-console .receipt-id,
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .technical-scene > .verification-console .consent-receipt__fields {
+    grid-column: 6 / -1;
+  }
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .technical-scene > .verification-console .consent-receipt__fields::before,
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .technical-scene > .verification-console .consent-receipt__footer::before {
+  background: var(--p5-agent-tone);
+  box-shadow: 0 0 .8rem color-mix(in srgb, var(--p5-agent-tone) 46%, transparent);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .technical-scene > .verification-console .consent-receipt__footer > span[aria-hidden="true"] {
+  background: var(--p5-agent-tone);
+  box-shadow: 0 0 1rem color-mix(in srgb, var(--p5-agent-tone) 52%, transparent);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .technical-scene[data-agent-decision="denied"] > .verification-console .consent-receipt__fields > div:first-child {
+  background:
+    repeating-linear-gradient(135deg, color-mix(in srgb, var(--p5-return) 6%, transparent) 0 .35rem, transparent .35rem .7rem),
+    var(--p5-agent-soft);
+  box-shadow: inset .3rem 0 0 var(--p5-return);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .technical-scene[data-agent-decision="allowed"] > .verification-console .consent-receipt__fields > div:first-child {
+  background: color-mix(in srgb, var(--signal-pale) 13%, transparent);
+  box-shadow: inset .3rem 0 0 var(--signal-pale);
+}
+
+/* Neutralise prior entrance/replay animation ownership in this scene. */
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .technical-scene :is(
+  .verification-console,
+  .request-beam__agent,
+  .request-beam__path b,
+  .request-beam__gate,
+  .request-beam strong,
+  .verification-console pre,
+  .verification-console .receipt-id,
+  .verification-console .consent-receipt__fields,
+  .verification-console .consent-receipt__fields > div
+) {
+  animation: none !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .technical-scene .request-beam__path::before,
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .technical-scene .request-beam__path::after,
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .technical-scene > .verification-console .consent-receipt__fields::before,
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .technical-scene > .verification-console .consent-receipt__footer::before,
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .technical-scene > .verification-console .consent-receipt__footer > span[aria-hidden="true"] {
+  animation: none !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .technical-scene.phase3-replay > .verification-console {
+  animation: p5-agent-chamber .72s .02s var(--p5-proof-ease) 1 both !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .technical-scene.phase3-replay .request-beam__agent {
+  animation: p5-agent-origin .62s .12s var(--p5-proof-ease) 1 both !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .technical-scene.phase3-replay .request-beam__path::after {
+  animation: p5-agent-route .88s .28s var(--p5-route-ease) 1 both !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .technical-scene.phase3-replay:not([data-phase3-cue^="agent-"])[data-agent-decision="allowed"] .request-beam__path b {
+  animation: p5-agent-packet-allowed 1.06s .25s var(--p5-route-ease) 1 both !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .technical-scene.phase3-replay:not([data-phase3-cue^="agent-"])[data-agent-decision="denied"] .request-beam__path b {
+  animation: p5-agent-packet-denied 1.06s .25s var(--p5-route-ease) 1 both !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .technical-scene.phase3-replay:not([data-phase3-cue^="agent-"])[data-agent-decision="allowed"] .request-beam__gate {
+  animation: p5-agent-gate-allowed .72s .78s var(--p5-proof-ease) 1 both !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .technical-scene.phase3-replay:not([data-phase3-cue^="agent-"])[data-agent-decision="denied"] .request-beam__gate {
+  animation: p5-agent-gate-denied .72s .78s var(--p5-proof-ease) 1 both !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .technical-scene.phase3-replay[data-agent-decision="allowed"] .request-beam strong {
+  animation: p5-agent-result-allowed .72s 1.02s var(--p5-proof-ease) 1 both !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .technical-scene.phase3-replay[data-agent-decision="denied"] .request-beam strong {
+  animation: p5-agent-result-denied .72s 1.02s var(--p5-proof-ease) 1 both !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .technical-scene.phase3-replay > .verification-console pre {
+  animation: p5-agent-supporting-proof .62s 1.12s var(--p5-proof-ease) 1 both !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .technical-scene.phase3-replay > .verification-console .receipt-id {
+  animation: p5-agent-record-id .58s 1.18s var(--p5-proof-ease) 1 both !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .technical-scene.phase3-replay > .verification-console .consent-receipt__fields::before {
+  animation: p5-agent-record-spine .7s 1.2s var(--p5-route-ease) 1 both !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .technical-scene.phase3-replay:not([data-phase3-cue^="agent-"]) > .verification-console .consent-receipt__fields > div {
+  animation: p5-agent-record-row .48s var(--p5-proof-ease) 1 both !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .technical-scene.phase3-replay > .verification-console .consent-receipt__fields > div:nth-child(1) { animation-delay: 1.32s !important; }
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .technical-scene.phase3-replay > .verification-console .consent-receipt__fields > div:nth-child(2) { animation-delay: 1.46s !important; }
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .technical-scene.phase3-replay > .verification-console .consent-receipt__fields > div:nth-child(3) { animation-delay: 1.6s !important; }
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .technical-scene.phase3-replay > .verification-console .consent-receipt__footer::before {
+  animation: p5-agent-sign-line .72s 1.82s var(--p5-route-ease) 1 both !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .technical-scene.phase3-replay > .verification-console .consent-receipt__footer > span[aria-hidden="true"] {
+  animation: p5-agent-sign-seal .62s 2.02s var(--p5-proof-ease) 1 both !important;
+}
+
+@keyframes p5-agent-chamber {
+  0% { border-color: color-mix(in srgb, var(--p0-paper) 18%, transparent); box-shadow: .35rem .35rem 0 transparent; filter: brightness(.9); }
+  100% { border-color: color-mix(in srgb, var(--p0-paper) 28%, transparent); box-shadow: .85rem .85rem 0 color-mix(in srgb, var(--p0-signal) 12%, transparent), var(--p4-shadow); filter: none; }
+}
+
+@keyframes p5-agent-origin {
+  0% { border-color: color-mix(in srgb, var(--p0-paper) 16%, transparent); filter: brightness(.68); transform: translateX(-.7rem); }
+  100% { border-color: color-mix(in srgb, var(--p0-paper) 38%, transparent); filter: none; transform: none; }
+}
+
+@keyframes p5-agent-route {
+  0% { box-shadow: none; opacity: .18; transform: scaleX(.02); }
+  72% { box-shadow: 0 0 1.5rem color-mix(in srgb, var(--p5-agent-tone) 60%, transparent); opacity: 1; transform: scaleX(1); }
+  100% { box-shadow: 0 0 1rem color-mix(in srgb, var(--p5-agent-tone) 42%, transparent); opacity: .86; transform: scaleX(1); }
+}
+
+@keyframes p5-agent-packet-allowed {
+  0%, 8% { left: 0; opacity: 0; transform: rotate(45deg) scale(.55); }
+  16% { left: 0; opacity: 1; transform: rotate(45deg) scale(1); }
+  76% { left: calc(100% - .84rem); opacity: 1; transform: rotate(225deg) scale(1); }
+  88% { left: calc(100% - .84rem); opacity: 1; transform: rotate(405deg) scale(1.35); }
+  100% { left: calc(100% - .84rem); opacity: 0; transform: rotate(405deg) scale(.35); }
+}
+
+@keyframes p5-agent-packet-denied {
+  0%, 8% { left: 0; opacity: 0; transform: rotate(45deg) scale(.55); }
+  16% { left: 0; opacity: 1; transform: rotate(45deg) scale(1); }
+  72% { left: calc(100% - .84rem); opacity: 1; transform: rotate(225deg) scale(1); }
+  82% { left: calc(100% - .84rem); opacity: 1; transform: rotate(225deg) scale(1.85, .62); }
+  90% { left: calc(100% - .84rem); opacity: 1; transform: rotate(225deg) scale(.72, 1.45); }
+  100% { left: calc(100% - .84rem); opacity: 0; transform: rotate(225deg) scale(.18); }
+}
+
+@keyframes p5-agent-gate-allowed {
+  0% { box-shadow: inset 0 0 0 transparent; filter: brightness(.72); transform: scale(.88, 1); }
+  62% { box-shadow: inset 0 -.34rem 0 color-mix(in srgb, var(--p0-ink) 18%, transparent), 0 0 2.5rem color-mix(in srgb, var(--signal-pale) 48%, transparent); filter: brightness(1.22); transform: scale(.72, 1.08); }
+  100% { box-shadow: inset 0 -.34rem 0 color-mix(in srgb, var(--p0-ink) 18%, transparent), 0 0 1.5rem color-mix(in srgb, var(--signal-pale) 18%, transparent); filter: none; transform: none; }
+}
+
+@keyframes p5-agent-gate-denied {
+  0% { box-shadow: inset 0 0 0 transparent; filter: brightness(.72); transform: scale(.88); }
+  58% { box-shadow: inset .48rem 0 0 var(--p5-return), inset -.48rem 0 0 var(--p5-return), 0 0 2.6rem color-mix(in srgb, var(--p5-return) 52%, transparent); filter: brightness(1.18); transform: scale(1.12, .96); }
+  100% { box-shadow: inset .34rem 0 0 var(--p5-return), inset -.34rem 0 0 var(--p5-return); filter: none; transform: none; }
+}
+
+@keyframes p5-agent-result-allowed {
+  0% { background-color: transparent; box-shadow: none; filter: brightness(.76); transform: translateX(-.75rem); }
+  70% { background-color: var(--signal-pale); box-shadow: inset 0 -.42rem 0 color-mix(in srgb, var(--p0-ink) 18%, transparent), 0 0 2rem color-mix(in srgb, var(--signal-pale) 24%, transparent); filter: brightness(1.08); transform: none; }
+  100% { background-color: var(--signal-pale); box-shadow: inset 0 -.34rem 0 color-mix(in srgb, var(--p0-ink) 12%, transparent); filter: none; transform: none; }
+}
+
+@keyframes p5-agent-result-denied {
+  0% { background-position: 1rem 0, 0 0; filter: brightness(.72); transform: translateX(.5rem); }
+  62% { background-position: 0 0, 0 0; box-shadow: inset .32rem 0 0 var(--p5-return), 0 0 2rem color-mix(in srgb, var(--p5-return) 25%, transparent); filter: brightness(1.12); transform: none; }
+  100% { background-position: 0 0, 0 0; box-shadow: none; filter: none; transform: none; }
+}
+
+@keyframes p5-agent-supporting-proof {
+  0% { filter: brightness(.72); opacity: .5; transform: translateY(.5rem); }
+  100% { filter: none; opacity: 1; transform: none; }
+}
+
+@keyframes p5-agent-record-id {
+  0% { filter: blur(.12rem); opacity: .45; transform: translateX(-.55rem); }
+  100% { filter: none; opacity: 1; transform: none; }
+}
+
+@keyframes p5-agent-record-spine {
+  0% { opacity: .2; transform: scaleY(0); }
+  100% { opacity: 1; transform: scaleY(1); }
+}
+
+@keyframes p5-agent-record-row {
+  0% { filter: brightness(.74); opacity: .46; transform: translateX(-.75rem); }
+  72% { filter: brightness(1.12); opacity: 1; transform: translateX(.12rem); }
+  100% { filter: none; opacity: 1; transform: none; }
+}
+
+@keyframes p5-agent-sign-line {
+  0% { box-shadow: none; opacity: .22; transform: scaleX(0); }
+  72% { box-shadow: 0 0 1.2rem color-mix(in srgb, var(--p5-agent-tone) 62%, transparent); opacity: 1; transform: scaleX(1); }
+  100% { box-shadow: none; opacity: 1; transform: scaleX(1); }
+}
+
+@keyframes p5-agent-sign-seal {
+  0% { opacity: .25; transform: rotate(45deg) scale(.35); }
+  68% { box-shadow: 0 0 1.6rem var(--p5-agent-tone); opacity: 1; transform: rotate(225deg) scale(1.42); }
+  100% { box-shadow: 0 0 1rem color-mix(in srgb, var(--p5-agent-tone) 52%, transparent); opacity: 1; transform: rotate(405deg) scale(1); }
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE CAUSAL ORDER
+   -------------------------------------------------------------------------- */
+
+/* Tablet keeps the three proof records on one rail, then resolves the split
+   beneath them. This restores the route hidden by the previous breakpoint. */
+@media (min-width: 901px) and (max-width: 1180px) {
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-loop {
+    grid-template-columns: minmax(11rem, auto) auto minmax(4rem, 1fr) 22.5%;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-flow {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr) 3rem minmax(0, 1fr) 3rem minmax(0, 1fr);
+    grid-template-rows: minmax(18rem, auto) minmax(13rem, auto);
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-node--buyer { grid-column: 1; grid-row: 1; }
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-connector--first { grid-column: 2; grid-row: 1; }
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-node--check { grid-column: 3; grid-row: 1; }
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-connector--second { grid-column: 4; grid-row: 1; }
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-node--receipt { grid-column: 5; grid-row: 1; border-right: 0; }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-connector {
+    display: grid;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-flow::before {
+    display: block;
+    top: 9rem;
+    right: 4%;
+    left: 4%;
+    width: auto;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-flow::after {
+    display: block;
+    top: calc(9rem - .38rem);
+    left: 89%;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-destinations {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, .45fr);
+    grid-template-rows: 1fr;
+    border-top: 1px solid var(--p0-ink);
+    border-left: 0;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-destinations::before {
+    top: -9rem;
+    left: 89%;
+    width: 2px;
+    height: 9rem;
+    transform-origin: top center;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-destinations::after {
+    top: -.4rem;
+    left: calc(89% - .3rem);
+    width: .6rem;
+    height: .6rem;
+    border: 1px solid var(--p5-return);
+    background: var(--p0-paper-bright);
+    opacity: 1;
+    transform: rotate(45deg);
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter.phase3-replay > .settlement-story .settlement-destinations::after {
+    animation: p5-value-mobile-junction .58s 3.42s var(--p5-proof-ease) 1 both !important;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-destination--holder,
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-destination--operations {
+    min-height: 13rem;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-destination--operations {
+    border-top: 0;
+    border-left: 1px solid var(--p0-ink);
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter.phase3-replay > .settlement-story .settlement-packet {
+    display: block;
+    animation-name: p5-value-packet-tablet !important;
+  }
+}
+
+@keyframes p5-value-packet-tablet {
+  0%, 5% { top: 8.54rem; left: 4%; opacity: 0; transform: translateX(-50%) rotate(45deg) scale(.55); }
+  9% { top: 8.54rem; left: 4%; opacity: 1; transform: translateX(-50%) rotate(45deg) scale(1); }
+  24%, 31% { top: 8.54rem; left: 34%; opacity: 1; transform: translateX(-50%) rotate(135deg) scale(1); }
+  46%, 54% { top: 8.54rem; left: 68%; opacity: 1; transform: translateX(-50%) rotate(225deg) scale(1); }
+  63%, 70% { top: 8.54rem; left: 89%; opacity: 1; transform: translateX(-50%) rotate(315deg) scale(1.15); }
+  80%, 89% { top: 18rem; left: 89%; opacity: 1; transform: translateX(-50%) rotate(405deg) scale(1.35); }
+  100% { top: 18rem; left: 89%; opacity: 0; transform: translateX(-50%) rotate(585deg) scale(.55); }
+}
+
+/* A short desktop needs a little more physical room for the quieter branch.
+   Keep its text fully readable instead of allowing the 04B label to clip. */
+@media (min-width: 1181px) and (max-height: 760px) {
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-flow {
+    min-height: 26rem;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-destinations {
+    grid-template-rows: 1.3fr .7fr;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-destination--operations {
+    gap: .35rem;
+    padding: 1rem 1.4rem;
+  }
+}
+
+/* Mobile and portrait tablet use one explicit downward chain. The return
+   rail stays horizontal only after the complete causal stack. */
+@media (max-width: 900px) {
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-flow {
+    display: grid;
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: auto 3.5rem auto 3.5rem auto auto;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-flow > :is(
+    .settlement-node,
+    .settlement-connector,
+    .settlement-destinations
+  ) {
+    grid-column: 1 !important;
+    grid-row: auto !important;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-flow::before,
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-flow::after,
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-packet {
+    display: none !important;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-node {
+    min-height: 10.5rem;
+    padding: 1.25rem;
+    border-right: 0;
+    border-bottom: 1px solid var(--p0-ink);
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-node--receipt {
+    min-height: 13rem;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-connector {
+    position: relative;
+    display: grid;
+    min-height: 3.5rem;
+    place-items: center;
+    padding: 0;
+    border-bottom: 1px solid var(--p0-ink);
+    background: var(--p0-paper-bright);
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-connector span {
+    top: 50%;
+    left: calc(50% + 1.1rem);
+    transform: translateY(-50%);
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-connector i {
+    position: relative;
+    top: auto;
+    right: auto;
+    left: auto;
+    width: 1px;
+    height: 2.35rem;
+    transform: scaleY(1);
+    transform-origin: top center;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-connector i::after {
+    position: absolute;
+    right: auto;
+    bottom: .05rem;
+    left: 50%;
+    width: .55rem;
+    margin: 0;
+    border-top: 0;
+    border-right: 1px solid var(--p5-forward);
+    border-bottom: 1px solid var(--p5-forward);
+    transform: translate(-50%, 0) rotate(45deg);
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-destinations {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(17rem, 1.8fr) minmax(8rem, .72fr);
+    border: 0;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-destinations::before {
+    display: block;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: .32rem;
+    height: auto;
+    background: linear-gradient(
+      to bottom,
+      var(--p5-return) 0 68%,
+      color-mix(in srgb, var(--p5-return) 34%, var(--p0-ink) 20%) 68% 100%
+    );
+    opacity: 1;
+    transform: none;
+    transform-origin: top center;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-destinations::after {
+    display: block;
+    top: .75rem;
+    left: 1.15rem;
+    width: .72rem;
+    height: .72rem;
+    border: 1px solid var(--p5-return);
+    background: var(--p0-paper-bright);
+    opacity: 1;
+    transform: rotate(45deg);
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-destination--holder {
+    min-height: 17rem;
+    padding: 1.5rem 7rem 1.5rem 1.5rem;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-destination--operations {
+    min-height: 8rem;
+    border-top: 1px solid var(--p0-ink);
+    border-left: 0;
+    background-size: 16.666% 100%, auto;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter.phase3-replay > .settlement-story .settlement-node--buyer {
+    animation: p5-value-stack .58s .06s var(--p5-proof-ease) 1 both !important;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter.phase3-replay > .settlement-story .settlement-connector--first i {
+    animation: p5-value-stack-route .52s .48s var(--p5-route-ease) 1 both !important;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter.phase3-replay > .settlement-story .settlement-node--check {
+    animation: p5-value-stack .62s .82s var(--p5-proof-ease) 1 both !important;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter.phase3-replay > .settlement-story .settlement-connector--second i {
+    animation: p5-value-stack-route .52s 1.24s var(--p5-route-ease) 1 both !important;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter.phase3-replay > .settlement-story .settlement-node--receipt {
+    animation: p5-value-stack .68s 1.58s var(--p5-proof-ease) 1 both !important;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter.phase3-replay > .settlement-story .settlement-destinations::after {
+    animation: p5-value-mobile-junction .58s 2.18s var(--p5-proof-ease) 1 both !important;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter.phase3-replay > .settlement-story .settlement-destinations::before {
+    animation: p5-value-mobile-branch .92s 2.34s var(--p5-route-ease) 1 both !important;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter.phase3-replay > .settlement-story .settlement-destination--holder {
+    animation: p5-value-stack-holder .76s 2.48s var(--p5-proof-ease) 1 both !important;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter.phase3-replay > .settlement-story .settlement-destination--operations {
+    animation: p5-value-operations .62s 2.86s var(--p5-proof-ease) 1 both !important;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .technical-scene .request-beam__path small {
+    max-width: 14ch;
+    margin-inline: auto;
+    line-height: 1.25;
+  }
+}
+
+@keyframes p5-value-stack {
+  0% { box-shadow: inset .2rem 0 0 color-mix(in srgb, var(--p5-return) 32%, transparent); filter: brightness(.88) saturate(.7); transform: translateY(.75rem); }
+  70% { box-shadow: inset .34rem 0 0 var(--p5-return), 0 0 1.4rem color-mix(in srgb, var(--p5-return) 18%, transparent); filter: brightness(1.06) saturate(1.1); transform: none; }
+  100% { box-shadow: none; filter: none; transform: none; }
+}
+
+@keyframes p5-value-stack-route {
+  0% { background: var(--p5-forward); opacity: .25; transform: scaleY(0); }
+  70% { background: var(--p5-return); opacity: 1; transform: scaleY(1); }
+  100% { background: var(--p5-forward); opacity: 1; transform: scaleY(1); }
+}
+
+@keyframes p5-value-stack-holder {
+  0% { box-shadow: inset .3rem 0 0 color-mix(in srgb, white 28%, transparent); filter: brightness(.82) saturate(.65); transform: translateY(.75rem); }
+  70% { box-shadow: inset .45rem 0 0 white, 0 0 2rem color-mix(in srgb, var(--p5-return) 36%, transparent); filter: brightness(1.08) saturate(1.14); transform: none; }
+  100% { box-shadow: none; filter: none; transform: none; }
+}
+
+@keyframes p5-value-mobile-junction {
+  0% { box-shadow: 0 0 0 0 transparent; opacity: .28; transform: rotate(45deg) scale(.35); }
+  68% { box-shadow: 0 0 0 .48rem color-mix(in srgb, var(--p5-return) 14%, transparent), 0 0 1.5rem color-mix(in srgb, var(--p5-return) 52%, transparent); opacity: 1; transform: rotate(225deg) scale(1.35); }
+  100% { box-shadow: 0 0 0 .24rem color-mix(in srgb, var(--p5-return) 9%, transparent); opacity: 1; transform: rotate(405deg) scale(1); }
+}
+
+@keyframes p5-value-mobile-branch {
+  0% { opacity: .2; transform: scaleY(0); }
+  72% { box-shadow: 0 0 1.2rem color-mix(in srgb, var(--p5-return) 38%, transparent); opacity: 1; transform: scaleY(1); }
+  100% { box-shadow: none; opacity: 1; transform: scaleY(1); }
+}
+
+@media (max-width: 540px) {
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-loop {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: .7rem;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-loop > span {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-loop b { grid-column: 1; grid-row: 2; }
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-loop i { grid-column: 2; grid-row: 2; }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .technical-scene .request-beam {
+    min-height: 15.5rem;
+    grid-template-columns: minmax(5.3rem, 2.2fr) minmax(5.8rem, 3.8fr) minmax(4.9rem, 2fr);
+    grid-template-rows: 8.8rem auto;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .technical-scene .request-beam__agent {
+    margin: .65rem .2rem .65rem .65rem;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .technical-scene .request-beam__gate {
+    margin: .55rem .65rem .55rem .2rem;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .technical-scene .request-beam strong {
+    min-height: 6rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   ACCESSIBILITY / STATIC EQUIVALENCE
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story,
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story *,
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story *::before,
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story *::after,
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .technical-scene,
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .technical-scene *,
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .technical-scene *::before,
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .technical-scene *::after {
+    animation: none !important;
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story :is(
+    .settlement-connector i,
+    .settlement-loop i,
+    .settlement-node,
+    .settlement-destination
+  ),
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .technical-scene :is(
+    .request-beam__gate,
+    .request-beam strong,
+    .verification-console,
+    .consent-receipt__fields,
+    .consent-receipt__fields > div
+  ) {
+    clip-path: none !important;
+    filter: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-flow::before,
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-destinations::before,
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .technical-scene .request-beam__path::before,
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .technical-scene .request-beam__path::after,
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .technical-scene > .verification-console .consent-receipt__footer::before {
+    clip-path: none !important;
+    filter: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-packet,
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .technical-scene .request-beam__path b {
+    display: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .ownership-chapter > .settlement-story .settlement-loop i,
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .technical-scene .request-beam__path::after,
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .technical-scene > .verification-console .consent-receipt__footer::before {
+    background: Highlight !important;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .technical-scene[data-agent-decision] .request-beam__gate,
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5 .technical-scene[data-agent-decision] .request-beam strong {
+    border-color: CanvasText !important;
+    background: Canvas !important;
+    color: CanvasText !important;
+    box-shadow: none !important;
+  }
+}

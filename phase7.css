@@ -1,0 +1,2071 @@
+/* ========================================================================== 
+   HQ Protocol / Phase 7 — About: the constitutional human record
+
+   Visual, motion and interaction treatment only. The existing About copy,
+   structure, controls, route behaviour, assets and accessibility contract are
+   unchanged. Every scene uses the same causal grammar:
+
+   human anchor -> consent boundary -> durable record -> value return
+   ========================================================================== */
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about {
+  --p7-paper: var(--paper-bright);
+  --p7-ink: var(--ink);
+  --p7-rule: color-mix(in srgb, var(--ink) 22%, transparent);
+  --p7-rule-soft: color-mix(in srgb, var(--ink) 9%, transparent);
+  --p7-rule-dark: color-mix(in srgb, var(--paper) 24%, transparent);
+  --p7-signal-glow: color-mix(in srgb, var(--signal) 28%, transparent);
+  --p7-ease: cubic-bezier(.16, 1, .3, 1);
+  --p7-ease-io: cubic-bezier(.65, 0, .35, 1);
+}
+
+/* --------------------------------------------------------------------------
+   One owner per About animation
+
+   Legacy Award, Phase 3, attachment7 and Phase 9 declarations all touched
+   the same records. Resolve every visual to a complete resting frame first.
+   Phase 7 then opts exact nodes into finite replay sequences below.
+   -------------------------------------------------------------------------- */
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about :is(
+  .about-portrait,
+  .about-portrait img,
+  .belief-ribbon,
+  .belief-ribbon span,
+  .principle-list > li,
+  .stewardship-row,
+  .prototype-disclosure,
+  .purpose-signal,
+  .purpose-signal .human-record,
+  .purpose-signal .receipt-node,
+  .purpose-signal .receipt-core,
+  .purpose-signal .receipt-signature,
+  .purpose-signal .receipt-signature i,
+  .purpose-signal .human-record__layer,
+  .purpose-signal .receipt-path,
+  .purpose-signal .receipt-statebar
+) {
+  animation: none !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about [data-award-scene] .eyebrow::before,
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .about-hero::before,
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .about-hero::after,
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .about-portrait::before,
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .about-portrait::after,
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .about-manifesto::before,
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .about-manifesto::after,
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .principle-list > li::before,
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .principle-list > li::after,
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .stewardship-ledger::before,
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .stewardship-ledger::after,
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .stewardship-row::before,
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .stewardship-row::after,
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .prototype-disclosure::before,
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal::before,
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal::after,
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal .receipt-node::before,
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal .receipt-node::after,
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal .receipt-core::after,
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal > .human-record::before,
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal .human-record__pin i,
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .contact-section::before,
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .contact-section::after {
+  animation: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   A / 01 — the person is the origin
+   -------------------------------------------------------------------------- */
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .about-hero {
+  position: relative;
+  isolation: isolate;
+  min-height: max(48rem, 100svh);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: center;
+  overflow: clip;
+  background: var(--p7-paper);
+}
+
+/* The portrait edge supplies the alignment for the About opening. */
+#route-about .about-hero::before { display: none; }
+
+/* The centre seam is a deliberate consent boundary, not an accidental line
+   through the title. Copy stops before it and the portrait begins after it. */
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .about-hero::after {
+  position: absolute;
+  z-index: 1;
+  top: clamp(7.5rem, 15vh, 9rem);
+  bottom: clamp(3.5rem, 7vh, 6rem);
+  left: 50%;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, var(--signal) 12% 88%, transparent);
+  content: "";
+  opacity: .92;
+  transform-origin: center top;
+  pointer-events: none;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .about-hero-copy {
+  z-index: 3;
+  grid-column: 1 / span 6;
+  width: min(100%, 40rem);
+  padding-right: clamp(2rem, 5vw, 5.5rem);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .about-hero-copy h1 {
+  max-width: 7.15ch;
+  overflow: visible;
+  clip-path: none !important;
+  font-size: clamp(4.2rem, 7.05vw, 7.85rem);
+  line-height: .84;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .about-hero-copy .type-system-clause {
+  display: block;
+  max-width: 100%;
+  font-size: .69em;
+  letter-spacing: -.052em;
+  white-space: nowrap;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .about-hero-copy > p:not(.eyebrow) {
+  max-width: 30rem;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .about-portrait {
+  position: absolute;
+  z-index: 2;
+  top: clamp(7.5rem, 15vh, 9rem);
+  right: var(--gutter);
+  bottom: clamp(3.5rem, 7vh, 6rem);
+  left: 50%;
+  width: auto;
+  height: auto;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--p7-ink);
+  background: var(--ink);
+  aspect-ratio: auto;
+  box-shadow: 1rem 1rem 0 color-mix(in srgb, var(--signal) 11%, transparent);
+  clip-path: inset(0 100% 0 0);
+  transform: none;
+  transition: none;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .about-hero.is-award-visible .about-portrait {
+  clip-path: inset(0);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .about-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% 48%;
+  filter: grayscale(.38) saturate(.82) contrast(1.06);
+  mix-blend-mode: normal;
+  opacity: .98;
+  transform: none;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .about-portrait::before {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--paper) 22%, transparent) 1px, transparent 1px) 0 0 / 25% 100%,
+    linear-gradient(color-mix(in srgb, var(--paper) 16%, transparent) 1px, transparent 1px) 0 0 / 100% 25%,
+    linear-gradient(90deg, color-mix(in srgb, var(--signal) 12%, transparent), transparent 28%);
+  content: "";
+  opacity: .5;
+  pointer-events: none;
+}
+
+/* One red identity edge terminates at the person. */
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .about-portrait::after {
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: clamp(.28rem, .45vw, .42rem);
+  background: var(--signal);
+  box-shadow: 1.1rem 0 2.4rem color-mix(in srgb, var(--signal) 24%, transparent);
+  content: "";
+  transform-origin: center top;
+  pointer-events: none;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .about-portrait > figcaption {
+  position: absolute;
+  z-index: 5;
+  right: auto;
+  bottom: 3.15rem;
+  left: clamp(1rem, 2vw, 1.6rem);
+  display: block;
+  max-width: calc(100% - 2rem);
+  padding: .65rem .8rem;
+  border: 1px solid color-mix(in srgb, var(--paper) 42%, transparent);
+  background: color-mix(in srgb, var(--ink) 90%, transparent);
+  color: var(--paper);
+  font-size: max(.75rem, 12px);
+  letter-spacing: .06em;
+  line-height: 1.35;
+}
+
+/* The three clauses are fixed constitutional labels, not a ticker. */
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .belief-ribbon {
+  position: absolute;
+  z-index: 5;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: grid;
+  min-height: 3rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  padding: 0;
+  border-top: 1px solid var(--paper);
+  background: color-mix(in srgb, var(--ink) 94%, transparent);
+  color: var(--paper);
+  transform: none;
+  transition: none;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .belief-ribbon span {
+  display: grid;
+  min-width: 0;
+  place-items: center;
+  padding: .72rem .55rem;
+  border-right: 1px solid color-mix(in srgb, var(--paper) 25%, transparent);
+  font: 700 max(.75rem, 12px) var(--mono);
+  letter-spacing: .08em;
+  line-height: 1.2;
+  text-align: center;
+  white-space: normal;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .belief-ribbon span:last-child {
+  border-right: 0;
+  background: var(--signal);
+  color: var(--white);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .about-hero.phase3-replay::after {
+  animation: p7-about-boundary 940ms 120ms var(--p7-ease) 1 both !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .about-hero.phase3-replay .about-portrait {
+  animation: p7-about-portrait-reveal 1.05s 180ms var(--p7-ease) 1 both !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .about-hero.phase3-replay .about-portrait img {
+  animation: p7-about-portrait-settle 1.45s 180ms var(--p7-ease) 1 both !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .about-hero.phase3-replay .about-portrait::after {
+  animation: p7-about-identity-edge 980ms 520ms var(--p7-ease) 1 both !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .about-hero.phase3-replay .belief-ribbon span {
+  animation: p7-about-clause-lock 620ms 1.02s var(--p7-ease) 1 both !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .about-hero.phase3-replay .belief-ribbon span:nth-child(2) { animation-delay: 1.18s !important; }
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .about-hero.phase3-replay .belief-ribbon span:nth-child(3) { animation-delay: 1.34s !important; }
+
+@keyframes p7-about-boundary {
+  0% { opacity: 0; transform: scaleY(0); }
+  68% { opacity: 1; transform: scaleY(1); filter: drop-shadow(0 0 .8rem var(--p7-signal-glow)); }
+  100% { opacity: .92; transform: scaleY(1); filter: none; }
+}
+
+@keyframes p7-about-portrait-reveal {
+  0% { clip-path: inset(0 100% 0 0); filter: saturate(.72); }
+  100% { clip-path: inset(0); filter: none; }
+}
+
+@keyframes p7-about-portrait-settle {
+  0% { filter: grayscale(.78) saturate(.6) contrast(1.04); transform: scale(1.055); }
+  100% { filter: grayscale(.38) saturate(.82) contrast(1.06); transform: none; }
+}
+
+@keyframes p7-about-identity-edge {
+  0% { opacity: 0; transform: scaleY(0); }
+  72% { opacity: 1; transform: scaleY(1); box-shadow: 1.1rem 0 2.4rem var(--p7-signal-glow); }
+  100% { opacity: 1; transform: scaleY(1); box-shadow: 1.1rem 0 2.4rem color-mix(in srgb, var(--signal) 24%, transparent); }
+}
+
+@keyframes p7-about-clause-lock {
+  0% { opacity: .1; filter: blur(5px); transform: translate3d(0, .8rem, 0); }
+  72% { opacity: 1; filter: none; transform: translate3d(0, -.08rem, 0); }
+  100% { opacity: 1; filter: none; transform: none; }
+}
+
+/* --------------------------------------------------------------------------
+   A / 02 — a boundary the system cannot simply cross
+   -------------------------------------------------------------------------- */
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .about-manifesto {
+  position: relative;
+  isolation: isolate;
+  min-height: max(44rem, 88svh);
+  overflow: clip;
+  background: var(--ink);
+  background-image: none;
+  color: var(--paper);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .about-manifesto::before {
+  position: absolute;
+  z-index: 0;
+  top: clamp(7rem, 16vh, 10rem);
+  bottom: clamp(5rem, 11vh, 7rem);
+  left: 62.5%;
+  width: 2px;
+  background: var(--signal);
+  box-shadow: 0 0 1.6rem var(--p7-signal-glow);
+  content: "";
+  transform-origin: center top;
+  pointer-events: none;
+}
+
+/* A quiet request line approaches from the system side and stops at consent. */
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .about-manifesto::after {
+  position: absolute;
+  z-index: 0;
+  top: 42%;
+  right: var(--gutter);
+  left: 62.5%;
+  height: 1px;
+  background: linear-gradient(90deg, var(--signal), color-mix(in srgb, var(--paper) 45%, transparent) 25%, transparent);
+  content: "";
+  transform-origin: right center;
+  pointer-events: none;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .about-manifesto > * {
+  position: relative;
+  z-index: 1;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .about-manifesto h2 {
+  grid-column: 1 / span 7;
+  max-width: 10.7ch;
+  font-size: clamp(3.8rem, 7.2vw, 8rem);
+  line-height: .89;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .about-manifesto h2::after {
+  display: none !important;
+  content: none !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .about-manifesto > p:not(.eyebrow) {
+  grid-column: 9 / -1;
+  align-self: center;
+  max-width: 28rem;
+  color: color-mix(in srgb, var(--paper) 78%, transparent);
+  font-size: clamp(1rem, 1.35vw, 1.28rem);
+  line-height: 1.55;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .about-manifesto.phase3-replay::before {
+  animation: p7-about-consent-boundary 1.2s 180ms var(--p7-ease) 1 both !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .about-manifesto.phase3-replay::after {
+  animation: p7-about-request-stop 1.05s 900ms var(--p7-ease-io) 1 both !important;
+}
+
+@keyframes p7-about-consent-boundary {
+  0% { opacity: 0; transform: scaleY(0); }
+  70% { opacity: 1; transform: scaleY(1); box-shadow: 0 0 2rem color-mix(in srgb, var(--signal) 48%, transparent); }
+  100% { opacity: 1; transform: scaleY(1); box-shadow: 0 0 1.6rem var(--p7-signal-glow); }
+}
+
+@keyframes p7-about-request-stop {
+  0% { opacity: 0; transform: scaleX(0); }
+  74% { opacity: 1; transform: scaleX(1); filter: drop-shadow(-.35rem 0 .55rem var(--p7-signal-glow)); }
+  86% { opacity: 1; transform: scaleX(.97); filter: drop-shadow(-.15rem 0 .85rem var(--p7-signal-glow)); }
+  100% { opacity: .82; transform: scaleX(1); filter: none; }
+}
+
+/* --------------------------------------------------------------------------
+   A / 03 — one identity mark evolves through three principles
+   -------------------------------------------------------------------------- */
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .principles {
+  padding-block: clamp(5.5rem, 9vw, 9rem);
+  background-color: var(--paper);
+  background-image: none;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .principles .section-heading h2 {
+  max-width: 12ch;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .principle-list {
+  display: block;
+  margin-top: clamp(3.5rem, 6vw, 6rem);
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .principle-list > li {
+  position: relative;
+  display: grid;
+  min-height: clamp(11rem, 16vw, 14rem);
+  grid-template-columns: minmax(4rem, .26fr) minmax(13rem, .9fr) minmax(15rem, 1fr) minmax(7rem, .42fr);
+  align-items: center;
+  gap: clamp(1.5rem, 3vw, 3.5rem);
+  padding: clamp(1.5rem, 3vw, 2.5rem) 0;
+  overflow: hidden;
+  border-right: 0;
+  border-bottom: 1px solid var(--p7-rule);
+  background: transparent;
+  color: var(--ink);
+  transition: none;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .principle-list > li:last-child { border-bottom: 0; }
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .principle-list > li + li {
+  padding-left: 0;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .principle-list > li > span {
+  align-self: start;
+  margin: .35rem 0 0;
+  color: var(--signal-deep);
+  font-size: max(.75rem, 12px);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .principle-list h3 {
+  max-width: 10ch;
+  margin: 0;
+  font-size: clamp(2.7rem, 5vw, 5.4rem);
+  line-height: .92;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .principle-list p {
+  max-width: 30ch;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: clamp(.95rem, 1.2vw, 1.16rem);
+  line-height: 1.55;
+}
+
+/* A neutral tether makes the three marks read as states of one idea. */
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .principle-list > li::before {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  right: clamp(6.75rem, 8vw, 9rem);
+  width: clamp(2.25rem, 4vw, 4.5rem);
+  height: 1px;
+  background: linear-gradient(90deg, var(--p7-rule), var(--signal));
+  content: "";
+  opacity: .78;
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .principle-list > li::after {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  right: clamp(1rem, 2.1vw, 2.2rem);
+  width: clamp(4.6rem, 6.5vw, 6.8rem);
+  aspect-ratio: 1;
+  content: "";
+  opacity: 1;
+  transform: translateY(-50%);
+  transform-origin: center;
+  pointer-events: none;
+}
+
+/* Human anchor. */
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .principle-list > li:first-child::after {
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, var(--signal) 0 .46rem, transparent .5rem),
+    linear-gradient(90deg, transparent calc(50% - .5px), var(--ink) calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px)),
+    linear-gradient(transparent calc(50% - .5px), var(--ink) calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px));
+  box-shadow: 0 0 0 .65rem var(--paper), 0 0 0 calc(.65rem + 1px) var(--p7-rule);
+}
+
+/* The same anchor, now enclosed by a consent boundary. */
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .principle-list > li:nth-child(2)::after {
+  border: 2px solid var(--signal);
+  border-radius: 0;
+  background:
+    radial-gradient(circle, var(--signal) 0 .46rem, transparent .5rem),
+    linear-gradient(90deg, transparent calc(50% - .5px), var(--ink) calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px)),
+    linear-gradient(transparent calc(50% - .5px), var(--ink) calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px));
+  box-shadow: inset 0 0 0 .7rem var(--paper), inset 0 0 0 calc(.7rem + 1px) var(--ink);
+}
+
+/* The anchor sealed into a durable sovereign record. */
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .principle-list > li:nth-child(3)::after {
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  background:
+    radial-gradient(circle at 50% 44%, var(--signal) 0 .42rem, transparent .46rem),
+    linear-gradient(var(--paper) 0 0) 50% 69% / 52% 1px no-repeat,
+    linear-gradient(var(--paper) 0 0) 50% 78% / 34% 1px no-repeat,
+    var(--ink);
+  box-shadow: inset .65rem -.65rem 0 var(--signal-wash);
+}
+
+/* Static rows are statements, not controls. */
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .principle-list > li:hover {
+  background: transparent;
+  color: var(--ink);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .principle-list > li:hover > span { color: var(--signal-deep); }
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .principle-list > li:hover p { color: var(--ink-soft); }
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .principles.phase3-replay .principle-list > li::before {
+  animation: p7-about-principle-tether 680ms 300ms var(--p7-ease) 1 both !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .principles.phase3-replay .principle-list > li:nth-child(2)::before { animation-delay: 680ms !important; }
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .principles.phase3-replay .principle-list > li:nth-child(3)::before { animation-delay: 1.06s !important; }
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .principles.phase3-replay .principle-list > li:first-child::after {
+  animation: p7-about-principle-human 760ms 180ms var(--p7-ease) 1 both !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .principles.phase3-replay .principle-list > li:nth-child(2)::after {
+  animation: p7-about-principle-consent 820ms 560ms var(--p7-ease) 1 both !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .principles.phase3-replay .principle-list > li:nth-child(3)::after {
+  animation: p7-about-principle-record 860ms 940ms var(--p7-ease) 1 both !important;
+}
+
+@keyframes p7-about-principle-tether {
+  0% { opacity: 0; transform: scaleX(0); }
+  100% { opacity: .78; transform: scaleX(1); }
+}
+
+@keyframes p7-about-principle-human {
+  0% { opacity: 0; filter: blur(7px); transform: translateY(-50%) scale(.18); }
+  68% { opacity: 1; filter: none; transform: translateY(-50%) scale(1.08); }
+  100% { opacity: 1; filter: none; transform: translateY(-50%) scale(1); }
+}
+
+@keyframes p7-about-principle-consent {
+  0% { opacity: .18; clip-path: inset(0 50%); transform: translateY(-50%) scale(.62); }
+  72% { opacity: 1; clip-path: inset(0); transform: translateY(-50%) scale(1.06); box-shadow: inset 0 0 0 .7rem var(--paper), inset 0 0 0 calc(.7rem + 1px) var(--ink), 0 0 1.8rem var(--p7-signal-glow); }
+  100% { opacity: 1; clip-path: inset(0); transform: translateY(-50%) scale(1); box-shadow: inset 0 0 0 .7rem var(--paper), inset 0 0 0 calc(.7rem + 1px) var(--ink); }
+}
+
+@keyframes p7-about-principle-record {
+  0% { opacity: .18; clip-path: inset(0 0 100% 0); transform: translateY(-50%) scale(.78); }
+  70% { opacity: 1; clip-path: inset(0); transform: translateY(-50%) scale(1.05); box-shadow: inset .65rem -.65rem 0 var(--signal-wash), 0 0 1.8rem var(--p7-signal-glow); }
+  100% { opacity: 1; clip-path: inset(0); transform: translateY(-50%) scale(1); box-shadow: inset .65rem -.65rem 0 var(--signal-wash); }
+}
+
+/* --------------------------------------------------------------------------
+   A / 04 — one build ledger, not four unrelated cards
+   -------------------------------------------------------------------------- */
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .stewardship-section {
+  position: relative;
+  padding-block: clamp(5.5rem, 9vw, 9rem);
+  background: var(--paper-bright);
+  background-image: none;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .stewardship-intro h2 {
+  max-width: 10.5ch;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .stewardship-ledger {
+  position: relative;
+  isolation: isolate;
+  margin: 0;
+  padding-left: clamp(2.2rem, 3vw, 3rem);
+  border-top: 0;
+}
+
+/* The spine is the authored reading order: now -> who -> what stays -> next. */
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .stewardship-ledger::before {
+  position: absolute;
+  z-index: 0;
+  top: .8rem;
+  bottom: .8rem;
+  left: .55rem;
+  width: 2px;
+  background: linear-gradient(180deg, var(--signal), var(--signal-deep));
+  content: "";
+  transform-origin: center top;
+  pointer-events: none;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .stewardship-ledger::after {
+  position: absolute;
+  z-index: 2;
+  bottom: .3rem;
+  left: .2rem;
+  width: .7rem;
+  aspect-ratio: 1;
+  border: 1px solid var(--paper-bright);
+  background: var(--signal);
+  content: "";
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .stewardship-row {
+  position: relative;
+  display: grid;
+  min-height: clamp(8rem, 10vw, 10rem);
+  grid-template-columns: minmax(8rem, .55fr) minmax(0, 1.45fr);
+  align-items: center;
+  gap: clamp(1.25rem, 2vw, 2rem);
+  padding: clamp(1.25rem, 2vw, 1.8rem);
+  overflow: visible;
+  border: 1px solid var(--p7-rule);
+  border-bottom: 0;
+  background: color-mix(in srgb, var(--paper-bright) 94%, transparent);
+  clip-path: none;
+  opacity: 1;
+  transform: none;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .stewardship-row:last-child {
+  border-bottom: 1px solid var(--p7-rule);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .stewardship-row--status {
+  border-color: color-mix(in srgb, var(--signal) 44%, var(--p7-rule));
+  background: var(--signal-wash);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .stewardship-row dd {
+  display: grid;
+  grid-template-columns: minmax(11rem, .88fr) minmax(0, 1.12fr);
+  gap: clamp(1rem, 2vw, 2rem);
+  align-items: center;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .stewardship-row dt {
+  font-size: max(.75rem, 12px);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .stewardship-row span {
+  margin-top: 0;
+  font-size: max(.78rem, 12.5px);
+}
+
+/* Each row joins the same spine at one exact node. */
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .stewardship-row::before {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: calc(-1 * clamp(2.2rem, 3vw, 3rem));
+  width: .72rem;
+  aspect-ratio: 1;
+  border: 1px solid var(--signal);
+  background: var(--paper-bright);
+  content: "";
+  transform: translate(-50%, -50%) rotate(45deg);
+  pointer-events: none;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .stewardship-row::after {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  right: auto;
+  bottom: auto;
+  left: calc(-1 * clamp(2.2rem, 3vw, 3rem));
+  width: clamp(2.2rem, 3vw, 3rem);
+  height: 1px;
+  background: var(--signal);
+  content: "";
+  opacity: .9;
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .prototype-disclosure {
+  position: relative;
+  isolation: isolate;
+  margin-top: clamp(3rem, 5vw, 5rem);
+  overflow: hidden;
+  border: 1px solid var(--ink);
+  border-left: .35rem solid var(--signal);
+  box-shadow: .8rem .8rem 0 var(--signal-wash);
+  transform: none;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .prototype-disclosure::before {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 32%;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--signal) 18%, transparent), transparent);
+  content: "";
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .stewardship-section.phase3-replay .stewardship-ledger::before {
+  animation: p7-about-ledger-spine 1.75s 180ms var(--p7-ease) 1 both !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .stewardship-section.phase3-replay .stewardship-ledger::after {
+  animation: p7-about-ledger-seal 560ms 1.72s var(--p7-ease) 1 both !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .stewardship-section.phase3-replay .stewardship-row {
+  animation: p7-about-ledger-row 620ms 260ms var(--p7-ease) 1 both !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .stewardship-section.phase3-replay .stewardship-row:nth-child(2) { animation-delay: 560ms !important; }
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .stewardship-section.phase3-replay .stewardship-row:nth-child(3) { animation-delay: 860ms !important; }
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .stewardship-section.phase3-replay .stewardship-row:nth-child(4) { animation-delay: 1.16s !important; }
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .stewardship-section.phase3-replay .stewardship-row::before {
+  animation: p7-about-ledger-node 480ms 420ms var(--p7-ease) 1 both !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .stewardship-section.phase3-replay .stewardship-row::after {
+  animation: p7-about-ledger-join 480ms 420ms var(--p7-ease) 1 both !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .stewardship-section.phase3-replay .stewardship-row:nth-child(2)::before,
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .stewardship-section.phase3-replay .stewardship-row:nth-child(2)::after { animation-delay: 720ms !important; }
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .stewardship-section.phase3-replay .stewardship-row:nth-child(3)::before,
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .stewardship-section.phase3-replay .stewardship-row:nth-child(3)::after { animation-delay: 1.02s !important; }
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .stewardship-section.phase3-replay .stewardship-row:nth-child(4)::before,
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .stewardship-section.phase3-replay .stewardship-row:nth-child(4)::after { animation-delay: 1.32s !important; }
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .stewardship-section.phase3-replay .prototype-disclosure {
+  animation: p7-about-disclosure-lock 760ms 1.62s var(--p7-ease) 1 both !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .stewardship-section.phase3-replay .prototype-disclosure::before {
+  animation: p7-about-disclosure-edge 780ms 1.8s var(--p7-ease) 1 both !important;
+}
+
+@keyframes p7-about-ledger-spine {
+  0% { opacity: .2; transform: scaleY(0); }
+  100% { opacity: 1; transform: scaleY(1); }
+}
+
+@keyframes p7-about-ledger-row {
+  0% { opacity: .18; clip-path: inset(0 100% 0 0); filter: saturate(.65); transform: translate3d(-.7rem, 0, 0); }
+  100% { opacity: 1; clip-path: inset(0); filter: none; transform: none; }
+}
+
+@keyframes p7-about-ledger-node {
+  0% { opacity: 0; transform: translate(-50%, -50%) rotate(45deg) scale(.2); }
+  72% { opacity: 1; transform: translate(-50%, -50%) rotate(225deg) scale(1.18); box-shadow: 0 0 1rem var(--p7-signal-glow); }
+  100% { opacity: 1; transform: translate(-50%, -50%) rotate(405deg) scale(1); box-shadow: none; }
+}
+
+@keyframes p7-about-ledger-join {
+  0% { opacity: 0; transform: scaleX(0); }
+  100% { opacity: .9; transform: scaleX(1); }
+}
+
+@keyframes p7-about-ledger-seal {
+  0% { opacity: 0; transform: rotate(45deg) scale(.15); }
+  70% { opacity: 1; transform: rotate(225deg) scale(1.25); box-shadow: 0 0 1.2rem var(--p7-signal-glow); }
+  100% { opacity: 1; transform: rotate(405deg) scale(1); box-shadow: none; }
+}
+
+@keyframes p7-about-disclosure-lock {
+  0% { opacity: .2; clip-path: inset(0 100% 0 0); transform: translate3d(-.8rem, 0, 0); }
+  100% { opacity: 1; clip-path: inset(0); transform: none; }
+}
+
+@keyframes p7-about-disclosure-edge {
+  0% { opacity: 0; transform: scaleX(0); }
+  100% { opacity: 1; transform: scaleX(1); }
+}
+
+/* --------------------------------------------------------------------------
+   A / 05 — person -> identity -> terms -> use -> receipt -> paid -> person
+   -------------------------------------------------------------------------- */
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-scene {
+  min-height: max(44rem, 88svh);
+  grid-template-columns: minmax(0, 7fr) minmax(19rem, 4fr);
+  gap: clamp(2.5rem, 5vw, 6rem);
+  padding-block: clamp(5rem, 9vw, 8rem);
+  overflow: clip;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-scene > div:last-child {
+  align-self: center;
+  padding-top: clamp(1.2rem, 2vw, 2rem);
+  border-top: .32rem solid var(--signal);
+  color: var(--ink);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-scene > div:last-child > p:last-child {
+  max-width: 31rem;
+  color: var(--ink-soft);
+  font-size: max(1rem, 16px);
+  line-height: 1.55;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal {
+  --p7-purpose-rule: color-mix(in srgb, var(--ink) 31%, transparent);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  min-height: clamp(31rem, 39vw, 35rem);
+  grid-template-columns: minmax(7.8rem, 1.14fr) repeat(4, minmax(6.2rem, 1fr));
+  grid-template-rows: minmax(12.5rem, 1fr) minmax(4.8rem, auto) minmax(3.7rem, auto);
+  gap: clamp(.45rem, .65vw, .68rem);
+  margin: 0;
+  padding: clamp(.8rem, 1.2vw, 1rem);
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--ink) 55%, transparent);
+  background:
+    linear-gradient(90deg, var(--p7-rule-soft) 1px, transparent 1px) 0 0 / 20% 100%,
+    linear-gradient(var(--p7-rule-soft) 1px, transparent 1px) 0 0 / 100% 25%,
+    var(--paper-bright);
+  box-shadow: .75rem .75rem 0 color-mix(in srgb, var(--signal) 12%, transparent);
+  color: var(--ink);
+  container-type: inline-size;
+  transform: none;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal > .consent-topology__boundary,
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal > .human-record {
+  position: static;
+  display: contents;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal :is(
+  .human-record__pin,
+  .human-record__layer--value,
+  .consent-topology__boundary > svg
+),
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal > .human-record::before,
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal > .consent-topology__boundary::before,
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal > .consent-topology__boundary::after {
+  display: none !important;
+}
+
+/* Neutral provenance moves forward. Red is reserved for the return. */
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal::before {
+  position: absolute;
+  z-index: 0;
+  top: 47%;
+  right: 7%;
+  left: 7%;
+  height: 2px;
+  background: var(--ink);
+  content: "";
+  opacity: .66;
+  transform-origin: left center;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12'%3E%3Cpath d='M0 6H96M90 1l6 5-6 5' fill='none' stroke='black' stroke-width='2'/%3E%3C/svg%3E") left center / 20% 100% repeat-x;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12'%3E%3Cpath d='M0 6H96M90 1l6 5-6 5' fill='none' stroke='black' stroke-width='2'/%3E%3C/svg%3E") left center / 20% 100% repeat-x;
+  pointer-events: none;
+}
+
+/* The completed U-path begins at Paid and ends at the holder seal. */
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal::after {
+  position: absolute;
+  z-index: 1;
+  top: 61%;
+  right: calc(9% + .45rem);
+  bottom: 4.7rem;
+  left: calc(9% + .45rem);
+  border-right: 2px solid var(--signal);
+  border-bottom: 2px solid var(--signal);
+  border-left: 2px solid var(--signal);
+  border-radius: 0 0 1rem 1rem;
+  content: "";
+  opacity: .96;
+  transform-origin: right top;
+  pointer-events: none;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal :is(
+  .receipt-node,
+  .receipt-core,
+  .receipt-signature,
+  .human-record__layer,
+  .receipt-statebar
+) {
+  position: relative;
+  z-index: 2;
+  inset: auto;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  min-height: 0;
+  margin: 0;
+  clip-path: none;
+  opacity: 1;
+  filter: none;
+  transform: none;
+  transition: none;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal .receipt-node--holder {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  display: grid;
+  align-content: end;
+  padding: 9.3rem .72rem .75rem;
+  overflow: hidden;
+  border: 1px solid var(--p7-purpose-rule);
+  border-bottom: .3rem solid var(--signal);
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: none;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal .receipt-node--holder::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 3.7rem;
+  display: block;
+  background: url("assets/about-human.jpg") 70% 32% / cover no-repeat;
+  content: "";
+  filter: grayscale(.72) saturate(.68) contrast(1.08);
+  opacity: .96;
+  transform: none;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal .receipt-node--holder::after {
+  position: absolute;
+  z-index: 3;
+  bottom: .72rem;
+  left: .72rem;
+  width: .62rem;
+  aspect-ratio: 1;
+  border: 1px solid var(--signal-pale);
+  background: var(--signal);
+  content: "";
+  opacity: 1;
+  transform: rotate(45deg) scale(1);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal .receipt-node--holder :is(small, strong) {
+  position: relative;
+  z-index: 2;
+  padding-left: 1.15rem;
+  color: var(--paper);
+  font-size: max(.75rem, 12px);
+  line-height: 1.28;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal .human-record__layer {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: center;
+  gap: .28rem .55rem;
+  padding: .72rem;
+  border: 1px solid var(--p7-purpose-rule);
+  background: var(--paper-bright);
+  color: var(--ink);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal .human-record__layer--identity {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal .human-record__layer--permission {
+  grid-column: 3;
+  grid-row: 1 / 3;
+  border-left: .26rem solid var(--ink);
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--signal) 7%, transparent), transparent 42%),
+    var(--paper-bright);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal .human-record__layer :is(span, strong, small) {
+  min-width: 0;
+  color: var(--ink);
+  font-size: max(.75rem, 12px);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal .human-record__layer :is(span, small) {
+  font-family: var(--mono);
+  letter-spacing: .04em;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal .human-record__layer small {
+  grid-column: 2;
+  color: var(--signal-deep);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal .receipt-node--permission {
+  grid-column: 2;
+  grid-row: 2;
+  display: grid;
+  align-content: center;
+  gap: .25rem;
+  padding: .72rem;
+  border: 1px solid var(--signal);
+  border-left: .26rem solid var(--signal);
+  background: color-mix(in srgb, var(--signal) 6%, var(--paper));
+  color: var(--ink);
+  box-shadow: none;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal .receipt-node--permission :is(small, strong) {
+  color: var(--ink);
+  font-size: max(.75rem, 12px);
+  line-height: 1.26;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal .receipt-node--permission small {
+  color: var(--signal-deep);
+  font-family: var(--mono);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal .receipt-core {
+  grid-column: 4;
+  grid-row: 1;
+  display: grid;
+  aspect-ratio: auto;
+  place-content: center start;
+  gap: .22rem;
+  padding: .78rem;
+  overflow: hidden;
+  border: 1px solid var(--ink);
+  border-left: .26rem solid var(--signal);
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: none;
+  text-align: left;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal .receipt-core::before {
+  inset: .36rem;
+  border-color: color-mix(in srgb, var(--paper) 22%, transparent);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal .receipt-core::after {
+  position: absolute;
+  top: .68rem;
+  right: .68rem;
+  width: .55rem;
+  aspect-ratio: 1;
+  border: 1px solid var(--signal-pale);
+  background: transparent;
+  content: "";
+  opacity: 1;
+  transform: rotate(45deg) scale(1);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal .receipt-core b {
+  color: var(--paper);
+  font-size: clamp(1.6rem, 2.5vw, 2.15rem);
+  line-height: .86;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal .receipt-core small {
+  color: var(--signal-pale);
+  font-size: max(.75rem, 12px);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal .receipt-signature {
+  grid-column: 4;
+  grid-row: 2;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: .48rem;
+  padding: .65rem .68rem;
+  border: 1px solid var(--ink);
+  border-left: .26rem solid var(--signal);
+  background: color-mix(in srgb, var(--paper) 94%, var(--signal));
+  color: var(--signal-deep);
+  box-shadow: none;
+  font-size: max(.75rem, 12px);
+  line-height: 1.25;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal .receipt-signature i {
+  flex: 0 0 auto;
+  opacity: 1;
+  transform: rotate(45deg) scale(1);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal .receipt-node--value {
+  grid-column: 5;
+  grid-row: 1 / 3;
+  display: grid;
+  align-content: center;
+  gap: .32rem;
+  padding: .8rem;
+  border: 1px solid var(--signal);
+  border-left: .28rem solid var(--ink);
+  background: var(--signal);
+  color: var(--white);
+  box-shadow: none;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal .receipt-node--value :is(small, strong) {
+  color: var(--white);
+  font-size: max(.75rem, 12px);
+  line-height: 1.3;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal > .receipt-statebar {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  display: grid;
+  min-height: 0;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: .65rem .85rem;
+  padding: .72rem .82rem;
+  border: 1px solid var(--ink);
+  border-left: .3rem solid var(--signal);
+  background: var(--ink);
+  color: color-mix(in srgb, var(--paper) 78%, transparent);
+  box-shadow: none;
+  font-size: max(.75rem, 12px);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal > .receipt-statebar strong { color: var(--signal-pale); }
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal > .receipt-statebar code { color: var(--paper); font-size: inherit; white-space: nowrap; }
+
+/* Decorative records remain inspectable but never pretend to be controls. */
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal:hover {
+  border-color: color-mix(in srgb, var(--ink) 55%, transparent);
+  box-shadow: .75rem .75rem 0 color-mix(in srgb, var(--signal) 12%, transparent);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal :is(
+  .receipt-node--holder,
+  .human-record__layer,
+  .receipt-node--permission,
+  .receipt-core,
+  .receipt-node--value
+):hover {
+  border-color: revert-layer;
+  outline-color: transparent;
+  box-shadow: none;
+  filter: none;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal .receipt-node--holder:hover::before {
+  filter: grayscale(.72) saturate(.68) contrast(1.08);
+  transform: none;
+}
+
+/* One complete 3.2-second sentence. The 100% frame is identical to rest, so
+   removing phase3-replay cannot trigger a second animation or visual snap. */
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-scene.phase3-replay .purpose-signal {
+  animation: p7-about-purpose-frame 620ms 40ms var(--p7-ease) 1 both !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-scene.phase3-replay .purpose-signal::before {
+  animation: p7-about-purpose-forward 1.2s 240ms var(--p7-ease) 1 both !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-scene.phase3-replay .receipt-node--holder {
+  animation: p7-about-purpose-person 620ms 80ms var(--p7-ease) 1 both !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-scene.phase3-replay .human-record__layer--identity {
+  animation: p7-about-purpose-record 560ms 380ms var(--p7-ease) 1 both !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-scene.phase3-replay .receipt-node--permission {
+  animation: p7-about-purpose-record 560ms 700ms var(--p7-ease) 1 both !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-scene.phase3-replay .human-record__layer--permission {
+  animation: p7-about-purpose-record 600ms 1s var(--p7-ease) 1 both !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-scene.phase3-replay .receipt-core {
+  animation: p7-about-purpose-receipt 640ms 1.3s var(--p7-ease) 1 both !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-scene.phase3-replay .receipt-core::after {
+  animation: p7-about-purpose-seal 460ms 1.52s var(--p7-ease) 1 both !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-scene.phase3-replay .receipt-signature {
+  animation: p7-about-purpose-record 520ms 1.55s var(--p7-ease) 1 both !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-scene.phase3-replay .receipt-signature i {
+  animation: p7-about-purpose-seal 440ms 1.7s var(--p7-ease) 1 both !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-scene.phase3-replay .receipt-node--value {
+  animation: p7-about-purpose-paid 660ms 1.82s var(--p7-ease) 1 both !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-scene.phase3-replay .purpose-signal::after {
+  animation: p7-about-purpose-return 900ms 2.12s var(--p7-ease-io) 1 both !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-scene.phase3-replay .receipt-node--holder::after {
+  animation: p7-about-purpose-home 600ms 2.65s var(--p7-ease) 1 both !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-scene.phase3-replay .receipt-node--holder::before {
+  animation: p7-about-purpose-warm 680ms 2.58s var(--p7-ease) 1 both !important;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-scene.phase3-replay .receipt-statebar {
+  animation: p7-about-purpose-state 560ms 2.72s var(--p7-ease) 1 both !important;
+}
+
+@keyframes p7-about-purpose-frame {
+  0% { border-color: color-mix(in srgb, var(--ink) 22%, transparent); box-shadow: none; filter: saturate(.74); }
+  70% { border-color: var(--signal); box-shadow: .75rem .75rem 0 color-mix(in srgb, var(--signal) 16%, transparent), 0 0 2rem var(--p7-signal-glow); filter: none; }
+  100% { border-color: color-mix(in srgb, var(--ink) 55%, transparent); box-shadow: .75rem .75rem 0 color-mix(in srgb, var(--signal) 12%, transparent); filter: none; }
+}
+
+@keyframes p7-about-purpose-forward {
+  0% { opacity: .12; transform: scaleX(.04); }
+  100% { opacity: .66; transform: scaleX(1); }
+}
+
+@keyframes p7-about-purpose-person {
+  0% { opacity: .24; filter: grayscale(1) brightness(.72); transform: translate3d(-.7rem, 0, 0); }
+  72% { opacity: 1; filter: grayscale(.3) brightness(1.06); transform: none; }
+  100% { opacity: 1; filter: none; transform: none; }
+}
+
+@keyframes p7-about-purpose-record {
+  0% { opacity: .18; clip-path: inset(0 100% 0 0); filter: saturate(.6); transform: translate3d(-.5rem, 0, 0); }
+  74% { opacity: 1; clip-path: inset(0); filter: brightness(1.08); transform: none; box-shadow: inset .24rem 0 0 color-mix(in srgb, var(--signal) 64%, transparent), 0 0 1rem var(--p7-signal-glow); }
+  100% { opacity: 1; clip-path: inset(0); filter: none; transform: none; box-shadow: none; }
+}
+
+@keyframes p7-about-purpose-receipt {
+  0% { opacity: .18; clip-path: inset(0 100% 0 0); filter: saturate(.5); transform: perspective(34rem) rotateY(-12deg) translate3d(-.6rem, 0, 0); }
+  72% { opacity: 1; clip-path: inset(0); filter: brightness(1.12); transform: perspective(34rem) rotateY(2deg); box-shadow: .38rem .38rem 0 var(--p7-signal-glow), 0 0 1.4rem var(--p7-signal-glow); }
+  100% { opacity: 1; clip-path: inset(0); filter: none; transform: none; box-shadow: none; }
+}
+
+@keyframes p7-about-purpose-seal {
+  0% { opacity: 0; transform: rotate(45deg) scale(.2); }
+  68% { opacity: 1; transform: rotate(225deg) scale(1.35); box-shadow: 0 0 1rem var(--p7-signal-glow); }
+  100% { opacity: 1; transform: rotate(405deg) scale(1); box-shadow: none; }
+}
+
+@keyframes p7-about-purpose-paid {
+  0% { opacity: .18; clip-path: inset(0 100% 0 0); filter: saturate(.7); transform: translate3d(-.65rem, 0, 0); }
+  68% { opacity: 1; clip-path: inset(0); filter: brightness(1.18); transform: none; box-shadow: 0 0 2rem var(--p7-signal-glow); }
+  100% { opacity: 1; clip-path: inset(0); filter: none; transform: none; box-shadow: none; }
+}
+
+@keyframes p7-about-purpose-return {
+  0% { opacity: .12; clip-path: inset(0 0 0 100%); filter: none; }
+  72% { opacity: 1; clip-path: inset(0); filter: drop-shadow(0 0 .7rem var(--p7-signal-glow)); }
+  100% { opacity: .96; clip-path: inset(0); filter: none; }
+}
+
+@keyframes p7-about-purpose-home {
+  0%, 100% { opacity: 1; transform: rotate(45deg) scale(1); box-shadow: none; }
+  58% { opacity: 1; transform: rotate(225deg) scale(1.55); box-shadow: 0 0 1.4rem var(--signal); }
+}
+
+@keyframes p7-about-purpose-warm {
+  0%, 100% { filter: grayscale(.72) saturate(.68) contrast(1.08); opacity: .96; transform: none; }
+  58% { filter: grayscale(.12) saturate(1.02) contrast(1.05) brightness(1.06); opacity: 1; transform: scale(1.012); }
+}
+
+@keyframes p7-about-purpose-state {
+  0% { opacity: .18; clip-path: inset(0 100% 0 0); filter: saturate(.6); }
+  72% { opacity: 1; clip-path: inset(0); filter: brightness(1.12); box-shadow: inset .32rem 0 0 var(--signal), 0 0 1.2rem var(--p7-signal-glow); }
+  100% { opacity: 1; clip-path: inset(0); filter: none; box-shadow: none; }
+}
+
+/* --------------------------------------------------------------------------
+   A / 06 — a quiet seal and motion only on real controls
+   -------------------------------------------------------------------------- */
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .contact-section {
+  position: relative;
+  isolation: isolate;
+  min-height: clamp(20rem, 36vw, 29rem);
+  overflow: hidden;
+  border-top: 1px solid var(--ink);
+  background: var(--paper-muted);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .contact-section::before {
+  position: absolute;
+  z-index: 0;
+  right: var(--gutter);
+  bottom: clamp(2rem, 4vw, 3.5rem);
+  left: var(--gutter);
+  height: 2px;
+  background: linear-gradient(90deg, var(--signal), var(--signal-deep) 72%, transparent);
+  content: "";
+  opacity: .9;
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .contact-section::after {
+  position: absolute;
+  z-index: 1;
+  right: var(--gutter);
+  bottom: calc(clamp(2rem, 4vw, 3.5rem) - .35rem);
+  width: .72rem;
+  aspect-ratio: 1;
+  border: 1px solid var(--paper-muted);
+  background: var(--signal);
+  content: "";
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .contact-section > * {
+  position: relative;
+  z-index: 2;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .contact-actions a {
+  position: relative;
+  padding-block: .5rem;
+  color: var(--ink);
+  text-decoration: none;
+  transition: color 300ms ease, transform 420ms var(--p7-ease);
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .contact-actions a::after {
+  position: absolute;
+  right: 0;
+  bottom: .2rem;
+  left: 0;
+  height: 2px;
+  background: var(--signal);
+  content: "";
+  transform: scaleX(.22);
+  transform-origin: left center;
+  transition: transform 420ms var(--p7-ease), box-shadow 420ms ease;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .contact-actions :is(button, a):focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: .3rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .contact-actions a:hover {
+    color: var(--signal-deep);
+    transform: translate3d(.18rem, 0, 0);
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .contact-actions a:hover::after,
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .contact-actions a:focus-visible::after {
+    box-shadow: 0 0 1rem var(--p7-signal-glow);
+    transform: scaleX(1);
+  }
+}
+
+/* Contact is not in the Award scene registry. A view-timeline provides a
+   progressive entrance; unsupported browsers retain the complete frame. */
+@supports (animation-timeline: view()) {
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .contact-section::before {
+    animation-name: p7-about-contact-edge !important;
+    animation-duration: 1ms !important;
+    animation-timing-function: linear !important;
+    animation-fill-mode: both !important;
+    animation-timeline: view(block) !important;
+    animation-range: entry 8% entry 64% !important;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .contact-section::after {
+    animation-name: p7-about-contact-seal !important;
+    animation-duration: 1ms !important;
+    animation-timing-function: linear !important;
+    animation-fill-mode: both !important;
+    animation-timeline: view(block) !important;
+    animation-range: entry 45% entry 72% !important;
+  }
+}
+
+@keyframes p7-about-contact-edge {
+  0% { opacity: 0; transform: scaleX(0); }
+  100% { opacity: .9; transform: scaleX(1); }
+}
+
+@keyframes p7-about-contact-seal {
+  0% { opacity: 0; transform: rotate(45deg) scale(.2); }
+  100% { opacity: 1; transform: rotate(405deg) scale(1); }
+}
+
+/* --------------------------------------------------------------------------
+   Short desktop and tablet composition
+   -------------------------------------------------------------------------- */
+
+@media (min-width: 1101px) and (max-height: 760px) {
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .about-hero {
+    min-height: 45rem;
+    padding-top: 7rem;
+    padding-bottom: 2.5rem;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .about-hero::after,
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .about-portrait {
+    top: 7rem;
+    bottom: 2.5rem;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .about-hero-copy h1 {
+    font-size: clamp(4rem, 6.5vw, 6.6rem);
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-scene {
+    min-height: 42rem;
+    padding-top: 6.8rem;
+    padding-bottom: 2.4rem;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal {
+    min-height: 29.5rem;
+    grid-template-rows: minmax(10.8rem, 1fr) minmax(4.3rem, auto) minmax(3.4rem, auto);
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal .receipt-node--holder {
+    padding-top: 7.7rem;
+  }
+}
+
+@media (max-width: 1100px) {
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .about-hero {
+    min-height: max(45rem, 92svh);
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .about-hero-copy h1 {
+    font-size: clamp(3.8rem, 7.6vw, 6rem);
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .about-portrait {
+    right: var(--gutter);
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .principle-list > li {
+    grid-template-columns: 4rem minmax(12rem, .9fr) minmax(13rem, 1fr) minmax(6rem, .36fr);
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-scene {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(3rem, 7vw, 4.5rem);
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-scene > div:last-child {
+    grid-column: 1;
+    grid-row: 1;
+    width: min(100%, 43rem);
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal {
+    grid-column: 1;
+    grid-row: 2;
+    width: min(100%, 61rem);
+    min-height: 32rem;
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 900px) {
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .about-hero {
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2.5rem, 7vw, 4rem);
+    padding-top: clamp(8rem, 16vw, 10rem);
+    padding-bottom: clamp(4rem, 9vw, 6rem);
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .about-hero::after {
+    top: auto;
+    right: var(--gutter);
+    bottom: calc(clamp(4rem, 9vw, 6rem) - 1px);
+    left: var(--gutter);
+    width: auto;
+    height: 2px;
+    transform-origin: left center;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .about-hero-copy {
+    grid-column: 1;
+    grid-row: 1;
+    width: min(100%, 44rem);
+    padding-right: 0;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .about-hero-copy h1 {
+    max-width: 8ch;
+    font-size: clamp(3.8rem, 10.2vw, 6rem);
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .about-portrait {
+    position: relative;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    left: auto;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    grid-column: 1;
+    grid-row: 2;
+    aspect-ratio: 16 / 10;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .about-portrait img {
+    object-position: 70% 48%;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .about-manifesto {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2.5rem, 7vw, 4rem);
+    padding-block: clamp(5rem, 12vw, 7rem);
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .about-manifesto::before {
+    top: auto;
+    right: var(--gutter);
+    bottom: clamp(10rem, 25vw, 14rem);
+    left: var(--gutter);
+    width: auto;
+    height: 2px;
+    transform-origin: left center;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .about-manifesto::after {
+    display: none;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .about-manifesto .eyebrow,
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .about-manifesto h2,
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .about-manifesto > p:not(.eyebrow) {
+    grid-column: 1;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .about-manifesto h2 {
+    max-width: 11.5ch;
+    font-size: clamp(3.25rem, 9vw, 5.6rem);
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .about-manifesto > p:not(.eyebrow) {
+    width: min(100%, 36rem);
+    padding-top: clamp(2rem, 5vw, 3rem);
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .principle-list > li {
+    min-height: 13rem;
+    grid-template-columns: 3.5rem minmax(0, 1fr) minmax(5.5rem, .25fr);
+    gap: 1.25rem;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .principle-list h3 { grid-column: 2; }
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .principle-list p { grid-column: 2; }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .principle-list > li::before {
+    right: 5.75rem;
+    width: 2rem;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .principle-list > li::after {
+    right: .5rem;
+    width: 4.7rem;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .stewardship-ledger {
+    margin-top: clamp(3rem, 7vw, 4rem);
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .contact-section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .contact-actions {
+    justify-content: flex-start;
+    margin-top: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Mobile: a vertical record with a dedicated red return gutter
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 640px) {
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .about-hero-copy h1 {
+    max-width: 8.25ch;
+    font-size: clamp(3.35rem, 15vw, 4.7rem);
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .about-hero-copy .type-system-clause {
+    font-size: .67em;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .about-portrait {
+    aspect-ratio: 4 / 5;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .about-portrait img {
+    object-position: 69% 48%;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .about-portrait > figcaption {
+    right: .75rem;
+    bottom: 7.4rem;
+    left: .75rem;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .belief-ribbon {
+    min-height: 6.4rem;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .belief-ribbon span {
+    min-height: 2.1rem;
+    padding: .42rem .55rem;
+    border-right: 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--paper) 22%, transparent);
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .belief-ribbon span:last-child { border-bottom: 0; }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .about-manifesto::before {
+    bottom: clamp(10.5rem, 31vw, 13rem);
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .principles {
+    padding-block: clamp(4.5rem, 14vw, 6rem);
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .principle-list > li {
+    min-height: 15.5rem;
+    grid-template-columns: 2.75rem minmax(0, 1fr) 4.7rem;
+    grid-template-rows: auto 1fr;
+    align-items: start;
+    gap: .65rem 1rem;
+    padding-block: 1.5rem;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .principle-list > li > span {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .principle-list h3 {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: clamp(2.3rem, 11vw, 3.3rem);
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .principle-list p {
+    grid-column: 2;
+    grid-row: 2;
+    padding-right: 0;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .principle-list > li::before {
+    top: 4rem;
+    right: 4.3rem;
+    width: 1.35rem;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .principle-list > li::after {
+    top: 4rem;
+    right: .15rem;
+    width: 3.9rem;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .stewardship-section {
+    padding-block: clamp(4.5rem, 14vw, 6rem);
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .stewardship-ledger {
+    padding-left: 1.8rem;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .stewardship-ledger::before {
+    left: .35rem;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .stewardship-ledger::after {
+    left: 0;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .stewardship-row {
+    min-height: 0;
+    display: block;
+    padding: 1.35rem 1rem;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .stewardship-row::before,
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .stewardship-row::after {
+    left: -1.45rem;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .stewardship-row dd {
+    display: block;
+    margin-top: .8rem;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .stewardship-row span {
+    margin-top: .5rem;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .prototype-disclosure {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.1rem;
+    margin-inline: 0;
+    padding: 1.2rem;
+    box-shadow: .45rem .45rem 0 var(--signal-wash);
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .prototype-disclosure button {
+    width: 100%;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-scene {
+    gap: 2.6rem;
+    padding-block: clamp(4.5rem, 14vw, 6rem);
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(8, auto);
+    gap: .6rem;
+    padding: .75rem;
+    box-shadow: .45rem .45rem 0 color-mix(in srgb, var(--signal) 11%, transparent);
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal::before {
+    top: 4.6rem;
+    right: auto;
+    bottom: 5.65rem;
+    left: 1.35rem;
+    width: 2px;
+    height: auto;
+    background: var(--ink);
+    transform-origin: center top;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 100'%3E%3Cpath d='M6 0V96M1 90l5 6 5-6' fill='none' stroke='black' stroke-width='2'/%3E%3C/svg%3E") center top / 100% 16.666% repeat-y;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 100'%3E%3Cpath d='M6 0V96M1 90l5 6 5-6' fill='none' stroke='black' stroke-width='2'/%3E%3C/svg%3E") center top / 100% 16.666% repeat-y;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal::after {
+    top: 2.35rem;
+    right: auto;
+    bottom: 5.8rem;
+    left: .72rem;
+    width: .8rem;
+    height: auto;
+    border-top: 2px solid var(--signal);
+    border-right: 0;
+    border-bottom: 2px solid var(--signal);
+    border-left: 2px solid var(--signal);
+    border-radius: .8rem 0 0 .8rem;
+    transform-origin: center bottom;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal .receipt-node--holder,
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal .human-record__layer--identity,
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal .receipt-node--permission,
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal .human-record__layer--permission,
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal .receipt-core,
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal .receipt-signature,
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal .receipt-node--value,
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal > .receipt-statebar {
+    grid-column: 1;
+    width: auto;
+    margin-right: 0;
+    margin-left: 1.65rem;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal .receipt-node--holder {
+    grid-row: 1;
+    min-height: 8.6rem;
+    grid-template-columns: 7.6rem minmax(0, 1fr);
+    align-content: center;
+    padding: .78rem .78rem .78rem 8.35rem;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal .receipt-node--holder::before {
+    inset: 0 auto 0 0;
+    width: 7.6rem;
+    background-position: 70% 31%;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal .receipt-node--holder::after {
+    bottom: .72rem;
+    left: 7.92rem;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal .receipt-node--holder :is(small, strong) { padding-left: 1rem; }
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal .human-record__layer--identity { grid-row: 2; min-height: 4.8rem; }
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal .receipt-node--permission { grid-row: 3; min-height: 4.8rem; }
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal .human-record__layer--permission { grid-row: 4; min-height: 5rem; }
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal .receipt-core { grid-row: 5; min-height: 5.5rem; }
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal .receipt-signature { grid-row: 6; }
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal .receipt-node--value { grid-row: 7; min-height: 5rem; }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal > .receipt-statebar {
+    grid-row: 8;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal > .receipt-statebar code {
+    grid-column: 1 / -1;
+    display: block;
+    padding-top: .5rem;
+    border-top: 1px solid color-mix(in srgb, var(--paper) 24%, transparent);
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-scene.phase3-replay .purpose-signal::before {
+    animation-name: p7-about-purpose-forward-y !important;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-scene.phase3-replay .purpose-signal::after {
+    animation-name: p7-about-purpose-return-y !important;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .contact-section {
+    padding-bottom: clamp(5.5rem, 18vw, 7rem);
+  }
+}
+
+@keyframes p7-about-purpose-forward-y {
+  0% { opacity: .12; transform: scaleY(.04); }
+  100% { opacity: .66; transform: scaleY(1); }
+}
+
+@keyframes p7-about-purpose-return-y {
+  0% { opacity: .12; clip-path: inset(100% 0 0 0); filter: none; }
+  72% { opacity: 1; clip-path: inset(0); filter: drop-shadow(0 0 .7rem var(--p7-signal-glow)); }
+  100% { opacity: .96; clip-path: inset(0); filter: none; }
+}
+
+@media (max-width: 360px) {
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .about-hero-copy h1 {
+    font-size: clamp(3.05rem, 14.5vw, 4.15rem);
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .principle-list > li {
+    grid-template-columns: 2.4rem minmax(0, 1fr) 4rem;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .principle-list > li::after {
+    width: 3.5rem;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .principle-list > li::before {
+    right: 3.75rem;
+    width: 1rem;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal .receipt-node--holder {
+    grid-template-columns: 6.7rem minmax(0, 1fr);
+    padding-left: 7.4rem;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal .receipt-node--holder::before { width: 6.7rem; }
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal .receipt-node--holder::after { left: 7.02rem; }
+}
+
+/* --------------------------------------------------------------------------
+   Reduced motion and high-contrast contracts
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about,
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about *,
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about *::before,
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about *::after {
+    animation: none !important;
+    scroll-behavior: auto !important;
+    transition-duration: 1ms !important;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about :is(
+    .about-portrait,
+    .belief-ribbon,
+    .principle-list > li,
+    .stewardship-row,
+    .prototype-disclosure,
+    .purpose-signal,
+    .purpose-signal .receipt-node,
+    .purpose-signal .receipt-core,
+    .purpose-signal .receipt-signature,
+    .purpose-signal .human-record__layer,
+    .purpose-signal .receipt-statebar
+  ) {
+    clip-path: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .about-portrait,
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .about-portrait img,
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .belief-ribbon,
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .principle-list > li,
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .stewardship-row,
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .prototype-disclosure,
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal,
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal :is(.receipt-node, .receipt-core, .receipt-signature, .human-record__layer, .receipt-statebar) {
+    transform: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about :is(
+    .about-portrait,
+    .belief-ribbon,
+    .principle-list > li,
+    .stewardship-row,
+    .prototype-disclosure,
+    .purpose-signal,
+    .purpose-signal .receipt-node,
+    .purpose-signal .receipt-core,
+    .purpose-signal .receipt-signature,
+    .purpose-signal .human-record__layer,
+    .purpose-signal .receipt-statebar,
+    .contact-section
+  ) {
+    border-color: CanvasText;
+    background: Canvas;
+    color: CanvasText;
+    box-shadow: none !important;
+    filter: none !important;
+    forced-color-adjust: auto;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal::before {
+    background: CanvasText;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .purpose-signal::after {
+    border-color: Highlight;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7 .route-about .contact-actions :is(button, a):focus-visible {
+    outline-color: Highlight;
+  }
+}
+
+/* The portrait opens the essay. A single caption sits outside the photograph. */
+#route-about .about-hero { background: #fbfbf8; color: #212321; }
+#route-about .about-hero-copy :is(h1,p) { color: #242524; }
+#route-about .about-hero-copy .type-system-clause { color: var(--signal-deep); }
+#route-about .about-portrait {
+  display: grid; grid-template-rows: minmax(0,1fr) auto;
+  background: #fff; box-shadow: none; clip-path: none;
+}
+#route-about .about-portrait::before { display: none; }
+#route-about .about-portrait img { position: static; min-height: 0; object-position: 68% 48%; }
+#route-about .about-portrait figcaption {
+  position: static; max-width: none; border: 0; border-top: 1px solid #282826;
+  padding: .8rem 1.2rem; color: #272827; background: white;
+  font: italic 400 clamp(1.25rem,2vw,2rem)/1.1 var(--human);
+  letter-spacing: 0; text-transform: none;
+}
+#route-about .about-manifesto::before { box-shadow: none; }
+#route-about .principle-list > li::after { box-shadow: none; }
+#route-about .stewardship-ledger::before { background: #989d95; width: 1px; }
+#route-about .contact-section { background: #f7f8f5; color: #242624; }
+#route-about .contact-section :is(h2,p,.contact-actions a) { color: #242624; }
+
+#route-about .personal-lineage {
+  position: relative; align-self: center; min-width: 0; width: 100%; margin: 0;
+  padding: clamp(1rem,3vw,2.5rem); border-block: 1px solid #44463f;
+  background: #fafbf8; color: #232420;
+}
+.personal-lineage figcaption { font: italic 400 clamp(2.2rem,4vw,4rem)/1 var(--human); }
+.personal-lineage ol { list-style: none; padding: 0; margin: 1.4rem 0 0; }
+.personal-lineage li {
+  position: relative; display: grid; grid-template-columns: minmax(5rem,.8fr) minmax(0,1.6fr);
+  align-items: baseline; gap: .35rem .75rem; padding: .85rem .2rem .85rem 1.6rem;
+  border-top: 1px solid #cbcec7;
+}
+.personal-lineage li::before { content: ""; position: absolute; left: .4rem; top: 0; bottom: 0; border-left: 1px solid #ab2919; }
+.personal-lineage li::after { content: ""; position: absolute; top: 50%; left: .2rem; width: .45rem; height: .45rem; background: #a82818; transform: rotate(45deg); }
+.personal-lineage li:first-child::before { top: 50%; }
+.personal-lineage li:last-child::before { bottom: 50%; }
+.personal-lineage li span { font: 550 .78rem/1.4 var(--mono); }
+.personal-lineage li strong { font: 600 clamp(1rem,1.5vw,1.5rem)/1.16 var(--display); }
+.personal-lineage li.lineage-holder { align-items: center; padding-right: 3.8rem; min-height: 4.6rem; }
+.lineage-holder img { position: absolute; right: .15rem; width: 3rem; height: 3.5rem; object-fit: cover; object-position: 70% 45%; }
+@media (prefers-reduced-motion:no-preference) {
+  .personal-lineage.is-playing li::after { animation: lineage-imprint .4s ease-out backwards; }
+  .personal-lineage li:nth-child(2)::after { animation-delay: .18s; }
+  .personal-lineage li:nth-child(3)::after { animation-delay: .36s; }
+  .personal-lineage li:nth-child(4)::after { animation-delay: .54s; }
+  .personal-lineage li:nth-child(5)::after { animation-delay: .72s; }
+  .personal-lineage li:nth-child(6)::after { animation-delay: .9s; }
+}
+@keyframes lineage-imprint { from { transform: rotate(45deg) scale(.1); } }
+
+.chapter-transfer { position: fixed; top: 0; left: 0; z-index: 200; width: 8px; height: 8px; pointer-events: none; background: var(--signal); }
+@media (prefers-reduced-motion:no-preference) {
+  #route-about .about-portrait.is-playing img { animation: portrait-develop 1.35s cubic-bezier(.16,.68,.24,1) backwards; }
+  #route-about .about-manifesto.is-playing::after { animation: consent-boundary .85s ease-out backwards; }
+  #route-about .principle-list.is-playing li::after { animation: seal-clause .55s cubic-bezier(.22,.75,.25,1) backwards; }
+  #route-about .principle-list.is-playing li:nth-child(2)::after { animation-delay: .25s; }
+  #route-about .principle-list.is-playing li:nth-child(3)::after { animation-delay: .5s; }
+  #route-about .stewardship-ledger.is-playing::before { animation: proof-return-rise .85s ease-out backwards; transform-origin: top; }
+}
+@keyframes consent-boundary { from { transform: scaleX(0); } 72% { transform: scaleX(1); } 84% { transform: scaleX(.95); } }
+@keyframes seal-clause { from { scale: 1.12; opacity: .55; } 72% { scale: .97; } }
+
+#route-about .personal-lineage { container: lineage / inline-size; }
+/* On a broad sheet the person frames a single left-to-right line of evidence. */
+@container lineage (min-width: 40rem) {
+  .personal-lineage ol { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); }
+  .personal-lineage li, .personal-lineage li.lineage-holder {
+    display: flex; flex-direction: column; justify-content: flex-start;
+    align-items: flex-start; padding: 1.4rem .45rem .65rem; gap: .5rem;
+    border-top: 0; min-height: 0;
+  }
+  .personal-lineage li::before { inset: .35rem 0 auto; height: 1px; border: 0; background: #ab2919; }
+  .personal-lineage li:first-child::before { top: .35rem; left: .45rem; }
+  .personal-lineage li:last-child::before { top: .35rem; right: auto; width: .45rem; }
+  .personal-lineage li::after { top: .16rem; left: .25rem; }
+  .personal-lineage li strong { font-size: clamp(1rem,2.4cqi,1.3rem); }
+  .personal-lineage .lineage-holder img { position: static; order: 1; width: 3.3rem; height: 3.8rem; }
+}
+@media (orientation:landscape) and (max-height:550px) {
+  #route-about .about-hero {
+    position: relative; display: grid; height: auto; min-height: 0;
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: center;
+    gap: 1.25rem; padding: calc(var(--header-h) + 1.25rem) var(--gutter) 2rem;
+  }
+  #route-about .about-hero::after { display: none; }
+  #route-about .about-hero-copy { grid-area: 1/1; width: auto; min-width: 0; }
+  #route-about .about-hero-copy h1 { font-size: clamp(2.65rem,5.5vw,4.6rem); }
+  #route-about .about-portrait { position: relative; inset: auto; grid-area: 1/2; width: 100%; height: auto; min-height: 0; }
+  #route-about .about-portrait img { aspect-ratio: 4/3; width: 100%; height: auto; }
+  #route-about :is(.about-manifesto,.purpose-scene) { min-height: 0; padding-block: 3rem; }
+}

@@ -2,7 +2,6 @@
   "use strict";
 
   const doc = document;
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const one = (selector, scope = doc) => scope.querySelector(selector);
   const all = (selector, scope = doc) => [...scope.querySelectorAll(selector)];
 
@@ -15,9 +14,7 @@
       reason: "Matches your terms",
       terms: "12 months",
       footer: "Consent receipt ready",
-      beam: "YOUR TERMS ALLOW THIS USE",
-      gate: "✓",
-      packet: "FACE + VOICE / AI TRAINING / 12 MONTHS",
+      use: "AI training",
     },
     advertising: {
       variant: "denied",
@@ -27,9 +24,7 @@
       reason: "Advertising not permitted",
       terms: "Your terms",
       footer: "Your terms stay attached",
-      beam: "YOUR TERMS STOP THIS USE",
-      gate: "×",
-      packet: "FACE + VOICE / AD CREATIVE / 12 MO",
+      use: "Advertising",
     },
   };
 
@@ -38,62 +33,11 @@
     if (target && target.textContent !== value) target.textContent = value;
   }
 
-  function animate(element, keyframes, options) {
-    if (!element || reducedMotion.matches || typeof element.animate !== "function") return null;
-    element.getAnimations().forEach((animation) => animation.cancel());
-    return element.animate(keyframes, options);
-  }
-
-  function animateAgentDecision(section, allowed) {
-    const packet = one(".request-beam__path b", section);
-    const path = packet?.parentElement;
-    const gate = one(".request-beam__gate", section);
-    const rows = all(".consent-receipt__fields > div", section);
-    if (packet && path) {
-      const distance = Math.max(0, path.clientWidth - packet.offsetWidth);
-      packet.style.setProperty("--beam-distance", `${distance}px`);
-    }
-    const packetFrames = allowed
-      ? [
-          { transform: "translateX(0) scale(1)", opacity: 0 },
-          { transform: "translateX(0) scale(1)", opacity: 1, offset: 0.12 },
-          { transform: "translateX(var(--beam-distance, 18rem)) scale(1)", opacity: 1, offset: 0.78 },
-          { transform: "translateX(var(--beam-distance, 18rem)) scale(.35)", opacity: 0 },
-        ]
-      : [
-          { transform: "translateX(0) scale(1)", opacity: 0 },
-          { transform: "translateX(0) scale(1)", opacity: 1, offset: 0.12 },
-          { transform: "translateX(var(--beam-distance, 18rem)) scale(1)", opacity: 1, offset: 0.72 },
-          { transform: "translateX(var(--beam-distance, 18rem)) scale(2)", opacity: 1, offset: 0.82 },
-          { transform: "translateX(var(--beam-distance, 18rem)) scale(0)", opacity: 0 },
-        ];
-
-    animate(packet, packetFrames, {
-      duration: 980,
-      easing: "cubic-bezier(.16,1,.3,1)",
-      fill: "both",
-    });
-    animate(
-      gate,
-      allowed
-        ? [{ transform: "scale(.82)" }, { transform: "scale(1.12)" }, { transform: "scale(1)" }]
-        : [{ transform: "scale(.88)" }, { transform: "scale(1.2) rotate(-4deg)" }, { transform: "scale(1)" }],
-      { duration: 520, delay: 620, easing: "cubic-bezier(.16,1,.3,1)" }
-    );
-    rows.forEach((row, index) => {
-      animate(
-        row,
-        [{ opacity: 0.38, transform: "translateX(-8px)" }, { opacity: 1, transform: "translateX(0)" }],
-        { duration: 360, delay: 690 + index * 85, easing: "cubic-bezier(.16,1,.3,1)", fill: "both" }
-      );
-    });
-  }
-
-  function setAgentPolicy(rawPolicy, { announce = true, motion = true } = {}) {
+  function setAgentPolicy(rawPolicy, { announce = true } = {}) {
     const policy = rawPolicy in agentStates ? rawPolicy : "advertising";
     const content = agentStates[policy];
     const section = one(".technical-scene");
-    const consolePanel = one(".verification-console", section || doc);
+    const consolePanel = one(".permission-check", section || doc);
     if (!section || !consolePanel) return;
 
     section.dataset.agentDecision = content.variant;
@@ -107,156 +51,133 @@
       button.setAttribute("aria-pressed", button.dataset.agentPolicy === policy ? "true" : "false");
     });
 
-    const status = one("[data-agent-status]", section);
-    if (status) {
-      status.textContent = content.status;
-      status.classList.toggle("status-denied", content.variant === "denied");
-      status.classList.toggle("status-allowed", content.variant === "allowed");
-    }
+    write("[data-agent-status]", content.status, section);
+    write("[data-agent-use]", content.use, section);
     write("[data-agent-code-use]", content.codeUse, section);
     write("[data-agent-decision]", content.decision, section);
     write("[data-agent-reason]", content.reason, section);
     write("[data-agent-terms]", content.terms, section);
     write("[data-agent-footer]", content.footer, section);
-    write(".request-beam__gate", content.gate, section);
-    write(".request-beam strong", content.beam, section);
-    write("[data-agent-packet]", content.packet, section);
     if (announce) write("[data-agent-announcement]", `${content.status}. ${content.decision}. ${content.reason}.`, section);
-    if (motion) animateAgentDecision(section, content.variant === "allowed");
   }
 
-  function animateJourney(detail = {}) {
-    const morph = one(".consent-morph");
-    if (!morph) return;
-    const state = detail.state || "detected";
-    const labels = {
-      detected: {
-        holder: "Face · Voice · Work",
-        packet: "Where you show up",
-        gate: "Terms not set yet",
-        receipt: "No receipt yet",
-        value: "No payment yet",
-      },
-      terms: {
-        holder: "You · Face · Voice · Work",
-        packet: "AI training · Approved",
-        gate: "12 months · No advertising",
-        receipt: "Your terms are ready",
-        value: "Majority to you",
-      },
-      checked: {
-        holder: "You · Terms attached",
-        packet: "AI training request",
-        gate: "Matches your terms",
-        receipt: "Allowed",
-        value: "Majority to you",
-      },
-      issued: {
-        holder: "You stay attached",
-        packet: "Approved AI training use",
-        gate: "Consent recorded",
-        receipt: "Your receipt · 7F3C",
-        value: "Majority to you",
-      },
-      paid: {
-        holder: "You stay attached",
-        packet: "Licensed use complete",
-        gate: "Consent receipt checked",
-        receipt: "Receipt 7F3C · Per use",
-        value: "R 1,520.00 · Majority to you",
-      },
-    };
-    const content = labels[state] || labels.detected;
-    morph.dataset.morphState = state;
-    write("[data-morph-holder]", content.holder, morph);
-    write("[data-morph-packet]", content.packet, morph);
-    write("[data-morph-gate]", content.gate, morph);
-    write("[data-morph-receipt]", content.receipt, morph);
-    write("[data-morph-value]", content.value, morph);
-    animate(
-      morph,
-      [{ transform: "scale(.985)", filter: "saturate(.7)" }, { transform: "scale(1)", filter: "saturate(1)" }],
-      { duration: 520, easing: "cubic-bezier(.16,1,.3,1)" }
-    );
-  }
+  // The scenario selector also receives choices from Home. Read its native
+  // selection so every view follows the same request, including keyboard input.
+  const auditCases = {
+    training: {
+      label: "Model training",
+      policy: "training",
+      record: "RECEIPT_TRAIN_01",
+      request: ["Requested", "An AI lab asks to train on Thandi’s voice and likeness.", "The lab requests her isiZulu voice sample and likeness for twelve months of model training.", "use: model-training\nterm: 12 months"],
+      decision: ["Allowed", "The request matches Thandi’s terms.", "She approved model training for twelve months. This request fits both limits.", "approved use: model-training\napproved term: 12 months"],
+      receipt: ["Receipt issued", "The signed receipt keeps her terms attached.", "The lab can check who gave permission, for which use and for how long.", "holder: 7F3C\nuse: model-training"],
+      payout: ["Payment preview", "Thandi receives the majority for each licensed use.", "This sample shows her share in local currency.", "recipient: Thandi M.\ncurrency: ZAR"],
+    },
+    agent: {
+      label: "Advertising creative",
+      policy: "advertising",
+      record: "RECEIPT_DENY_02",
+      request: ["Requested", "An agent asks to feature Thandi in an ad.", "The agent requests her voice and likeness for a twelve-month advertising placement.", "use: advertising\nrequested term: 12 months"],
+      decision: ["Denied", "Thandi excluded advertising.", "The request stops here. Permission for training does not cover an ad.", "requested: advertising\nrule: excluded"],
+      receipt: ["Denial recorded", "The record shows why the request stopped.", "The agent can inspect the refusal and the use it applies to.", "record type: denial\nreason: advertising excluded"],
+      payout: ["No payment", "The blocked request creates no payment.", "The agent has no licence to use her likeness in the ad.", "licence: none\npayment: none"],
+    },
+    brand: {
+      label: "Brand verification",
+      policy: null,
+      record: "RECEIPT_BRAND_03",
+      request: ["Requested", "A brand asks to verify a campaign.", "The request identifies the publishing domain and the creator’s campaign.", "request: check campaign origin\nevidence: domain + creator order"],
+      decision: ["Origin matched", "The domain matches the creator’s signed order.", "The publishing domain and campaign scope match the order the creator signed.", "domain: matched\ncampaign scope: matched"],
+      receipt: ["Order verified", "The signed order connects the brand and creator.", "The order receipt keeps the campaign and its verified origin together.", "record type: signed order\nscope: approved campaign"],
+      payout: ["Verified origin", "Shoppers can check the verification seal.", "The seal links back to the signed order for this campaign.", "outcome: shopper verification seal\npayout: none"],
+    },
+  };
 
-  function animateAudience() {
-    const prism = one(".identity-prism");
-    animate(
-      prism,
-      [{ transform: "scale(.94) rotate(-1deg)", opacity: 0.72 }, { transform: "scale(1) rotate(0)", opacity: 1 }],
-      { duration: 560, easing: "cubic-bezier(.16,1,.3,1)" }
-    );
-  }
+  function setupBusinessStudio() {
+    const route = one("#route-business");
+    const scenarios = one(".business-usecase-selector", route);
+    const policyGroup = one(".protocol-policy", route);
+    const policies = all("[data-protocol-policy]", policyGroup);
+    const stage = one("#protocol-demo-stage", route);
+    const stepLabels = { request: "01 / Ask", decision: "02 / Check", receipt: "03 / Receipt", payout: "04 / Pay" };
+    const finalTab = one('[data-protocol-step="payout"]', route);
+    const finalTabText = finalTab.lastChild;
+    const finalStepNames = { training: "Pay", agent: "No payment", brand: "Seal" };
+    let lastPolicy = one('[aria-pressed="true"]', policyGroup)?.dataset.protocolPolicy;
+    let lastCase;
 
-  function animateBusinessCase(button) {
-    const shell = button?.closest(".business-usecase-shell");
-    const proof = one(".business-proof-column", shell || doc);
-    animate(
-      proof,
-      [{ transform: "translateY(8px)", opacity: 0.68 }, { transform: "translateY(0)", opacity: 1 }],
-      { duration: 440, easing: "cubic-bezier(.16,1,.3,1)" }
-    );
-  }
-
-  function syncSettlementStops() {
-    const flow = one(".settlement-flow");
-    const firstConnector = one(".settlement-connector--first", flow || doc);
-    const secondConnector = one(".settlement-connector--second", flow || doc);
-    const destinations = one(".settlement-destinations", flow || doc);
-    if (!flow || !firstConnector || !secondConnector || !destinations) return;
-
-    const flowRect = flow.getBoundingClientRect();
-    const firstRect = firstConnector.getBoundingClientRect();
-    const secondRect = secondConnector.getBoundingClientRect();
-    const destinationsRect = destinations.getBoundingClientRect();
-    const px = (value) => `${Math.max(0, value - flowRect.left).toFixed(2)}px`;
-
-    flow.style.setProperty("--settlement-origin", px(firstRect.left));
-    flow.style.setProperty("--settlement-stop-1", px(firstRect.right));
-    flow.style.setProperty("--settlement-stop-2", px(secondRect.right));
-    flow.style.setProperty("--settlement-stop-3", px(destinationsRect.left));
-  }
-
-  function observeSettlementStops() {
-    const flow = one(".settlement-flow");
-    if (!flow) return;
-
-    syncSettlementStops();
-    if (typeof ResizeObserver === "function") {
-      const observer = new ResizeObserver(syncSettlementStops);
-      observer.observe(flow);
-      return;
+    function selectedCase() {
+      return one('[aria-pressed="true"]', scenarios).dataset.businessCase;
     }
 
-    window.addEventListener("resize", syncSettlementStops, { passive: true });
-  }
+    function render(step) {
+      const key = selectedCase();
+      const sample = auditCases[key];
+      const [status, title, description, fields] = sample[step];
+      route.dataset.proofCase = key;
+      route.dataset.proofStep = step;
+      const finalName = finalStepNames[key];
+      const finalIndex = "04 / " + finalName;
+      finalTabText.textContent = " " + finalName;
+      write(".audit-pay .audit-spine span", finalIndex, stage);
+      const index = step === "payout" ? finalIndex : stepLabels[step];
+      policies.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.protocolPolicy === sample.policy)));
+      stage.dataset.receiptVariant = step === "request" ? "checked" : { training: "allowed", agent: "denied", brand: "issued" }[key];
+      // The ledger animates just the selected event. Remove the native
+      // whole-panel fade so earlier evidence stays still and readable.
+      stage.getAnimations?.().forEach(animation => {
+        if (animation.effect?.target === stage && !animation.animationName && !animation.transitionProperty) animation.cancel();
+      });
+      write("[data-protocol-index]", index, stage);
+      write("[data-protocol-status]", status, stage);
+      write("[data-protocol-title]", title, stage);
+      write("[data-protocol-copy]", description, stage);
+      const record = step === "receipt" || step === "payout" ? sample.record + "\n" : "";
+      write("[data-protocol-payload]", record + fields, stage);
+      write("[data-protocol-announcement]", sample.label + ". " + index + ". " + title, route);
+    }
 
-  function bind() {
-    doc.addEventListener("click", (event) => {
-      const agentPolicy = event.target.closest("[data-agent-policy]");
-      if (agentPolicy) setAgentPolicy(agentPolicy.dataset.agentPolicy);
+    function syncCase() {
+      const key = selectedCase();
+      if (key === lastCase) return;
+      lastCase = key;
+      const policy = auditCases[key].policy;
+      if (policy && policy !== lastPolicy) {
+        one('[data-protocol-policy="' + policy + '"]', policyGroup).click();
+      } else {
+        render(one('[data-protocol-step][aria-selected="true"]', route).dataset.protocolStep);
+      }
+    }
 
-      const businessCase = event.target.closest("[data-business-case]");
-      if (businessCase) animateBusinessCase(businessCase);
+    function selectPolicyCase(button) {
+      if (!button?.matches("[data-protocol-policy]")) return;
+      const key = button.dataset.protocolPolicy === "training" ? "training" : "agent";
+      if (key !== selectedCase()) one('[data-business-case="' + key + '"]', scenarios).click();
+    }
+
+    policyGroup.addEventListener("click", event => selectPolicyCase(event.target.closest("button")));
+    policyGroup.addEventListener("keydown", event => {
+      if (["ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)) selectPolicyCase(doc.activeElement);
     });
-
-    doc.addEventListener("hqp:journeychange", (event) => animateJourney(event.detail));
-    doc.addEventListener("hqp:audiencechange", animateAudience);
-    reducedMotion.addEventListener?.("change", () => {
-      if (reducedMotion.matches) all(".consent-morph, .request-beam__path b").forEach((item) => item.getAnimations().forEach((animation) => animation.cancel()));
+    doc.addEventListener("hqp:protocolchange", event => {
+      lastPolicy = event.detail.policy;
+      render(event.detail.step);
     });
+    new MutationObserver(syncCase).observe(scenarios, { attributes: true, subtree: true, attributeFilter: ["aria-pressed"] });
+    syncCase();
   }
 
   function init() {
     if (doc.body.classList.contains("has-experience-v3")) return;
     doc.body.classList.add("has-experience-v3");
-    bind();
-    observeSettlementStops();
-    setAgentPolicy("advertising", { announce: false, motion: false });
-    animateJourney({ state: "detected" });
+    doc.addEventListener("click", event => {
+      const button = event.target.closest("[data-agent-policy]");
+      if (button) setAgentPolicy(button.dataset.agentPolicy);
+    });
+    setupBusinessStudio();
+    setAgentPolicy("advertising", { announce: false });
   }
 
-  if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", init, { once: true });
-  else init();
+  if (doc.body) init();
+  else doc.addEventListener("DOMContentLoaded", init, { once: true });
 })();

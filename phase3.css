@@ -1,0 +1,162 @@
+/* ========================================================================== 
+   HQ Protocol / Phase 3 semantic motion system
+
+   This additive layer provides shared timing, interaction feedback and
+   safety rails for the scene-specific Phase 3 motion files. It does not own
+   copy, layout, routes, forms, ARIA or product state.
+   ========================================================================== */
+
+html.experience-v3.story-v2.story-v3 {
+  --p3-fast: var(--p0-preview);
+  --p3-state: var(--p0-story-beat);
+  --p3-story: var(--p0-commit);
+  --p3-scene: var(--p0-story);
+  --p3-ease-out: var(--p0-ease-out);
+  --p3-ease-io: var(--p0-ease-io);
+  --p3-signal-glow: var(--p0-glow);
+}
+
+/* Existing controls keep their geometry. Feedback is confined to colour,
+   shadow and a two-pixel press response. */
+html.experience-v3.story-v2.story-v3 :is(
+  .journey-tabs button,
+  .audience-selector button,
+  .agent-demo-switch button,
+  .business-usecase-selector button,
+  .protocol-steps button,
+  .protocol-policy button,
+  .primary-action,
+  .secondary-action,
+  .faq-list summary
+) {
+  transition:
+    color var(--p3-fast) ease,
+    background-color var(--p3-state) var(--p3-ease-out),
+    border-color var(--p3-state) var(--p3-ease-out),
+    box-shadow var(--p3-state) var(--p3-ease-out),
+    filter var(--p3-state) ease,
+    transform var(--p3-fast) var(--p3-ease-out);
+}
+
+html.experience-v3.story-v2.story-v3 :is(
+  .journey-tabs button,
+  .audience-selector button,
+  .agent-demo-switch button,
+  .business-usecase-selector button,
+  .protocol-steps button,
+  .protocol-policy button,
+  .primary-action,
+  .secondary-action,
+  .faq-list summary
+):focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 4px;
+  box-shadow: 0 0 0 2px var(--paper-bright), 0 0 0 7px color-mix(in srgb, var(--signal) 34%, transparent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html.experience-v3.story-v2.story-v3 :is(
+    .journey-tabs button,
+    .audience-selector button,
+    .agent-demo-switch button,
+    .business-usecase-selector button,
+    .protocol-steps button,
+    .protocol-policy button,
+    .primary-action,
+    .secondary-action
+  ):hover {
+    filter: saturate(1.08) contrast(1.02);
+    transform: translateY(-2px);
+  }
+
+  html.experience-v3.story-v2.story-v3 .faq-list summary:hover {
+    color: var(--signal-deep);
+  }
+}
+
+html.experience-v3.story-v2.story-v3 :is(
+  .journey-tabs button,
+  .audience-selector button,
+  .agent-demo-switch button,
+  .business-usecase-selector button,
+  .protocol-steps button,
+  .protocol-policy button,
+  .primary-action,
+  .secondary-action
+):active {
+  filter: saturate(1.04);
+  transform: translateY(1px) scale(.992);
+  transition-duration: 80ms;
+}
+
+/* The existing route transition already carries the coral consent line. The
+   Phase 3 pass sharpens its proof-like arrival without moving the header. */
+html.experience-v3.story-v2.story-v3.route-transition-running body::after {
+  height: 3px;
+  box-shadow: 0 0 1.5rem var(--p3-signal-glow);
+}
+
+/* Replace the legacy ambient audience loop with one finite state response.
+   The halo now answers an explicit audience change, then becomes still. */
+html.experience-v3.story-v2.story-v3 .audience-section .identity-prism__halo {
+  animation: none !important;
+}
+
+html.experience-v3.story-v2.story-v3 .audience-section.phase3-replay .identity-prism__halo {
+  animation: p3-audience-confirm 980ms var(--p3-ease-out) 1 both !important;
+}
+
+@keyframes p3-audience-confirm {
+  0%, 100% { filter: none; opacity: .72; }
+  58% { filter: brightness(1.18) drop-shadow(0 0 1.1rem var(--p3-signal-glow)); opacity: 1; }
+}
+
+html.experience-v3.story-v2.story-v3.award-page-hidden .phase3-replay,
+html.experience-v3.story-v2.story-v3.award-page-hidden .phase3-replay *,
+html.experience-v3.story-v2.story-v3.award-page-hidden .phase3-replay *::before,
+html.experience-v3.story-v2.story-v3.award-page-hidden .phase3-replay *::after {
+  animation-play-state: paused !important;
+}
+
+/* During the two-frame replay reset, keep the settled Phase 2 composition
+   visible without allowing its older entrance animation to flash underneath. */
+html.experience-v3.story-v2.story-v3 .phase3-rearming,
+html.experience-v3.story-v2.story-v3 .phase3-rearming::before,
+html.experience-v3.story-v2.story-v3 .phase3-rearming::after,
+html.experience-v3.story-v2.story-v3 .phase3-rearming *,
+html.experience-v3.story-v2.story-v3 .phase3-rearming *::before,
+html.experience-v3.story-v2.story-v3 .phase3-rearming *::after {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.experience-v3.story-v2.story-v3 .phase3-replay,
+  html.experience-v3.story-v2.story-v3 .phase3-replay *,
+  html.experience-v3.story-v2.story-v3 .phase3-replay *::before,
+  html.experience-v3.story-v2.story-v3 .phase3-replay *::after {
+    animation: none !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  html.experience-v3.story-v2.story-v3.route-transition-running body::after {
+    opacity: 0 !important;
+  }
+}
+
+@media (forced-colors: active) {
+  html.experience-v3.story-v2.story-v3 :is(
+    .journey-tabs button,
+    .audience-selector button,
+    .agent-demo-switch button,
+    .business-usecase-selector button,
+    .protocol-steps button,
+    .protocol-policy button,
+    .primary-action,
+    .secondary-action,
+    .faq-list summary
+  ):focus-visible {
+    outline-color: Highlight;
+    box-shadow: none;
+  }
+}

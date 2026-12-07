@@ -1,0 +1,441 @@
+/* ========================================================================== 
+   HQ Protocol / Phase 3 route choreography
+
+   Motion-only enhancement for the Phase 2 Business provenance and About
+   attachment diagrams. Every sequence begins from an already legible state,
+   explains one causal path, and settles back to the Phase 2 final frame.
+   ========================================================================== */
+
+html.experience-v3.story-v2.story-v3 {
+  --p3-route-ease: var(--p0-ease-out);
+  --p3-route-ease-io: var(--p0-ease-io);
+  --p3-route-glow: var(--p0-glow);
+  --p3-route-glow-soft: var(--p0-glow-soft);
+}
+
+/* --------------------------------------------------------------------------
+   Business provenance
+
+   Beat 1: the person and their terms establish the source lane.
+   Beat 2: one request crosses the active rule.
+   Beat 3: the decision becomes a signed receipt and licensed use.
+   -------------------------------------------------------------------------- */
+
+html.experience-v3.story-v2.story-v3 .route-business .business-hero.is-award-visible.phase3-replay .business-network::before {
+  animation: p3-business-rail 1.55s 180ms var(--p3-route-ease) 1 both;
+}
+
+html.experience-v3.story-v2.story-v3 .route-business .business-hero.is-award-visible.phase3-replay .business-human-record {
+  animation: p3-business-source 760ms 80ms var(--p3-route-ease) 1 both;
+}
+
+html.experience-v3.story-v2.story-v3 .route-business .business-hero.is-award-visible.phase3-replay .business-human-record img {
+  animation: p3-business-portrait 860ms 120ms var(--p3-route-ease) 1 both;
+}
+
+html.experience-v3.story-v2.story-v3 .route-business .business-hero.is-award-visible.phase3-replay .receipt-node--permission {
+  animation: p3-business-terms 720ms 360ms var(--p3-route-ease) 1 both;
+}
+
+html.experience-v3.story-v2.story-v3 .route-business .business-hero.is-award-visible.phase3-replay .permission-engine__request {
+  animation: p3-business-request 720ms 680ms var(--p3-route-ease) 1 both;
+}
+
+html.experience-v3.story-v2.story-v3 .route-business .business-hero.is-award-visible.phase3-replay .permission-engine__decision {
+  animation: p3-business-decision 760ms 920ms var(--p3-route-ease) 1 both;
+}
+
+html.experience-v3.story-v2.story-v3 .route-business .business-hero.is-award-visible.phase3-replay .receipt-core {
+  animation: p3-business-receipt 780ms 1.18s var(--p3-route-ease) 1 both;
+}
+
+html.experience-v3.story-v2.story-v3 .route-business .business-hero.is-award-visible.phase3-replay .receipt-signature {
+  animation: p3-business-signature 720ms 1.34s var(--p3-route-ease) 1 both;
+}
+
+html.experience-v3.story-v2.story-v3 .route-business .business-hero.is-award-visible.phase3-replay .receipt-signature i {
+  animation: p3-route-seal 520ms 1.48s var(--p3-route-ease) 1 both;
+}
+
+html.experience-v3.story-v2.story-v3 .route-business .business-hero.is-award-visible.phase3-replay .receipt-node--value {
+  animation: p3-business-value 820ms 1.52s var(--p3-route-ease-io) 1 both;
+}
+
+html.experience-v3.story-v2.story-v3 .route-business .business-hero.is-award-visible.phase3-replay .receipt-statebar {
+  animation: p3-business-state 680ms 1.72s var(--p3-route-ease) 1 both;
+}
+
+html.experience-v3.story-v2.story-v3 .route-business .business-hero.is-award-visible.phase3-replay :is(
+  .permission-engine__request,
+  .permission-engine__decision,
+  .receipt-core
+)::after {
+  animation: p3-business-edge 520ms var(--p3-edge-delay, 760ms) var(--p3-route-ease) 1 both;
+}
+
+html.experience-v3.story-v2.story-v3 .route-business .permission-engine__request::after { --p3-edge-delay: 820ms; }
+html.experience-v3.story-v2.story-v3 .route-business .permission-engine__decision::after { --p3-edge-delay: 1.08s; }
+html.experience-v3.story-v2.story-v3 .route-business .receipt-core::after { --p3-edge-delay: 1.38s; }
+
+@keyframes p3-business-rail {
+  0% { opacity: .28; transform: scaleX(.08); }
+  62% { opacity: 1; transform: scaleX(1); box-shadow: 0 0 1.25rem var(--p3-route-glow); }
+  100% { opacity: .8; transform: scaleX(1); box-shadow: none; }
+}
+
+@keyframes p3-business-source {
+  0% { border-color: color-mix(in srgb, var(--paper) 38%, transparent); box-shadow: none; }
+  55% { border-color: var(--signal-pale); box-shadow: 0 0 0 .18rem var(--p3-route-glow-soft), 0 0 2rem var(--p3-route-glow-soft); }
+  100% { border-color: var(--phase2-business-rule-strong); box-shadow: none; }
+}
+
+@keyframes p3-business-portrait {
+  0%, 100% { filter: grayscale(.82) saturate(.76) contrast(1.08); }
+  55% { filter: grayscale(.28) saturate(1.02) contrast(1.08) brightness(1.05); }
+}
+
+@keyframes p3-business-terms {
+  0%, 100% { box-shadow: none; filter: none; }
+  58% { box-shadow: inset .35rem 0 0 var(--signal), 0 0 1.6rem var(--p3-route-glow-soft); filter: brightness(1.03); }
+}
+
+@keyframes p3-business-request {
+  0%, 100% { box-shadow: none; filter: none; }
+  45% { box-shadow: inset .34rem 0 0 var(--signal), 0 0 1.65rem var(--p3-route-glow); filter: brightness(1.12); }
+}
+
+@keyframes p3-business-decision {
+  0%, 100% { box-shadow: none; filter: none; }
+  52% { box-shadow: inset 0 0 0 1px var(--signal-pale), 0 0 1.8rem var(--p3-route-glow); filter: brightness(1.16); }
+}
+
+@keyframes p3-business-receipt {
+  0%, 100% { box-shadow: none; filter: none; }
+  56% { box-shadow: .42rem .42rem 0 var(--p3-route-glow-soft), 0 0 2rem var(--p3-route-glow-soft); filter: brightness(1.06); }
+}
+
+@keyframes p3-business-signature {
+  0%, 100% { box-shadow: none; filter: none; }
+  58% { box-shadow: inset .32rem 0 0 var(--signal), 0 0 1.25rem var(--p3-route-glow-soft); filter: brightness(1.05); }
+}
+
+@keyframes p3-business-value {
+  0%, 100% { box-shadow: none; filter: none; }
+  55% { box-shadow: 0 0 0 .22rem color-mix(in srgb, var(--paper) 38%, transparent), 0 0 2.4rem var(--p3-route-glow); filter: brightness(1.16); }
+}
+
+@keyframes p3-business-state {
+  0%, 100% { box-shadow: none; filter: none; }
+  55% { box-shadow: inset .35rem 0 0 var(--signal), 0 0 1.25rem var(--p3-route-glow-soft); filter: brightness(1.08); }
+}
+
+@keyframes p3-business-edge {
+  0% { opacity: .18; transform: scaleX(0); transform-origin: left center; }
+  70% { opacity: 1; transform: scaleX(1); box-shadow: 0 0 .9rem var(--p3-route-glow); }
+  100% { opacity: 1; transform: scaleX(1); box-shadow: none; }
+}
+
+@keyframes p3-route-seal {
+  0% { opacity: .45; transform: rotate(45deg) scale(.55); box-shadow: none; }
+  62% { opacity: 1; transform: rotate(45deg) scale(1.45); box-shadow: 0 0 1.2rem var(--p3-route-glow); }
+  100% { opacity: 1; transform: rotate(45deg) scale(1); box-shadow: none; }
+}
+
+/* --------------------------------------------------------------------------
+   About attachment
+
+   The forward record is quiet. Signal red becomes dominant only when the
+   receipt resolves into value and returns to the same person.
+   -------------------------------------------------------------------------- */
+
+html.experience-v3.story-v2.story-v3 .route-about .purpose-scene.is-award-visible.phase3-replay .purpose-signal::before {
+  animation: p3-about-forward 1.1s 180ms var(--p3-route-ease) 1 both;
+}
+
+html.experience-v3.story-v2.story-v3 .route-about .purpose-scene.is-award-visible.phase3-replay .purpose-signal::after {
+  animation: p3-about-return 1.08s 1.72s var(--p3-route-ease-io) 1 both;
+}
+
+html.experience-v3.story-v2.story-v3 .route-about .purpose-scene.is-award-visible.phase3-replay .receipt-node--holder {
+  animation:
+    p3-about-holder 720ms 100ms var(--p3-route-ease) 1 both,
+    p3-about-return-home 900ms 2.35s var(--p3-route-ease) 1 both;
+}
+
+html.experience-v3.story-v2.story-v3 .route-about .purpose-scene.is-award-visible.phase3-replay .receipt-node--holder::before {
+  animation: p3-about-portrait-warm 960ms 2.25s var(--p3-route-ease) 1 both;
+}
+
+html.experience-v3.story-v2.story-v3 .route-about .purpose-scene.is-award-visible.phase3-replay .receipt-node--holder::after {
+  animation: p3-route-seal 560ms 2.5s var(--p3-route-ease) 1 both;
+}
+
+html.experience-v3.story-v2.story-v3 .route-about .purpose-scene.is-award-visible.phase3-replay .human-record__layer--identity {
+  animation: p3-about-evidence 680ms 420ms var(--p3-route-ease) 1 both;
+}
+
+html.experience-v3.story-v2.story-v3 .route-about .purpose-scene.is-award-visible.phase3-replay .receipt-node--permission {
+  animation: p3-about-permission 720ms 660ms var(--p3-route-ease) 1 both;
+}
+
+html.experience-v3.story-v2.story-v3 .route-about .purpose-scene.is-award-visible.phase3-replay .human-record__layer--permission {
+  animation: p3-about-evidence 680ms 860ms var(--p3-route-ease) 1 both;
+}
+
+html.experience-v3.story-v2.story-v3 .route-about .purpose-scene.is-award-visible.phase3-replay .receipt-core {
+  animation: p3-about-receipt 780ms 1.08s var(--p3-route-ease) 1 both;
+}
+
+html.experience-v3.story-v2.story-v3 .route-about .purpose-scene.is-award-visible.phase3-replay .receipt-core::after {
+  animation: p3-route-seal 520ms 1.26s var(--p3-route-ease) 1 both;
+}
+
+html.experience-v3.story-v2.story-v3 .route-about .purpose-scene.is-award-visible.phase3-replay .receipt-signature {
+  animation: p3-about-signature 700ms 1.28s var(--p3-route-ease) 1 both;
+}
+
+html.experience-v3.story-v2.story-v3 .route-about .purpose-scene.is-award-visible.phase3-replay .receipt-signature i {
+  animation: p3-route-seal 520ms 1.46s var(--p3-route-ease) 1 both;
+}
+
+html.experience-v3.story-v2.story-v3 .route-about .purpose-scene.is-award-visible.phase3-replay .receipt-node--value {
+  animation: p3-about-value 820ms 1.48s var(--p3-route-ease-io) 1 both;
+}
+
+html.experience-v3.story-v2.story-v3 .route-about .purpose-scene.is-award-visible.phase3-replay .receipt-statebar {
+  animation: p3-about-state 720ms 1.9s var(--p3-route-ease) 1 both;
+}
+
+@keyframes p3-about-forward {
+  0% { opacity: .18; transform: scaleX(.06); }
+  72% { opacity: .72; transform: scaleX(1); }
+  100% { opacity: .8; transform: scaleX(1); }
+}
+
+@keyframes p3-about-return {
+  0% { opacity: .18; transform: scaleX(0); filter: none; }
+  72% { opacity: 1; transform: scaleX(1); filter: drop-shadow(0 0 .65rem var(--p3-route-glow)); }
+  100% { opacity: .9; transform: scaleX(1); filter: none; }
+}
+
+@keyframes p3-about-holder {
+  0%, 100% { background-color: var(--ink); }
+  58% { background-color: color-mix(in srgb, var(--signal) 16%, var(--ink)); }
+}
+
+@keyframes p3-about-return-home {
+  0%, 100% { box-shadow: none; filter: none; }
+  52% { box-shadow: 0 0 0 .24rem var(--signal), 0 0 2.4rem var(--p3-route-glow); filter: brightness(1.08); }
+}
+
+@keyframes p3-about-portrait-warm {
+  0%, 100% { filter: grayscale(.84) saturate(.72) contrast(1.07); opacity: .92; }
+  52% { filter: grayscale(.18) saturate(1.08) contrast(1.04) brightness(1.06); opacity: 1; }
+}
+
+@keyframes p3-about-evidence {
+  0%, 100% { box-shadow: none; filter: none; }
+  58% { box-shadow: inset .28rem 0 0 color-mix(in srgb, var(--signal) 68%, transparent), 0 0 1.3rem var(--p3-route-glow-soft); filter: brightness(1.035); }
+}
+
+@keyframes p3-about-permission {
+  0%, 100% { box-shadow: none; filter: none; }
+  54% { box-shadow: inset .36rem 0 0 var(--signal), 0 0 1.65rem var(--p3-route-glow-soft); filter: brightness(1.05); }
+}
+
+@keyframes p3-about-receipt {
+  0%, 100% { box-shadow: none; filter: none; }
+  55% { box-shadow: .42rem .42rem 0 var(--p3-route-glow-soft), 0 0 1.9rem var(--p3-route-glow-soft); filter: brightness(1.12); }
+}
+
+@keyframes p3-about-signature {
+  0%, 100% { box-shadow: none; filter: none; }
+  55% { box-shadow: inset .32rem 0 0 var(--signal), 0 0 1.2rem var(--p3-route-glow-soft); filter: brightness(1.05); }
+}
+
+@keyframes p3-about-value {
+  0%, 100% { box-shadow: none; filter: none; }
+  56% { box-shadow: 0 0 0 .2rem color-mix(in srgb, var(--paper) 42%, transparent), 0 0 2.3rem var(--p3-route-glow); filter: brightness(1.16); }
+}
+
+@keyframes p3-about-state {
+  0%, 100% { box-shadow: none; filter: none; }
+  54% { box-shadow: inset .36rem 0 0 var(--signal), 0 0 1.25rem var(--p3-route-glow-soft); filter: brightness(1.08); }
+}
+
+/* Route records receive a quiet inspection response. They remain in place;
+   the shared Phase 3 layer owns all button, tab, navigation and FAQ feedback. */
+html.experience-v3.story-v2.story-v3 .route-business .business-network :is(
+  .business-human-record,
+  .receipt-node--permission,
+  .permission-engine__request,
+  .permission-engine__decision,
+  .receipt-core,
+  .receipt-node--value
+) {
+  outline: 1px solid transparent;
+  outline-offset: -2px;
+  transition:
+    background-color 360ms var(--p3-route-ease),
+    border-color 360ms var(--p3-route-ease),
+    color 360ms var(--p3-route-ease),
+    box-shadow 320ms var(--p3-route-ease),
+    filter 320ms var(--p3-route-ease),
+    outline-color 320ms var(--p3-route-ease);
+}
+
+html.experience-v3.story-v2.story-v3 .route-about .purpose-signal :is(
+  .receipt-node--holder,
+  .human-record__layer,
+  .receipt-node--permission,
+  .receipt-core,
+  .receipt-node--value
+) {
+  outline: 1px solid transparent;
+  outline-offset: -2px;
+  transition:
+    border-color 360ms var(--p3-route-ease),
+    box-shadow 420ms var(--p3-route-ease),
+    filter 420ms var(--p3-route-ease),
+    outline-color 320ms var(--p3-route-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html.experience-v3.story-v2.story-v3 .route-business .business-network :is(
+    .business-human-record,
+    .receipt-node--permission,
+    .permission-engine__request,
+    .permission-engine__decision,
+    .receipt-core,
+    .receipt-node--value
+  ):hover,
+  html.experience-v3.story-v2.story-v3 .route-about .purpose-signal :is(
+    .receipt-node--holder,
+    .human-record__layer,
+    .receipt-node--permission,
+    .receipt-core,
+    .receipt-node--value
+  ):hover {
+    outline-color: color-mix(in srgb, var(--signal) 68%, transparent);
+  }
+}
+
+/* The route rail turns vertical at the Phase 2 mobile breakpoint. */
+@media (max-width: 640px) {
+  html.experience-v3.story-v2.story-v3 .route-business .business-hero.is-award-visible.phase3-replay .business-network::before {
+    animation-name: p3-business-rail-y;
+  }
+
+  html.experience-v3.story-v2.story-v3 .route-about .purpose-scene.is-award-visible.phase3-replay .purpose-signal::before {
+    animation-name: p3-about-forward-y;
+  }
+
+  html.experience-v3.story-v2.story-v3 .route-about .purpose-scene.is-award-visible.phase3-replay .purpose-signal::after {
+    animation-name: p3-about-return-y;
+  }
+}
+
+@keyframes p3-business-rail-y {
+  0% { opacity: .28; transform: scaleY(.06); }
+  62% { opacity: 1; transform: scaleY(1); box-shadow: 0 0 1.25rem var(--p3-route-glow); }
+  100% { opacity: .8; transform: scaleY(1); box-shadow: none; }
+}
+
+@keyframes p3-about-forward-y {
+  0% { opacity: .18; transform: scaleY(.06); }
+  72% { opacity: .72; transform: scaleY(1); }
+  100% { opacity: .8; transform: scaleY(1); }
+}
+
+@keyframes p3-about-return-y {
+  0% { opacity: .18; transform: scaleY(0); filter: none; }
+  72% { opacity: 1; transform: scaleY(1); filter: drop-shadow(0 0 .65rem var(--p3-route-glow)); }
+  100% { opacity: .9; transform: scaleY(1); filter: none; }
+}
+
+/* Reduced motion is the completed proof, never an unplayed first frame. */
+@media (prefers-reduced-motion: reduce) {
+  html.experience-v3.story-v2.story-v3 .route-business .business-network,
+  html.experience-v3.story-v2.story-v3 .route-business .business-network::before,
+  html.experience-v3.story-v2.story-v3 .route-business .business-network::after,
+  html.experience-v3.story-v2.story-v3 .route-business .business-network *,
+  html.experience-v3.story-v2.story-v3 .route-business .business-network *::before,
+  html.experience-v3.story-v2.story-v3 .route-business .business-network *::after,
+  html.experience-v3.story-v2.story-v3 .route-about .purpose-signal,
+  html.experience-v3.story-v2.story-v3 .route-about .purpose-signal::before,
+  html.experience-v3.story-v2.story-v3 .route-about .purpose-signal::after,
+  html.experience-v3.story-v2.story-v3 .route-about .purpose-signal *,
+  html.experience-v3.story-v2.story-v3 .route-about .purpose-signal *::before,
+  html.experience-v3.story-v2.story-v3 .route-about .purpose-signal *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  html.experience-v3.story-v2.story-v3 .route-business .business-network::before,
+  html.experience-v3.story-v2.story-v3 .route-about .purpose-signal::before,
+  html.experience-v3.story-v2.story-v3 .route-about .purpose-signal::after {
+    opacity: .9 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+
+  html.experience-v3.story-v2.story-v3 .route-business .business-network :is(
+    .business-human-record,
+    .receipt-node--permission,
+    .permission-engine__request,
+    .permission-engine__decision,
+    .receipt-core,
+    .receipt-signature,
+    .receipt-node--value,
+    .receipt-statebar
+  ),
+  html.experience-v3.story-v2.story-v3 .route-about .purpose-signal :is(
+    .receipt-node,
+    .receipt-core,
+    .receipt-signature,
+    .human-record__layer,
+    .receipt-statebar
+  ) {
+    clip-path: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+
+  html.experience-v3.story-v2.story-v3 .route-business .business-human-record img {
+    animation: none !important;
+    filter: grayscale(.82) saturate(.76) contrast(1.08) !important;
+  }
+
+  html.experience-v3.story-v2.story-v3 .route-about .purpose-signal .receipt-node--holder::before {
+    animation: none !important;
+    filter: grayscale(.84) saturate(.72) contrast(1.07) !important;
+    opacity: .92 !important;
+  }
+}
+
+@media (forced-colors: active) {
+  html.experience-v3.story-v2.story-v3 .route-business .business-network,
+  html.experience-v3.story-v2.story-v3 .route-business .business-network::before,
+  html.experience-v3.story-v2.story-v3 .route-business .business-network::after,
+  html.experience-v3.story-v2.story-v3 .route-business .business-network *,
+  html.experience-v3.story-v2.story-v3 .route-business .business-network *::before,
+  html.experience-v3.story-v2.story-v3 .route-business .business-network *::after,
+  html.experience-v3.story-v2.story-v3 .route-about .purpose-signal,
+  html.experience-v3.story-v2.story-v3 .route-about .purpose-signal::before,
+  html.experience-v3.story-v2.story-v3 .route-about .purpose-signal::after,
+  html.experience-v3.story-v2.story-v3 .route-about .purpose-signal *,
+  html.experience-v3.story-v2.story-v3 .route-about .purpose-signal *::before,
+  html.experience-v3.story-v2.story-v3 .route-about .purpose-signal *::after {
+    animation: none !important;
+    box-shadow: none !important;
+    filter: none !important;
+  }
+
+  html.experience-v3.story-v2.story-v3 .route-business .business-network::before,
+  html.experience-v3.story-v2.story-v3 .route-about .purpose-signal::before,
+  html.experience-v3.story-v2.story-v3 .route-about .purpose-signal::after {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

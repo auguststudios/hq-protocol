@@ -1,0 +1,736 @@
+/* ========================================================================== 
+   HQ Protocol / Phase 8 — motion and interaction reconciliation
+
+   This is a visual-only layer. It does not own copy, route state, product
+   state, controls, focus management or document structure. Phase 3 remains
+   the finite scene-cue owner; Phases 5–7 remain the proof-scene owners.
+   Phase 8 reconciles the handoffs between those systems.
+   ========================================================================== */
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7.story-v8 {
+  --p8-micro: 160ms;
+  --p8-state: 360ms;
+  --p8-proof: 720ms;
+  --p8-route: 640ms;
+  --p8-ease: cubic-bezier(.16, 1, .3, 1);
+  --p8-ease-io: cubic-bezier(.65, 0, .35, 1);
+  --p8-glow: color-mix(in srgb, var(--signal) 34%, transparent);
+  --p8-ring-paper: color-mix(in srgb, var(--paper-bright) 92%, white);
+}
+
+/* --------------------------------------------------------------------------
+   Route handoff — the header stays fixed and the incoming story stays legible
+   -------------------------------------------------------------------------- */
+
+html.story-v8::view-transition-old(root),
+html.story-v8::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html.story-v8::view-transition,
+html.story-v8::view-transition-group(root),
+html.story-v8::view-transition-image-pair(root),
+html.story-v8::view-transition-old(root),
+html.story-v8::view-transition-new(root),
+html.story-v8::view-transition-group(hq-page),
+html.story-v8::view-transition-image-pair(hq-page),
+html.story-v8::view-transition-old(hq-page),
+html.story-v8::view-transition-new(hq-page) {
+  pointer-events: none;
+}
+
+html.story-v8::view-transition {
+  display: none;
+}
+
+html.story-v8::view-transition-old(hq-page) {
+  animation: p8-route-native 1ms linear both;
+  mix-blend-mode: normal;
+}
+
+html.story-v8::view-transition-new(hq-page) {
+  animation: p8-route-native 1ms linear both;
+  mix-blend-mode: normal;
+}
+
+html.story-v8.route-transition-running body::after {
+  animation: none !important;
+  opacity: 0 !important;
+}
+
+@keyframes p8-route-native {
+  to { opacity: 1; }
+}
+
+/* Native snapshots are reduced to a one-frame state commit so the fixed
+   navigation remains operable throughout. The route itself owns the visible,
+   interruptible handoff. */
+html.story-v8 .route.is-active {
+  animation: p8-route-content-in 520ms var(--p8-ease) 1 both !important;
+}
+
+html.story-v8 main::before {
+  position: fixed;
+  z-index: 1800;
+  top: var(--header-h);
+  right: 0;
+  left: 0;
+  height: 3px;
+  background:
+    linear-gradient(
+      90deg,
+      transparent 0,
+      var(--signal) 7%,
+      var(--signal) 86%,
+      var(--signal-deep) 94%,
+      transparent 100%
+    );
+  box-shadow: 0 0 1.4rem var(--p8-glow);
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+html.story-v8 main:has(.route-home.is-active)::before {
+  animation: p8-route-signal-home 520ms var(--p8-ease-io) 1 both;
+}
+
+html.story-v8 main:has(.route-business.is-active)::before {
+  animation: p8-route-signal-business 520ms var(--p8-ease-io) 1 both;
+}
+
+html.story-v8 main:has(.route-about.is-active)::before {
+  animation: p8-route-signal-about 520ms var(--p8-ease-io) 1 both;
+}
+
+@keyframes p8-route-content-in {
+  0% {
+    opacity: .82;
+    clip-path: inset(0 0 0 3%);
+    filter: saturate(.78) contrast(.97) brightness(1.035);
+  }
+  56% {
+    opacity: 1;
+    clip-path: inset(0 0 0 .6%);
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0);
+    filter: none;
+  }
+}
+
+@keyframes p8-route-signal-home {
+  0% { opacity: 0; transform: scaleX(0); }
+  36% { opacity: 1; transform: scaleX(.62); }
+  62% { opacity: 1; transform: scaleX(1); }
+  100% { opacity: 0; transform: scaleX(1); }
+}
+
+@keyframes p8-route-signal-business {
+  0% { opacity: 0; transform: scaleX(0); }
+  36% { opacity: 1; transform: scaleX(.62); }
+  62% { opacity: 1; transform: scaleX(1); }
+  100% { opacity: 0; transform: scaleX(1); }
+}
+
+@keyframes p8-route-signal-about {
+  0% { opacity: 0; transform: scaleX(0); }
+  36% { opacity: 1; transform: scaleX(.62); }
+  62% { opacity: 1; transform: scaleX(1); }
+  100% { opacity: 0; transform: scaleX(1); }
+}
+
+/* The route snapshot is the entrance. Do not let the older reveal observer
+   hide a first-section hero underneath it. Exact scene motion can still run. */
+html.story-v8 .route.is-active > section:first-child [data-reveal] {
+  opacity: 1;
+  transform: none;
+  transition: none;
+  will-change: auto;
+}
+
+/* --------------------------------------------------------------------------
+   Journey — repair the controller/layout contract, then clarify its verbs
+   -------------------------------------------------------------------------- */
+
+/* app.js keeps automatic journey control enabled from 701px upward on a fine
+   pointer. Phase 4 hid the markers through 760px, leaving that controller with
+   five zero-height targets. Restore the authored scroll field in that band. */
+@media
+  (min-width: 1101px) and
+  (min-height: 701px) and
+  (max-height: 760px) and
+  (hover: hover) and
+  (pointer: fine) and
+  (prefers-reduced-motion: no-preference) {
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7.story-v8 .route-home .journey {
+    min-height: auto !important;
+    padding-bottom: 0;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7.story-v8 .route-home .journey .journey-stage {
+    position: sticky !important;
+    z-index: 2;
+    top: calc(var(--header-h) + .75rem) !important;
+    height: calc(100svh - var(--header-h) - 1.5rem);
+    min-height: 36rem;
+    max-height: none;
+    margin-bottom: calc(-100svh + var(--header-h) + 1.5rem);
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7.story-v8 .route-home .journey .journey-markers {
+    position: relative;
+    z-index: 0;
+    display: grid !important;
+    pointer-events: none;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7.story-v8 .route-home .journey .journey-markers > div {
+    min-height: 74svh;
+  }
+}
+
+/* A selected step changes one persistent record. Keep the record legible and
+   animate the evidence boundary, not the existence of the panel. */
+html.story-v8 .route-home .journey-stage.is-state-changing .journey-visual::before {
+  animation: p8-journey-boundary 420ms var(--p8-ease) 1 both;
+}
+
+html.story-v8 .route-home .journey-stage.is-state-changing .journey-story > :not(.journey-progress),
+html.story-v8 .route-home .journey-stage.is-state-changing .receipt-journey {
+  opacity: 1;
+}
+
+/* The four legacy rails used to travel forever. They now draw once for the
+   real journey cue and remain as a complete, stationary provenance record. */
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7.story-v8 .route-home .journey .journey-line {
+  animation: none !important;
+  stroke-dashoffset: 0;
+}
+
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7.story-v8 .route-home .journey.phase3-replay .journey-line {
+  animation: p8-journey-rail 720ms var(--p8-ease) 1 both !important;
+}
+
+@keyframes p8-journey-boundary {
+  0% {
+    opacity: .46;
+    box-shadow: inset 0 0 0 transparent;
+  }
+  52% {
+    opacity: 1;
+    box-shadow:
+      inset .28rem 0 0 var(--signal),
+      0 0 1.8rem var(--p8-glow);
+  }
+  100% {
+    opacity: .88;
+    box-shadow: inset 0 0 0 transparent;
+  }
+}
+
+@keyframes p8-journey-rail {
+  0% { opacity: .38; stroke-dashoffset: 52; }
+  58% { opacity: 1; filter: drop-shadow(0 0 .5rem var(--p8-glow)); }
+  100% { opacity: 1; stroke-dashoffset: 0; filter: none; }
+}
+
+/* Focus always previews the exact proof object. Hover receives the same cue
+   only on devices that truly support hover, preventing sticky touch states. */
+html.story-v8 .journey:has([data-journey-step="0"]:focus-visible) .consent-morph__holder b,
+html.story-v8 .journey:has([data-journey-step="1"]:focus-visible) .consent-morph__gate b,
+html.story-v8 .journey:has([data-journey-step="2"]:focus-visible) .consent-morph__packet b,
+html.story-v8 .journey:has([data-journey-step="3"]:focus-visible) .consent-morph__receipt b,
+html.story-v8 .journey:has([data-journey-step="4"]:focus-visible) .consent-morph__value b {
+  animation: p8-semantic-preview 620ms var(--p8-ease) 1 both;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html.story-v8 .journey:has([data-journey-step="0"]:hover) .consent-morph__holder b,
+  html.story-v8 .journey:has([data-journey-step="1"]:hover) .consent-morph__gate b,
+  html.story-v8 .journey:has([data-journey-step="2"]:hover) .consent-morph__packet b,
+  html.story-v8 .journey:has([data-journey-step="3"]:hover) .consent-morph__receipt b,
+  html.story-v8 .journey:has([data-journey-step="4"]:hover) .consent-morph__value b {
+    animation: p8-semantic-preview 620ms var(--p8-ease) 1 both;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  html.story-v8 .journey:not(:has([data-journey-step]:focus-visible)):has([data-journey-step]:hover) :is(
+    .consent-morph__holder b,
+    .consent-morph__gate b,
+    .consent-morph__packet b,
+    .consent-morph__receipt b,
+    .consent-morph__value b
+  ) {
+    animation: none !important;
+    filter: none;
+  }
+}
+
+@keyframes p8-semantic-preview {
+  0% {
+    filter: brightness(.86);
+    box-shadow: 0 0 0 transparent;
+  }
+  52% {
+    filter: brightness(1.22);
+    box-shadow: 0 0 1.4rem color-mix(in srgb, var(--signal) 48%, transparent);
+  }
+  100% {
+    filter: none;
+    box-shadow: 0 0 .6rem color-mix(in srgb, var(--signal) 20%, transparent);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   One cue owner per state — no late restart beneath Phases 5–7
+   -------------------------------------------------------------------------- */
+
+/* Audience: the older role selector used a permanent animation declaration,
+   which restarted when Phase 3 removed its replay class. Rest is truly still. */
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7.story-v8 .route-home .audience-section:not(.phase3-replay) .identity-prism__halo {
+  animation: none !important;
+}
+
+/* Agent and protocol: persistent state selectors from the older global layer
+   must not replay after the Phase 5/6 cue has settled. */
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7.story-v8 .route-home .technical-scene:not(.phase3-replay) .console-head strong,
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7.story-v8 .route-business .business-protocol:not(.phase3-replay) .protocol-demo-stage[data-protocol-state="request"] .protocol-demo-payload,
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7.story-v8 .route-business .business-protocol:not(.phase3-replay) .protocol-demo-stage[data-protocol-state="decision"] .protocol-demo-fields > div:nth-child(3),
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7.story-v8 .route-business .business-protocol:not(.phase3-replay) .protocol-demo-stage[data-protocol-state="receipt"] .consent-receipt__footer > span:first-child,
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7.story-v8 .route-business .business-protocol:not(.phase3-replay) .protocol-demo-stage[data-protocol-state="payout"] .protocol-demo-fields > div:nth-child(5) {
+  animation: none !important;
+}
+
+/* Re-arming is an invisible two-frame ownership handoff, not a second effect. */
+html.story-v8 :is(.phase3-rearming, .phase4-rearming),
+html.story-v8 :is(.phase3-rearming, .phase4-rearming) *,
+html.story-v8 :is(.phase3-rearming, .phase4-rearming)::before,
+html.story-v8 :is(.phase3-rearming, .phase4-rearming)::after,
+html.story-v8 :is(.phase3-rearming, .phase4-rearming) *::before,
+html.story-v8 :is(.phase3-rearming, .phase4-rearming) *::after {
+  animation: none !important;
+}
+
+/* Static records stay inspectable, but they never pretend to be controls. */
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7.story-v8 .route-about .purpose-signal:hover {
+  border-color: var(--ink) !important;
+  box-shadow: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   One tactile grammar for real controls and their related proof surfaces
+   -------------------------------------------------------------------------- */
+
+html.story-v8 :is(
+  .journey-tabs button,
+  .audience-selector button,
+  .agent-demo-switch button,
+  .business-usecase-selector button,
+  .protocol-policy button,
+  .protocol-steps button,
+  .primary-action,
+  .secondary-action,
+  .request-button,
+  .audience-panel__copy button,
+  .prototype-disclosure button,
+  .mobile-menu-toggle,
+  .waitlist-dialog button,
+  .faq-list summary
+) {
+  transition:
+    color var(--p8-micro) ease,
+    background-color var(--p8-state) var(--p8-ease),
+    border-color var(--p8-state) var(--p8-ease),
+    box-shadow var(--p8-state) var(--p8-ease),
+    filter var(--p8-state) ease,
+    transform var(--p8-micro) var(--p8-ease);
+}
+
+html.story-v8 :is(
+  .journey-tabs button,
+  .audience-selector button,
+  .agent-demo-switch button,
+  .business-usecase-selector button,
+  .protocol-policy button,
+  .protocol-steps button,
+  .primary-action,
+  .secondary-action,
+  .request-button,
+  .audience-panel__copy button,
+  .prototype-disclosure button,
+  .mobile-menu-toggle,
+  .waitlist-dialog button,
+  .faq-list summary
+):focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 4px;
+  box-shadow:
+    0 0 0 2px var(--p8-ring-paper),
+    0 0 0 7px color-mix(in srgb, var(--signal) 42%, transparent);
+}
+
+/* Phase 4 uses a fully scoped inset ring on Home. This complete-root selector
+   makes the Phase 8 outer ring authoritative without changing control size. */
+html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7.story-v8 :is(
+  .journey-tabs button,
+  .audience-selector button,
+  .agent-demo-switch button,
+  .business-usecase-selector button,
+  .protocol-policy button,
+  .protocol-steps button
+):focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 4px;
+  box-shadow:
+    0 0 0 2px var(--p8-ring-paper),
+    0 0 0 7px color-mix(in srgb, var(--signal) 42%, transparent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html.story-v8 :is(
+    .journey-tabs button,
+    .audience-selector button,
+    .agent-demo-switch button,
+    .business-usecase-selector button,
+    .protocol-policy button,
+    .protocol-steps button
+  ):not([aria-selected="true"]):not([aria-pressed="true"]):hover {
+    border-color: var(--signal);
+    color: var(--signal-deep);
+    box-shadow: inset 0 -.22rem 0 var(--signal);
+    filter: saturate(1.08);
+    transform: translateY(-2px);
+  }
+
+  html.story-v8 :is(
+    .primary-action,
+    .secondary-action,
+    .request-button,
+    .audience-panel__copy button,
+    .prototype-disclosure button,
+    .waitlist-dialog button
+  ):not(:disabled):hover {
+    border-color: var(--signal);
+    box-shadow:
+      inset 0 -.22rem 0 color-mix(in srgb, var(--signal) 78%, transparent),
+      0 .75rem 1.8rem color-mix(in srgb, var(--signal) 17%, transparent);
+    filter: saturate(1.08) contrast(1.02);
+    transform: translateY(-2px);
+  }
+
+  html.story-v8 .secondary-action:hover,
+  html.story-v8 .faq-list summary:hover {
+    color: var(--signal-deep);
+  }
+}
+
+html.story-v8 :is(
+  .journey-tabs button,
+  .audience-selector button,
+  .agent-demo-switch button,
+  .business-usecase-selector button,
+  .protocol-policy button,
+  .protocol-steps button,
+  .primary-action,
+  .secondary-action,
+  .request-button,
+  .audience-panel__copy button,
+  .prototype-disclosure button,
+  .mobile-menu-toggle,
+  .waitlist-dialog button
+):not(:disabled):active {
+  filter: saturate(1.04);
+  transform: translateY(1px) scale(.985);
+  transition-duration: 80ms;
+}
+
+/* Preserve selected offsets while they are pressed. */
+html.story-v8 .business-usecase-selector button[aria-pressed="true"]:active {
+  transform: translateX(.5rem) translateY(1px) scale(.985);
+}
+
+@media (min-width: 1101px) {
+  html.story-v8 .journey-tabs button[aria-selected="true"]:active {
+    transform: translateX(.3rem) translateY(1px) scale(.985);
+  }
+}
+
+/* Controls illuminate the proof they actually change. Static diagrams never
+   receive a generic hover treatment. */
+html.story-v8 :is(
+  .technical-scene > .verification-console,
+  .buyer-paths .business-usecase-panel,
+  .business-protocol .protocol-demo-stage
+) {
+  transition:
+    border-color var(--p8-state) var(--p8-ease),
+    box-shadow 480ms var(--p8-ease);
+}
+
+html.story-v8 .technical-scene:has([data-agent-policy]:focus-visible) > .verification-console,
+html.story-v8 .buyer-paths:has([data-business-case]:focus-visible) .business-usecase-panel,
+html.story-v8 .business-protocol:has([data-protocol-step]:focus-visible) .protocol-demo-stage,
+html.story-v8 .business-protocol:has([data-protocol-policy]:focus-visible) .protocol-demo-stage {
+  border-color: var(--signal);
+  box-shadow:
+    0 0 0 .14rem color-mix(in srgb, var(--signal) 48%, transparent),
+    0 1.4rem 3.5rem color-mix(in srgb, var(--signal) 17%, transparent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html.story-v8 .technical-scene:has([data-agent-policy]:hover) > .verification-console,
+  html.story-v8 .buyer-paths:has([data-business-case]:hover) .business-usecase-panel,
+  html.story-v8 .business-protocol:has([data-protocol-step]:hover) .protocol-demo-stage,
+  html.story-v8 .business-protocol:has([data-protocol-policy]:hover) .protocol-demo-stage {
+    border-color: var(--signal);
+    box-shadow:
+      0 0 0 .14rem color-mix(in srgb, var(--signal) 48%, transparent),
+      0 1.4rem 3.5rem color-mix(in srgb, var(--signal) 17%, transparent);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Navigation, disclosure and dialog — cinematic, bounded and always readable
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1100px) {
+  html.story-v8 .mobile-navigation {
+    align-content: start;
+    justify-content: start;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-top: calc(var(--header-h) + clamp(2rem, 7vh, 4.5rem));
+    padding-bottom: max(2rem, env(safe-area-inset-bottom));
+    scroll-padding-block: calc(var(--header-h) + 1rem) 2rem;
+  }
+
+  html.story-v8 body.menu-open .mobile-navigation {
+    animation: p8-menu-in 520ms var(--p8-ease) 1 both;
+  }
+
+  html.story-v8 body.menu-open .mobile-navigation > * {
+    animation: p8-menu-item 460ms var(--p8-ease) 1 both;
+  }
+
+  html.story-v8 body.menu-open .mobile-navigation > :nth-child(2) { animation-delay: 45ms; }
+  html.story-v8 body.menu-open .mobile-navigation > :nth-child(3) { animation-delay: 90ms; }
+  html.story-v8 body.menu-open .mobile-navigation > :nth-child(4) { animation-delay: 135ms; }
+}
+
+@media (max-width: 1100px) and (max-height: 700px) {
+  html.story-v8 .mobile-navigation {
+    align-content: start;
+    justify-content: flex-start;
+    padding-top: calc(var(--header-h) + 1.25rem);
+  }
+}
+
+@keyframes p8-menu-in {
+  0% { opacity: .84; clip-path: inset(0 0 100% 0); }
+  100% { opacity: 1; clip-path: inset(0); }
+}
+
+@keyframes p8-menu-item {
+  0% { opacity: .38; transform: translate3d(0, .8rem, 0); }
+  100% { opacity: 1; transform: none; }
+}
+
+/* The dialog title receives focus immediately, so it must be visibly present
+   immediately. The signal edge supplies the spectacle instead of a full clip. */
+html.story-v8 .waitlist-dialog[open] {
+  clip-path: inset(0);
+  animation: p8-dialog-in 460ms var(--p8-ease) 1 both;
+}
+
+html.story-v8 .waitlist-dialog[open]::backdrop {
+  animation: p8-backdrop-in 360ms ease 1 both;
+}
+
+html.story-v8 .waitlist-dialog[open] :is(
+  [data-waitlist-pending],
+  [data-report-pending]
+) > :is(.form-field, .role-fieldset, .language-fieldset, .consent-field, .dialog-actions, .prototype-note) {
+  animation: p8-dialog-row 420ms var(--p8-ease) 1 both;
+}
+
+@keyframes p8-dialog-in {
+  0% {
+    opacity: .82;
+    box-shadow: inset .35rem 0 0 var(--signal), 0 1rem 5rem color-mix(in srgb, var(--ink) 34%, transparent);
+    filter: saturate(.86) brightness(1.025);
+    transform: translate3d(0, .75rem, 0) scale(.992);
+  }
+  62% {
+    opacity: 1;
+    box-shadow: inset .35rem 0 0 var(--signal), 0 1.5rem 5rem color-mix(in srgb, var(--ink) 38%, transparent);
+    filter: none;
+    transform: none;
+  }
+  100% {
+    opacity: 1;
+    box-shadow: inset 0 0 0 transparent, 0 1.5rem 5rem color-mix(in srgb, var(--ink) 38%, transparent);
+    filter: none;
+    transform: none;
+  }
+}
+
+@keyframes p8-backdrop-in {
+  0% { opacity: .72; backdrop-filter: blur(0); }
+  100% { opacity: 1; backdrop-filter: blur(7px); }
+}
+
+@keyframes p8-dialog-row {
+  0% { opacity: .72; transform: translate3d(0, .4rem, 0); }
+  100% { opacity: 1; transform: none; }
+}
+
+/* Disclosure motion belongs to the opened answer and its signal edge only. */
+html.story-v8 .faq-section details[open] {
+  animation: p8-faq-lock 520ms var(--p8-ease) 1 both;
+}
+
+html.story-v8 .faq-section details[open] > p {
+  animation: p8-faq-answer 420ms 60ms var(--p8-ease) 1 both;
+}
+
+@keyframes p8-faq-lock {
+  0% { box-shadow: inset 0 0 0 transparent; }
+  56% { box-shadow: inset .28rem 0 0 var(--signal), 0 0 1.35rem var(--p8-glow); }
+  100% { box-shadow: inset .18rem 0 0 var(--signal); }
+}
+
+@keyframes p8-faq-answer {
+  0% { opacity: .72; transform: translate3d(0, -.3rem, 0); }
+  100% { opacity: 1; transform: none; }
+}
+
+/* --------------------------------------------------------------------------
+   Runtime safety: pause offscreen/background work and expose settled parity
+   -------------------------------------------------------------------------- */
+
+html.story-v8.award-page-hidden :is(.phase3-replay, .phase4-response),
+html.story-v8.award-page-hidden :is(.phase3-replay, .phase4-response) *,
+html.story-v8 .is-motion-paused,
+html.story-v8 .is-motion-paused *,
+html.story-v8 .is-motion-paused::before,
+html.story-v8 .is-motion-paused::after,
+html.story-v8 .is-motion-paused *::before,
+html.story-v8 .is-motion-paused *::after {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.story-v8::view-transition-old(hq-page),
+  html.story-v8::view-transition-new(hq-page),
+  html.story-v8.route-transition-running body::after,
+  html.story-v8 :is(
+    .phase3-replay,
+    .phase4-response,
+    .journey-stage,
+    .journey-visual,
+    .identity-prism__halo,
+    .mobile-navigation,
+    .mobile-navigation > *,
+    .waitlist-dialog,
+    .waitlist-dialog [data-waitlist-pending] > *,
+    .waitlist-dialog [data-report-pending] > *,
+    .faq-section details,
+    .faq-section details > p
+  ),
+  html.story-v8 :is(
+    .phase3-replay,
+    .phase4-response,
+    .journey-stage,
+    .journey-visual,
+    .waitlist-dialog,
+    .faq-section details
+  )::before,
+  html.story-v8 :is(
+    .phase3-replay,
+    .phase4-response,
+    .journey-stage,
+    .journey-visual,
+    .waitlist-dialog,
+    .faq-section details
+  )::after {
+    animation: none !important;
+    clip-path: none !important;
+    filter: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  html.story-v8 .mobile-navigation {
+    scroll-behavior: auto;
+  }
+
+  html.story-v8 .route.is-active {
+    animation: none !important;
+    filter: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  html.experience-v3.story-v0.story-v2.story-v3.story-v4.story-v5.story-v6.story-v7.story-v8 .route-home .journey.phase3-replay .journey-line {
+    animation: none !important;
+    filter: none !important;
+    opacity: 1 !important;
+    stroke-dashoffset: 0 !important;
+  }
+
+  html.story-v8 main::before {
+    animation: none !important;
+    opacity: 0 !important;
+    transform: none !important;
+  }
+
+  html.story-v8 .waitlist-dialog[open]::backdrop {
+    animation: none !important;
+    backdrop-filter: none !important;
+    opacity: 1 !important;
+    transition: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  html.story-v8 :is(
+    .journey-tabs button,
+    .audience-selector button,
+    .agent-demo-switch button,
+    .business-usecase-selector button,
+    .protocol-policy button,
+    .protocol-steps button,
+    .primary-action,
+    .secondary-action,
+    .request-button,
+    .audience-panel__copy button,
+    .prototype-disclosure button,
+    .mobile-menu-toggle,
+    .waitlist-dialog button,
+    .faq-list summary
+  ):focus-visible {
+    outline-color: Highlight;
+    box-shadow: none;
+    forced-color-adjust: auto;
+  }
+
+  html.story-v8 :is(
+    .technical-scene > .verification-console,
+    .buyer-paths .business-usecase-panel,
+    .business-protocol .protocol-demo-stage,
+    .waitlist-dialog,
+    .faq-section details
+  ) {
+    border-color: CanvasText;
+    box-shadow: none !important;
+  }
+}

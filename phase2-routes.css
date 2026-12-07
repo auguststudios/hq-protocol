@@ -1,0 +1,1096 @@
+/* ========================================================================== 
+   HQ Protocol / Phase 2 route scenes
+
+   Business and About only. This layer translates the approved Phase 1
+   storyboards into the existing production DOM. It does not own copy,
+   routing, form state, ARIA, IDs or product behaviour.
+   ========================================================================== */
+
+html.experience-v3.story-v2 {
+  --phase2-route-rule: var(--p0-line);
+  --phase2-route-rule-dark: color-mix(in srgb, var(--p0-paper) 24%, transparent);
+  --phase2-route-ease: var(--p0-ease-out);
+}
+
+/* --------------------------------------------------------------------------
+   Business: two causal lanes
+
+   Source lane: person and contribution -> holder terms.
+   Request lane: request -> consent check -> receipt -> licensed use.
+   -------------------------------------------------------------------------- */
+
+html.experience-v3.story-v2 .route-business .business-hero {
+  grid-template-columns: minmax(20rem, 4fr) minmax(0, 8fr) !important;
+  gap: clamp(2rem, 4vw, 5rem);
+  min-height: max(48rem, 100svh);
+  align-items: center;
+  overflow: clip;
+}
+
+html.experience-v3.story-v2 .route-business .business-hero-copy {
+  grid-column: 1 !important;
+  align-self: center;
+}
+
+html.experience-v3.story-v2 .route-business .business-hero-copy h1 {
+  max-width: 8.5ch;
+  font-size: clamp(4rem, 6vw, 6.8rem);
+  line-height: .84;
+}
+
+html.experience-v3.story-v2 .route-business .business-network {
+  --phase2-business-rule: color-mix(in srgb, var(--paper) 24%, transparent);
+  --phase2-business-rule-strong: color-mix(in srgb, var(--paper) 54%, transparent);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-column: 2 !important;
+  width: 100%;
+  min-width: 0;
+  min-height: clamp(34rem, 48vw, 42rem);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: minmax(12rem, 1.15fr) minmax(7.5rem, .72fr) minmax(3.25rem, auto) minmax(3.6rem, auto);
+  gap: clamp(.55rem, .85vw, .8rem);
+  padding: clamp(.85rem, 1.4vw, 1.25rem);
+  overflow: hidden;
+  border: 1px solid var(--phase2-business-rule-strong);
+  background:
+    linear-gradient(90deg, var(--award-light-rule) 1px, transparent 1px) 0 0 / 25% 100%,
+    linear-gradient(var(--award-light-rule) 1px, transparent 1px) 0 0 / 100% 25%,
+    color-mix(in srgb, var(--ink) 97%, var(--signal));
+  box-shadow: .75rem .75rem 0 color-mix(in srgb, var(--signal) 12%, transparent);
+  color: var(--paper);
+  container-type: inline-size;
+}
+
+/* The two existing wrappers surrender layout so their semantic children form
+   the visible source and request lanes. */
+html.experience-v3.story-v2 .route-business .business-network > .consent-topology__boundary,
+html.experience-v3.story-v2 .route-business .business-network > .permission-engine {
+  position: static;
+  display: contents;
+}
+
+/* Retire the abstract engine. The production records themselves are the
+   illustration in this version. */
+html.experience-v3.story-v2 .route-business .business-network :is(
+  .permission-engine__orbit,
+  .permission-engine__pipeline,
+  .permission-engine__return,
+  .receipt-node--holder,
+  .consent-topology__boundary > svg
+) {
+  display: none !important;
+  animation: none !important;
+}
+
+/* A quiet divider separates human origin from the incoming request. */
+html.experience-v3.story-v2 .route-business .business-network::before {
+  position: absolute;
+  z-index: 0;
+  top: 45.5%;
+  right: clamp(.85rem, 1.4vw, 1.25rem);
+  left: clamp(.85rem, 1.4vw, 1.25rem);
+  height: 1px;
+  border: 0;
+  background: linear-gradient(90deg, var(--phase2-business-rule-strong), var(--signal) 35% 65%, var(--phase2-business-rule-strong));
+  content: "";
+  opacity: .8;
+  transform: none;
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+
+html.experience-v3.story-v2 .route-business .business-network::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* The portrait and its caption are one unobstructed source record. */
+html.experience-v3.story-v2 .route-business .business-human-record {
+  position: relative;
+  z-index: 2;
+  inset: auto;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  max-width: none;
+  grid-column: 1 / 3;
+  grid-row: 1;
+  grid-template-columns: minmax(8rem, 43%) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--phase2-business-rule-strong);
+  background: var(--ink);
+  box-shadow: none;
+  clip-path: none;
+  opacity: 1;
+  transform: none;
+}
+
+html.experience-v3.story-v2 .route-business .business-human-record img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  aspect-ratio: auto;
+  object-fit: cover;
+  object-position: 50% 24%;
+  filter: grayscale(.82) saturate(.76) contrast(1.08);
+  transform: none;
+}
+
+html.experience-v3.story-v2 .route-business .business-human-record figcaption {
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: .35rem;
+  min-width: 0;
+  padding: clamp(.8rem, 1.5vw, 1.2rem);
+  border-top: 0;
+  border-left: 1px solid var(--phase2-business-rule);
+  background: color-mix(in srgb, var(--ink) 96%, transparent);
+}
+
+html.experience-v3.story-v2 .route-business .business-human-record figcaption :is(span, strong, small) {
+  display: block;
+  min-width: 0;
+  font-size: max(.75rem, 12px);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+html.experience-v3.story-v2 .route-business .business-human-record figcaption span,
+html.experience-v3.story-v2 .route-business .business-human-record figcaption small {
+  color: var(--signal-pale);
+  font-family: var(--mono);
+  letter-spacing: .055em;
+}
+
+html.experience-v3.story-v2 .route-business .business-human-record figcaption strong {
+  margin: 0;
+  color: var(--paper);
+}
+
+/* Holder terms complete the source lane. */
+html.experience-v3.story-v2 .route-business .receipt-node--permission {
+  position: relative;
+  z-index: 2;
+  inset: auto;
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  min-height: 0;
+  grid-column: 3 / 5;
+  grid-row: 1;
+  align-content: center;
+  gap: .35rem;
+  margin: 0;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border: 1px solid var(--paper);
+  border-left: .3rem solid var(--signal);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: none;
+  opacity: 1;
+  transform: none;
+}
+
+html.experience-v3.story-v2 .route-business .receipt-node--permission :is(small, strong) {
+  color: var(--ink);
+  font-size: max(.75rem, 12px);
+  line-height: 1.3;
+}
+
+html.experience-v3.story-v2 .route-business .receipt-node--permission small {
+  color: var(--signal-deep);
+  font-family: var(--mono);
+  letter-spacing: .08em;
+}
+
+/* Request lane. All four states use existing production elements and appear
+   in their causal left-to-right order. */
+html.experience-v3.story-v2 .route-business :is(
+  .permission-engine__request,
+  .permission-engine__decision,
+  .receipt-core,
+  .receipt-signature,
+  .receipt-node--value,
+  .receipt-statebar
+) {
+  position: relative;
+  z-index: 2;
+  inset: auto;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+  opacity: 1;
+  transform: none;
+  transition: border-color 360ms var(--phase2-route-ease), background-color 360ms var(--phase2-route-ease), color 360ms var(--phase2-route-ease);
+}
+
+html.experience-v3.story-v2 .route-business .permission-engine__request {
+  grid-column: 1;
+  grid-row: 2 / 4;
+  display: grid;
+  align-content: center;
+  gap: .6rem;
+  padding: .9rem;
+  border: 1px solid var(--signal);
+  border-left: .28rem solid var(--signal);
+  background: color-mix(in srgb, var(--signal) 7%, var(--ink));
+  color: var(--paper);
+  font: 700 max(.75rem, 12px)/1.25 var(--mono);
+  letter-spacing: .08em;
+}
+
+html.experience-v3.story-v2 .route-business .permission-engine__request b {
+  position: relative;
+  width: 100%;
+  height: 1px;
+  background: var(--signal);
+  transform: none;
+}
+
+html.experience-v3.story-v2 .route-business .permission-engine__request::after,
+html.experience-v3.story-v2 .route-business .permission-engine__decision::after,
+html.experience-v3.story-v2 .route-business .receipt-core::after {
+  position: absolute;
+  z-index: 4;
+  top: 50%;
+  right: calc(clamp(.55rem, .85vw, .8rem) * -1 - 1px);
+  width: calc(clamp(.55rem, .85vw, .8rem) + 1px);
+  height: 1px;
+  border: 0;
+  background: var(--signal);
+  content: "";
+  transform: none;
+  pointer-events: none;
+}
+
+html.experience-v3.story-v2 .route-business .permission-engine__decision {
+  grid-column: 2;
+  grid-row: 2 / 4;
+  display: grid;
+  align-content: center;
+  gap: .45rem;
+  padding: .9rem;
+  border: 1px solid var(--signal);
+  background: color-mix(in srgb, var(--signal) 12%, var(--ink));
+  color: var(--paper);
+  text-align: left;
+}
+
+html.experience-v3.story-v2 .route-business .permission-engine__decision span,
+html.experience-v3.story-v2 .route-business .permission-engine__decision strong {
+  color: var(--paper);
+  font-size: max(.75rem, 12px);
+  line-height: 1.25;
+}
+
+html.experience-v3.story-v2 .route-business .permission-engine__decision span {
+  font-family: var(--mono);
+  letter-spacing: .08em;
+}
+
+html.experience-v3.story-v2 .route-business .permission-engine__decision strong {
+  color: var(--signal-pale);
+  letter-spacing: .02em;
+}
+
+html.experience-v3.story-v2 .route-business .receipt-core {
+  grid-column: 3;
+  grid-row: 2;
+  display: grid;
+  min-height: 0;
+  aspect-ratio: auto;
+  place-content: center start;
+  gap: .25rem;
+  padding: .9rem;
+  overflow: visible;
+  border: 1px solid var(--paper);
+  border-left: .28rem solid var(--signal);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: none;
+  text-align: left;
+}
+
+html.experience-v3.story-v2 .route-business .receipt-core::before {
+  inset: .38rem;
+  border-color: color-mix(in srgb, var(--ink) 19%, transparent);
+}
+
+html.experience-v3.story-v2 .route-business .receipt-core b {
+  font-size: clamp(1.55rem, 2.6vw, 2.25rem);
+  line-height: .85;
+}
+
+html.experience-v3.story-v2 .route-business .receipt-core small {
+  color: var(--signal-deep);
+  font-size: max(.75rem, 12px);
+}
+
+html.experience-v3.story-v2 .route-business .receipt-signature {
+  grid-column: 3;
+  grid-row: 3;
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  padding: .65rem .75rem;
+  border: 1px solid var(--paper);
+  border-left: .28rem solid var(--signal);
+  background: color-mix(in srgb, var(--paper) 94%, var(--signal));
+  color: var(--signal-deep);
+  box-shadow: none;
+  font-size: max(.75rem, 12px);
+  line-height: 1.25;
+}
+
+html.experience-v3.story-v2 .route-business .receipt-signature i {
+  flex: 0 0 auto;
+  opacity: 1;
+  transform: rotate(45deg) scale(1);
+}
+
+html.experience-v3.story-v2 .route-business .receipt-node--value {
+  grid-column: 4;
+  grid-row: 2 / 4;
+  display: grid;
+  align-content: center;
+  gap: .35rem;
+  padding: .9rem;
+  border: 1px solid var(--signal);
+  border-left: .28rem solid var(--paper);
+  background: var(--signal);
+  color: var(--white);
+  box-shadow: none;
+}
+
+html.experience-v3.story-v2 .route-business .receipt-node--value :is(small, strong) {
+  color: var(--white);
+  font-size: max(.75rem, 12px);
+  line-height: 1.3;
+}
+
+html.experience-v3.story-v2 .route-business .receipt-statebar {
+  grid-column: 1 / -1;
+  grid-row: 4;
+  display: grid;
+  min-height: 0;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: .75rem 1rem;
+  padding: .75rem .9rem;
+  border: 1px solid var(--phase2-business-rule-strong);
+  border-left: .28rem solid var(--signal);
+  background: color-mix(in srgb, var(--ink) 95%, transparent);
+  color: color-mix(in srgb, var(--paper) 74%, transparent);
+  box-shadow: none;
+  font-size: max(.75rem, 12px);
+}
+
+html.experience-v3.story-v2 .route-business .receipt-statebar strong { color: var(--signal-pale); }
+html.experience-v3.story-v2 .route-business .receipt-statebar code { color: var(--paper); font-size: inherit; white-space: nowrap; }
+
+/* Phase 2 owns the complete static lanes. Phase 3 owns their entrance. */
+
+@media (hover: hover) and (pointer: fine) {
+  html.experience-v3.story-v2 .route-business .business-network:hover {
+    border-color: color-mix(in srgb, var(--signal) 68%, var(--paper));
+    box-shadow: .9rem .9rem 0 color-mix(in srgb, var(--signal) 17%, transparent);
+  }
+
+  html.experience-v3.story-v2 .route-business .business-human-record:hover img {
+    filter: grayscale(.38) saturate(.92) contrast(1.05);
+    transform: scale(1.012);
+  }
+
+  html.experience-v3.story-v2 .route-business :is(.permission-engine__request, .permission-engine__decision, .receipt-core, .receipt-node--value):hover {
+    border-color: var(--signal-pale);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   About: one calm attachment chain
+
+   Person -> contribution and terms -> licensed use and receipt -> return to
+   the same person. One red return rail is the only active path.
+   -------------------------------------------------------------------------- */
+
+/* The inherited cinematic title mask was sized to the heading column, while
+   the final system phrase intentionally runs wider than that column. Let the
+   phrase resolve in full and size it to meet, rather than cover, the portrait. */
+html.experience-v3.story-v2 .route-about .about-hero-copy h1 {
+  clip-path: none !important;
+  overflow: visible;
+}
+
+html.experience-v3.story-v2 .route-about .about-hero-copy .type-system-clause {
+  font-size: clamp(.62em, 5.5vw, .72em);
+  letter-spacing: -.055em;
+}
+
+html.experience-v3.story-v2 .route-about .purpose-scene {
+  min-height: max(44rem, 88svh);
+  grid-template-columns: minmax(0, 1.15fr) minmax(19rem, .85fr);
+  gap: clamp(2.5rem, 5vw, 6rem);
+  overflow: clip;
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--ink) 7%, transparent) 1px, transparent 1px) 0 0 / 8.333% 100%,
+    linear-gradient(color-mix(in srgb, var(--ink) 5%, transparent) 1px, transparent 1px) 0 0 / 100% 20%,
+    var(--paper);
+  color: var(--ink);
+}
+
+html.experience-v3.story-v2 .route-about .purpose-scene > div:last-child {
+  align-self: center;
+  color: var(--ink);
+}
+
+html.experience-v3.story-v2 .route-about .purpose-scene > div:last-child .eyebrow {
+  color: var(--signal-deep);
+  font-size: max(.75rem, 12px);
+}
+
+html.experience-v3.story-v2 .route-about .purpose-scene > div:last-child > p:last-child {
+  color: var(--ink-soft);
+  font-size: max(1rem, 16px);
+  line-height: 1.5;
+}
+
+html.experience-v3.story-v2 .route-about .purpose-signal {
+  --phase2-about-rule: color-mix(in srgb, var(--ink) 28%, transparent);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  min-height: clamp(31rem, 42vw, 37rem);
+  grid-template-columns: 1.05fr 1fr 1fr 1fr;
+  grid-template-rows: minmax(12rem, 1fr) minmax(5rem, auto) minmax(3.2rem, auto) minmax(3.6rem, auto);
+  gap: clamp(.5rem, .8vw, .75rem);
+  margin: 0;
+  padding: clamp(.85rem, 1.4vw, 1.2rem);
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--ink) 48%, transparent);
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--ink) 7%, transparent) 1px, transparent 1px) 0 0 / 25% 100%,
+    linear-gradient(color-mix(in srgb, var(--ink) 7%, transparent) 1px, transparent 1px) 0 0 / 100% 25%,
+    var(--paper-bright);
+  box-shadow: .7rem .7rem 0 color-mix(in srgb, var(--signal) 12%, transparent);
+  color: var(--ink);
+  container-type: inline-size;
+}
+
+html.experience-v3.story-v2 .route-about .purpose-signal > .consent-topology__boundary,
+html.experience-v3.story-v2 .route-about .purpose-signal > .human-record {
+  position: static;
+  display: contents;
+}
+
+/* Remove the former hub, packet and abstract topology. The record layers are
+   retained as literal contribution and licensed-use evidence. */
+html.experience-v3.story-v2 .route-about .purpose-signal :is(
+  .human-record__pin,
+  .human-record__layer--value,
+  .consent-topology__boundary > svg
+),
+html.experience-v3.story-v2 .route-about .purpose-signal > .human-record::before,
+html.experience-v3.story-v2 .route-about .purpose-signal > .consent-topology__boundary::before,
+html.experience-v3.story-v2 .route-about .purpose-signal > .consent-topology__boundary::after {
+  display: none !important;
+  animation: none !important;
+}
+
+/* Neutral forward tether. */
+html.experience-v3.story-v2 .route-about .purpose-signal::before {
+  position: absolute;
+  z-index: 0;
+  top: 42%;
+  right: 10%;
+  left: 10%;
+  height: 1px;
+  background: color-mix(in srgb, var(--ink) 40%, transparent);
+  content: "";
+  transform: none;
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+
+/* The only active path returns from the value record to the person. */
+html.experience-v3.story-v2 .route-about .purpose-signal::after {
+  position: absolute;
+  z-index: 0;
+  right: calc(12.5% + .8rem);
+  bottom: 5.25rem;
+  left: calc(12.5% + .8rem);
+  height: 2.6rem;
+  border-bottom: 2px solid var(--signal);
+  border-left: 2px solid var(--signal);
+  border-radius: 0 0 0 1.2rem;
+  content: "";
+  opacity: .9;
+  transform: none;
+  transform-origin: 100% 50%;
+  pointer-events: none;
+}
+
+html.experience-v3.story-v2 .route-about .purpose-signal :is(
+  .receipt-node,
+  .receipt-core,
+  .receipt-signature,
+  .human-record__layer,
+  .receipt-statebar
+) {
+  position: relative;
+  z-index: 2;
+  inset: auto;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  min-height: 0;
+  margin: 0;
+  opacity: 1;
+  transform: none;
+  transition: border-color 360ms var(--phase2-route-ease), box-shadow 420ms var(--phase2-route-ease), filter 420ms var(--phase2-route-ease);
+}
+
+html.experience-v3.story-v2 .route-about .purpose-signal .receipt-node--holder {
+  grid-column: 1;
+  grid-row: 1 / 4;
+  display: grid;
+  align-content: end;
+  padding: 9.6rem .8rem .8rem;
+  overflow: hidden;
+  border: 1px solid var(--phase2-about-rule);
+  border-bottom: .28rem solid var(--signal);
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: none;
+}
+
+html.experience-v3.story-v2 .route-about .purpose-signal .receipt-node--holder::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 3.75rem;
+  background: url("assets/about-human.jpg") 70% 34% / cover no-repeat;
+  content: "";
+  filter: grayscale(.84) saturate(.72) contrast(1.07);
+  opacity: .92;
+  transform: none;
+}
+
+html.experience-v3.story-v2 .route-about .purpose-signal .receipt-node--holder::after {
+  position: absolute;
+  z-index: 3;
+  bottom: .76rem;
+  left: .76rem;
+  width: .58rem;
+  aspect-ratio: 1;
+  border: 1px solid var(--signal-pale);
+  background: var(--signal);
+  content: "";
+  transform: rotate(45deg);
+}
+
+html.experience-v3.story-v2 .route-about .purpose-signal .receipt-node--holder :is(small, strong) {
+  position: relative;
+  z-index: 2;
+  padding-left: 1.25rem;
+  color: var(--paper);
+  font-size: max(.75rem, 12px);
+  line-height: 1.25;
+}
+
+html.experience-v3.story-v2 .route-about .purpose-signal .human-record__layer {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: center;
+  gap: .3rem .6rem;
+  padding: .8rem;
+  border: 1px solid var(--phase2-about-rule);
+  background: var(--paper-bright);
+  color: var(--ink);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+html.experience-v3.story-v2 .route-about .purpose-signal .human-record__layer--identity {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+html.experience-v3.story-v2 .route-about .purpose-signal .human-record__layer--permission {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+html.experience-v3.story-v2 .route-about .purpose-signal .human-record__layer :is(span, strong, small) {
+  min-width: 0;
+  color: var(--ink);
+  font-size: max(.75rem, 12px);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+html.experience-v3.story-v2 .route-about .purpose-signal .human-record__layer span,
+html.experience-v3.story-v2 .route-about .purpose-signal .human-record__layer small {
+  font-family: var(--mono);
+  letter-spacing: .055em;
+}
+
+html.experience-v3.story-v2 .route-about .purpose-signal .human-record__layer small {
+  grid-column: 2;
+  color: var(--signal-deep);
+}
+
+html.experience-v3.story-v2 .route-about .purpose-signal .receipt-node--permission {
+  grid-column: 2;
+  grid-row: 2 / 4;
+  display: grid;
+  align-content: center;
+  gap: .3rem;
+  padding: .8rem;
+  border: 1px solid var(--signal);
+  border-left: .26rem solid var(--signal);
+  background: color-mix(in srgb, var(--signal) 5%, var(--paper));
+  color: var(--ink);
+  box-shadow: none;
+}
+
+html.experience-v3.story-v2 .route-about .purpose-signal .receipt-node--permission :is(small, strong) {
+  color: var(--ink);
+  font-size: max(.75rem, 12px);
+  line-height: 1.25;
+}
+
+html.experience-v3.story-v2 .route-about .purpose-signal .receipt-node--permission small {
+  color: var(--signal-deep);
+  font-family: var(--mono);
+}
+
+html.experience-v3.story-v2 .route-about .purpose-signal .receipt-core {
+  grid-column: 3;
+  grid-row: 2;
+  display: grid;
+  aspect-ratio: auto;
+  place-content: center start;
+  gap: .2rem;
+  padding: .8rem;
+  overflow: hidden;
+  border: 1px solid var(--ink);
+  border-left: .26rem solid var(--signal);
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: none;
+  text-align: left;
+}
+
+html.experience-v3.story-v2 .route-about .purpose-signal .receipt-core::before {
+  inset: .38rem;
+  border-color: color-mix(in srgb, var(--paper) 21%, transparent);
+}
+
+html.experience-v3.story-v2 .route-about .purpose-signal .receipt-core::after {
+  position: absolute;
+  top: .7rem;
+  right: .7rem;
+  width: .52rem;
+  aspect-ratio: 1;
+  border: 1px solid var(--signal-pale);
+  background: transparent;
+  content: "";
+  transform: rotate(45deg);
+}
+
+html.experience-v3.story-v2 .route-about .purpose-signal .receipt-core b {
+  color: var(--paper);
+  font-size: clamp(1.6rem, 2.6vw, 2.15rem);
+  line-height: .85;
+}
+
+html.experience-v3.story-v2 .route-about .purpose-signal .receipt-core small {
+  color: var(--signal-pale);
+  font-size: max(.75rem, 12px);
+}
+
+html.experience-v3.story-v2 .route-about .purpose-signal .receipt-signature {
+  grid-column: 3;
+  grid-row: 3;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: .55rem;
+  padding: .65rem .72rem;
+  border: 1px solid var(--ink);
+  border-left: .26rem solid var(--signal);
+  background: color-mix(in srgb, var(--paper) 94%, var(--signal));
+  color: var(--signal-deep);
+  box-shadow: none;
+  font-size: max(.75rem, 12px);
+  line-height: 1.25;
+}
+
+html.experience-v3.story-v2 .route-about .purpose-signal .receipt-signature i {
+  flex: 0 0 auto;
+  opacity: 1;
+  transform: rotate(45deg) scale(1);
+}
+
+html.experience-v3.story-v2 .route-about .purpose-signal .receipt-node--value {
+  grid-column: 4;
+  grid-row: 1 / 4;
+  display: grid;
+  align-content: center;
+  gap: .35rem;
+  padding: 1rem;
+  border: 1px solid var(--signal);
+  border-left: .28rem solid var(--ink);
+  background: var(--signal);
+  color: var(--white);
+  box-shadow: none;
+}
+
+html.experience-v3.story-v2 .route-about .purpose-signal .receipt-node--value :is(small, strong) {
+  color: var(--white);
+  font-size: max(.75rem, 12px);
+  line-height: 1.3;
+}
+
+html.experience-v3.story-v2 .route-about .purpose-signal > .receipt-statebar {
+  grid-column: 1 / -1;
+  grid-row: 4;
+  display: grid;
+  min-height: 0;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: .75rem 1rem;
+  padding: .75rem .9rem;
+  border: 1px solid var(--ink);
+  border-left: .28rem solid var(--signal);
+  background: var(--ink);
+  color: color-mix(in srgb, var(--paper) 76%, transparent);
+  box-shadow: none;
+  font-size: max(.75rem, 12px);
+}
+
+html.experience-v3.story-v2 .route-about .purpose-signal > .receipt-statebar strong { color: var(--signal-pale); }
+html.experience-v3.story-v2 .route-about .purpose-signal > .receipt-statebar code { color: var(--paper); font-size: inherit; white-space: nowrap; }
+
+/* Phase 2 keeps the completed attachment and return visible. Phase 3 owns
+   every finite entrance and replay for this scene. */
+
+@media (hover: hover) and (pointer: fine) {
+  html.experience-v3.story-v2 .route-about .purpose-signal:hover {
+    border-color: color-mix(in srgb, var(--signal) 64%, var(--ink));
+    box-shadow: .9rem .9rem 0 color-mix(in srgb, var(--signal) 16%, transparent);
+  }
+
+  html.experience-v3.story-v2 .route-about .purpose-signal .receipt-node--holder:hover::before {
+    filter: grayscale(.34) saturate(.92) contrast(1.04);
+    transform: scale(1.012);
+  }
+
+  html.experience-v3.story-v2 .route-about .purpose-signal :is(.human-record__layer, .receipt-node--permission, .receipt-core, .receipt-node--value):hover {
+    border-color: var(--signal);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Short desktop: preserve the complete settled stories at 1280 x 720.
+   -------------------------------------------------------------------------- */
+
+@media (min-width: 901px) and (max-height: 760px) {
+  html.experience-v3.story-v2 .route-business .business-hero {
+    min-height: 45rem;
+    grid-template-columns: minmax(17rem, .68fr) minmax(35rem, 1.32fr);
+    gap: clamp(1.5rem, 3vw, 3rem);
+    padding-top: 6.8rem;
+    padding-bottom: 2.2rem;
+  }
+
+  html.experience-v3.story-v2 .route-business .business-network {
+    min-height: 31rem;
+    grid-template-rows: minmax(9.5rem, 1fr) minmax(6.3rem, .7fr) minmax(3rem, auto) minmax(3.35rem, auto);
+    gap: .5rem;
+    padding: .8rem;
+  }
+
+  html.experience-v3.story-v2 .route-business .permission-engine__request::after,
+  html.experience-v3.story-v2 .route-business .permission-engine__decision::after,
+  html.experience-v3.story-v2 .route-business .receipt-core::after {
+    right: calc(-.5rem - 1px);
+    width: calc(.5rem + 1px);
+  }
+
+  html.experience-v3.story-v2 .route-about .purpose-scene {
+    min-height: 42rem;
+    gap: clamp(2rem, 4vw, 4rem);
+    padding-top: 6.8rem;
+    padding-bottom: 2rem;
+  }
+
+  html.experience-v3.story-v2 .route-about .purpose-signal {
+    min-height: 29.5rem;
+    grid-template-rows: minmax(10rem, 1fr) minmax(4.4rem, auto) minmax(3rem, auto) minmax(3.35rem, auto);
+    gap: .5rem;
+    padding: .8rem;
+  }
+
+  html.experience-v3.story-v2 .route-about .purpose-signal .receipt-node--holder {
+    padding-top: 7.7rem;
+  }
+
+  html.experience-v3.story-v2 .route-about .purpose-signal .receipt-node--holder::before {
+    inset: 0 0 3.65rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Tablet and mobile: the lanes become vertical reading sequences. Horizontal
+   overflow is prevented at the scene, stage and record level.
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 900px) {
+  html.experience-v3.story-v2 .route-business .business-hero,
+  html.experience-v3.story-v2 .route-about .purpose-scene {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2.5rem, 8vw, 4rem);
+    overflow: clip;
+  }
+
+  html.experience-v3.story-v2 .route-business .business-hero-copy,
+  html.experience-v3.story-v2 .route-business .business-network {
+    grid-column: 1 !important;
+  }
+
+  html.experience-v3.story-v2 .route-business .business-hero-copy {
+    grid-row: 1;
+  }
+
+  html.experience-v3.story-v2 .route-business .business-network {
+    grid-row: 2;
+  }
+
+  html.experience-v3.story-v2 .route-business .business-network,
+  html.experience-v3.story-v2 .route-about .purpose-signal {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin-inline: auto;
+  }
+
+  html.experience-v3.story-v2 .route-about .purpose-scene > div:last-child {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  html.experience-v3.story-v2 .route-about .purpose-signal {
+    grid-column: 1;
+    grid-row: 2;
+  }
+}
+
+@media (max-width: 640px) {
+  html.experience-v3.story-v2 .route-business .business-network {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(8, auto);
+    gap: .62rem;
+    padding: .8rem;
+    box-shadow: .45rem .45rem 0 color-mix(in srgb, var(--signal) 11%, transparent);
+  }
+
+  html.experience-v3.story-v2 .route-business .business-network::before {
+    top: 8.7rem;
+    right: auto;
+    bottom: 5.4rem;
+    left: 1.26rem;
+    width: 1px;
+    height: auto;
+    background: linear-gradient(180deg, var(--phase2-business-rule-strong), var(--signal) 38% 84%, var(--phase2-business-rule-strong));
+    transform: scaleY(0);
+    transform-origin: 50% 0;
+  }
+
+  html.experience-v3.story-v2 .route-business .business-human-record {
+    grid-column: 1;
+    grid-row: 1;
+    grid-template-columns: minmax(7.4rem, 40%) minmax(0, 1fr);
+    min-height: 8rem;
+  }
+
+  html.experience-v3.story-v2 .route-business .business-human-record img {
+    min-height: 8rem;
+    max-height: 9.5rem;
+  }
+
+  html.experience-v3.story-v2 .route-business .receipt-node--permission,
+  html.experience-v3.story-v2 .route-business .permission-engine__request,
+  html.experience-v3.story-v2 .route-business .permission-engine__decision,
+  html.experience-v3.story-v2 .route-business .receipt-core,
+  html.experience-v3.story-v2 .route-business .receipt-signature,
+  html.experience-v3.story-v2 .route-business .receipt-node--value {
+    grid-column: 1;
+    margin-left: 1.45rem;
+  }
+
+  html.experience-v3.story-v2 .route-business .receipt-node--permission { grid-row: 2; min-height: 5.2rem; }
+  html.experience-v3.story-v2 .route-business .permission-engine__request { grid-row: 3; min-height: 5.2rem; }
+  html.experience-v3.story-v2 .route-business .permission-engine__decision { grid-row: 4; min-height: 5.2rem; }
+  html.experience-v3.story-v2 .route-business .receipt-core { grid-row: 5; min-height: 5.6rem; }
+  html.experience-v3.story-v2 .route-business .receipt-signature { grid-row: 6; }
+  html.experience-v3.story-v2 .route-business .receipt-node--value { grid-row: 7; min-height: 5.2rem; }
+  html.experience-v3.story-v2 .route-business .receipt-statebar { grid-column: 1; grid-row: 8; grid-template-columns: 1fr auto; }
+  html.experience-v3.story-v2 .route-business .receipt-statebar code { grid-column: 1 / -1; padding-top: .55rem; border-top: 1px solid var(--phase2-business-rule); }
+
+  html.experience-v3.story-v2 .route-business .permission-engine__request::after,
+  html.experience-v3.story-v2 .route-business .permission-engine__decision::after,
+  html.experience-v3.story-v2 .route-business .receipt-core::after {
+    display: none;
+  }
+
+  html.experience-v3.story-v2 .route-about .purpose-scene {
+    padding-block: clamp(4rem, 11vw, 5.5rem);
+  }
+
+  html.experience-v3.story-v2 .route-about .purpose-signal {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(8, auto);
+    gap: .62rem;
+    padding: .8rem;
+    box-shadow: .45rem .45rem 0 color-mix(in srgb, var(--signal) 11%, transparent);
+  }
+
+  html.experience-v3.story-v2 .route-about .purpose-signal::before {
+    top: 4.8rem;
+    right: auto;
+    bottom: 5.6rem;
+    left: 1.22rem;
+    width: 1px;
+    height: auto;
+    transform: scaleY(0);
+    transform-origin: 50% 0;
+  }
+
+  html.experience-v3.story-v2 .route-about .purpose-signal::after {
+    top: 2.4rem;
+    right: auto;
+    bottom: 5.8rem;
+    left: .62rem;
+    width: .6rem;
+    height: auto;
+    border: 0;
+    border-bottom: 2px solid var(--signal);
+    border-left: 2px solid var(--signal);
+    border-radius: 0 0 0 .75rem;
+    transform: scaleY(0);
+    transform-origin: 50% 100%;
+  }
+
+  html.experience-v3.story-v2 .route-about .purpose-signal .receipt-node--holder,
+  html.experience-v3.story-v2 .route-about .purpose-signal .human-record__layer--identity,
+  html.experience-v3.story-v2 .route-about .purpose-signal .receipt-node--permission,
+  html.experience-v3.story-v2 .route-about .purpose-signal .human-record__layer--permission,
+  html.experience-v3.story-v2 .route-about .purpose-signal .receipt-core,
+  html.experience-v3.story-v2 .route-about .purpose-signal .receipt-signature,
+  html.experience-v3.story-v2 .route-about .purpose-signal .receipt-node--value,
+  html.experience-v3.story-v2 .route-about .purpose-signal > .receipt-statebar {
+    grid-column: 1;
+    margin-left: 1.35rem;
+  }
+
+  html.experience-v3.story-v2 .route-about .purpose-signal .receipt-node--holder {
+    grid-row: 1;
+    min-height: 8.2rem;
+    grid-template-columns: 7.4rem minmax(0, 1fr);
+    align-content: center;
+    padding: .8rem .8rem .8rem 8.2rem;
+  }
+
+  html.experience-v3.story-v2 .route-about .purpose-signal .receipt-node--holder::before {
+    inset: 0 auto 0 0;
+    width: 7.4rem;
+    background-position: 70% 31%;
+  }
+
+  html.experience-v3.story-v2 .route-about .purpose-signal .receipt-node--holder::after {
+    bottom: .72rem;
+    left: 7.75rem;
+  }
+
+  html.experience-v3.story-v2 .route-about .purpose-signal .receipt-node--holder :is(small, strong) { padding-left: .95rem; }
+  html.experience-v3.story-v2 .route-about .purpose-signal .human-record__layer--identity { grid-row: 2; min-height: 4.8rem; }
+  html.experience-v3.story-v2 .route-about .purpose-signal .receipt-node--permission { grid-row: 3; min-height: 4.8rem; }
+  html.experience-v3.story-v2 .route-about .purpose-signal .human-record__layer--permission { grid-row: 4; min-height: 4.8rem; }
+  html.experience-v3.story-v2 .route-about .purpose-signal .receipt-core { grid-row: 5; min-height: 5.4rem; }
+  html.experience-v3.story-v2 .route-about .purpose-signal .receipt-signature { grid-row: 6; }
+  html.experience-v3.story-v2 .route-about .purpose-signal .receipt-node--value { grid-row: 7; min-height: 5rem; }
+  html.experience-v3.story-v2 .route-about .purpose-signal > .receipt-statebar { grid-row: 8; grid-template-columns: 1fr auto; }
+  html.experience-v3.story-v2 .route-about .purpose-signal > .receipt-statebar code { grid-column: 1 / -1; padding-top: .5rem; border-top: 1px solid var(--phase2-about-rule); }
+
+}
+
+/* Reduced motion is the complete settled diagram, never an empty pre-state. */
+@media (prefers-reduced-motion: reduce) {
+  html.experience-v3.story-v2 .route-business .business-network,
+  html.experience-v3.story-v2 .route-business .business-network *,
+  html.experience-v3.story-v2 .route-business .business-network *::before,
+  html.experience-v3.story-v2 .route-business .business-network *::after,
+  html.experience-v3.story-v2 .route-about .purpose-signal,
+  html.experience-v3.story-v2 .route-about .purpose-signal *,
+  html.experience-v3.story-v2 .route-about .purpose-signal *::before,
+  html.experience-v3.story-v2 .route-about .purpose-signal *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  html.experience-v3.story-v2 .route-business .business-network::before,
+  html.experience-v3.story-v2 .route-about .purpose-signal::before,
+  html.experience-v3.story-v2 .route-about .purpose-signal::after {
+    opacity: .9 !important;
+    transform: none !important;
+  }
+
+  html.experience-v3.story-v2 .route-business .business-network :is(
+    .business-human-record,
+    .receipt-node--permission,
+    .permission-engine__request,
+    .permission-engine__decision,
+    .receipt-core,
+    .receipt-signature,
+    .receipt-node--value,
+    .receipt-statebar
+  ),
+  html.experience-v3.story-v2 .route-about .purpose-signal :is(
+    .receipt-node,
+    .receipt-core,
+    .receipt-signature,
+    .human-record__layer,
+    .receipt-statebar
+  ) {
+    clip-path: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  html.experience-v3.story-v2 .route-business .business-network,
+  html.experience-v3.story-v2 .route-business .business-network :is(.business-human-record, .receipt-node, .permission-engine__request, .permission-engine__decision, .receipt-core, .receipt-signature, .receipt-statebar),
+  html.experience-v3.story-v2 .route-about .purpose-signal,
+  html.experience-v3.story-v2 .route-about .purpose-signal :is(.receipt-node, .receipt-core, .receipt-signature, .human-record__layer, .receipt-statebar) {
+    border-color: CanvasText;
+    background: Canvas;
+    color: CanvasText;
+    box-shadow: none;
+    forced-color-adjust: auto;
+  }
+}

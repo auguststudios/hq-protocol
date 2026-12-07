@@ -1,0 +1,105 @@
+/* ========================================================================== 
+   HQ Protocol / Phase 0 visual contract
+
+   This is the governing layer for every later phase. It defines meaning,
+   timing and accessibility tokens only; it does not own product copy,
+   route structure, forms, ARIA or application state.
+
+   Visual sentence: human -> terms -> request -> decision -> receipt -> return
+   Motion verbs: locate -> attach -> check -> seal -> return
+   ========================================================================== */
+
+html.experience-v3.story-v0 {
+  --p0-paper: var(--paper);
+  --p0-paper-bright: var(--paper-bright);
+  --p0-ink: var(--ink);
+  --p0-ink-soft: var(--ink-soft);
+  --p0-signal: var(--signal);
+  --p0-signal-deep: var(--signal-deep);
+  --p0-line: color-mix(in srgb, var(--ink) 22%, transparent);
+  --p0-line-soft: color-mix(in srgb, var(--ink) 10%, transparent);
+  --p0-dark: #1d1a19;
+  --p0-label: max(0.75rem, 12px);
+  --p0-ease-out: cubic-bezier(.16, 1, .3, 1);
+  --p0-ease-io: cubic-bezier(.76, 0, .24, 1);
+  --p0-preview: 180ms;
+  --p0-commit: 720ms;
+  --p0-story-beat: 420ms;
+  --p0-story: 1680ms;
+  --p0-glow: color-mix(in srgb, var(--signal) 36%, transparent);
+  --p0-glow-soft: color-mix(in srgb, var(--signal) 14%, transparent);
+}
+
+/* Meaningful diagram labels may never depend on tiny decorative metadata. */
+html.experience-v3.story-v0 :is(
+  .signal-label,
+  .journey-node,
+  .consent-morph b,
+  .settlement-story :is(span, small, dt, dd, b),
+  .request-beam,
+  .audience-proof-ledger,
+  .business-network,
+  .purpose-signal
+) {
+  --phase-label-size: var(--p0-label);
+}
+
+/* Phase 0 reserves glow for agency, an active request, a decision, a seal or
+   returned value. Ambient document texture remains still. */
+html.experience-v3.story-v0 .award-world__grain {
+  animation: none !important;
+}
+
+html.experience-v3.story-v0 :is(
+  .journey-tabs button,
+  .audience-selector button,
+  .agent-demo-switch button,
+  .business-usecase-selector button,
+  .protocol-steps button,
+  .protocol-policy button
+):focus-visible {
+  outline: 2px solid var(--p0-signal);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.experience-v3.story-v0 {
+    scroll-behavior: auto !important;
+  }
+
+  html.experience-v3.story-v0 *,
+  html.experience-v3.story-v0 *::before,
+  html.experience-v3.story-v0 *::after {
+    animation-delay: 0ms !important;
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-delay: 0ms !important;
+    transition-duration: 1ms !important;
+  }
+}
+
+@media (forced-colors: active) {
+  html.experience-v3.story-v0 :is(
+    .receipt-boundary,
+    .consent-morph__boundary,
+    .settlement-flow,
+    .request-beam__path,
+    .identity-prism,
+    .business-network,
+    .purpose-signal
+  ) {
+    border-color: CanvasText !important;
+    forced-color-adjust: auto;
+  }
+
+  html.experience-v3.story-v0 :is(
+    .journey-tabs button,
+    .audience-selector button,
+    .agent-demo-switch button,
+    .business-usecase-selector button,
+    .protocol-steps button,
+    .protocol-policy button
+  ):focus-visible {
+    outline-color: Highlight !important;
+  }
+}
