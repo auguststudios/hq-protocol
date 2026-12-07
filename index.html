@@ -103,11 +103,6 @@
               Decide how AI uses your face, your voice and your expertise. Get paid in your own
               currency, every time it does.
             </p>
-            <aside class="mobile-consent-stub" aria-label="Sample consent receipt">
-              <img src="assets/hero-human.jpg" width="40" height="48" alt="">
-              <div><small>Sample consent receipt</small><strong>AI training · 12 months</strong></div>
-              <span>You approved it</span>
-            </aside>
             <div class="hero-actions">
               <form class="inline-waitlist-form" data-inline-waitlist novalidate>
                 <label class="visually-hidden" for="hero-email">Email address</label>
@@ -124,54 +119,9 @@
             </ul>
           </div>
 
-          <figure class="likeness-proof">
-            <figcaption class="likeness-proof__caption">You decide how your identity is used.</figcaption>
-            <div class="likeness-proof__spread">
-              <div class="likeness-proof__source">
-                <div class="likeness-proof__photograph">
-                  <img
-                    src="assets/hero-human.jpg"
-                    alt="A person whose face, voice and expertise stay connected to them"
-                    width="1024"
-                    height="1536"
-                    decoding="async"
-                    fetchpriority="high"
-                  >
-                </div>
-                <div class="likeness-proof__identity">
-                  <strong>You</strong>
-                  <span>Face · Voice · Expertise</span>
-                </div>
-              </div>
-              <div class="likeness-proof__transaction">
-                <div class="likeness-proof__terms">
-                  <strong>You set the terms</strong>
-                  <dl>
-                    <div><dt>Use</dt><dd>AI training</dd></div>
-                    <div><dt>Term</dt><dd>12 months</dd></div>
-                    <div><dt>Advertising</dt><dd>Not allowed</dd></div>
-                  </dl>
-                </div>
-                <div class="likeness-proof__request">
-                  <span class="likeness-proof__label">AI lab request</span>
-                  <span>AI training · 12 months</span>
-                </div>
-                <div class="likeness-proof__decision"><i aria-hidden="true"></i>Approved use</div>
-                <aside class="likeness-proof__receipt" aria-label="Sample consent receipt">
-                  <div class="likeness-proof__slip">
-                    <span class="likeness-proof__label">Sample consent receipt</span>
-                    <strong>You approved it</strong>
-                    <dl><div><dt>Person</dt><dd class="likeness-proof__imprint"><img src="assets/hero-human.jpg" alt="" width="30" height="30">You</dd></div></dl>
-                    <p>RECEIPT / 9QX2</p>
-                    <small>Your terms stay attached</small>
-                  </div>
-                </aside>
-              </div>
-              <div class="likeness-proof__return">
-                <span class="likeness-proof__return-path" aria-hidden="true"></span>
-                <span class="likeness-proof__payment">You get paid</span>
-              </div>
-            </div>
+          <figure class="portrait-origin">
+            <img src="assets/hero-human.jpg" alt="Thandi M., the person in this sample licence" width="1024" height="1536" fetchpriority="high" decoding="async">
+            <figcaption><strong>Thandi M.</strong><span>Voice + likeness</span></figcaption>
           </figure>
         </section>
 
@@ -475,62 +425,31 @@
               majority of every licence goes to you, for as long as your data is licensed.
             </p>
           </div>
-          <figure class="licence-loop" aria-labelledby="settlement-visual-title" aria-describedby="settlement-visual-note">
-            <figcaption class="licence-loop__caption">
-              <span>04.1 / Every licensed use</span>
-              <strong id="settlement-visual-title">One licence. One payment to you.</strong>
-              <small id="settlement-visual-note">The majority goes to you in your own currency.</small>
-            </figcaption>
-
-            <div class="licence-loop__flow" aria-label="How HQ Protocol pays the person behind every licensed use">
-              <article class="licence-loop__buyer">
-                <span class="licence-loop__index">01 / Licence</span>
-                <strong>Buyer pays for one use</strong>
-                <small>Face · voice · expertise</small>
-              </article>
-              <div class="licence-loop__link licence-loop__link--request" aria-hidden="true">
-                <span>Request</span><i></i>
-              </div>
-              <article class="licence-loop__terms">
-                <span class="licence-loop__index">02 / Your terms</span>
-                <strong>HQP checks what you approved</strong>
-                <small>Use + buyer + term</small>
-                <b class="licence-loop__decision"><i aria-hidden="true"></i>Allowed</b>
-              </article>
-              <div class="licence-loop__link licence-loop__link--check" aria-hidden="true">
-                <span>Check</span><i></i>
-              </div>
-              <article class="licence-loop__receipt">
-                <span class="licence-loop__index">03 / Your receipt</span>
-                <strong>You stay attached</strong>
+          <figure class="licence-print" aria-labelledby="settlement-visual-title">
+            <figcaption><span>One sample request</span><strong id="settlement-visual-title" data-print-heading>One licence. One payment to you.</strong></figcaption>
+            <div class="print-spread">
+              <div class="print-paper">
+                <small data-print-kind>Sample consent receipt / 9QX2</small>
+                <strong class="print-impression">Thandi M.</strong>
                 <dl>
-                  <div><dt>Person</dt><dd><img src="assets/hero-human.jpg" alt="" width="1024" height="1536" loading="lazy">You</dd></div>
-                  <div><dt>Use</dt><dd>Approved</dd></div>
-                  <div><dt>Term</dt><dd>On your terms</dd></div>
+                  <div><dt>Request from</dt><dd>AI lab</dd></div>
+                  <div class="print-use"><dt><label for="sample-use">Requested use</label></dt><dd>
+                    <select id="sample-use">
+                      <option value="training">Model training</option>
+                      <option value="advertising">Advertising</option>
+                    </select>
+                  </dd></div>
+                  <div><dt>Thandi’s terms</dt><dd data-print-rule>Training · 12 months</dd></div>
                 </dl>
-              </article>
-
-              <article class="licence-loop__holder">
-                <img src="assets/hero-human.jpg" alt="" width="1024" height="1536" loading="lazy" decoding="async">
-                <div>
-                  <span class="licence-loop__index">04A / Yours</span>
-                  <strong>The majority goes to you</strong>
-                  <small>Paid in your own currency</small>
-                </div>
-              </article>
-              <div class="licence-loop__return" aria-hidden="true"><i></i><b></b></div>
-              <article class="licence-loop__operations">
-                <span class="licence-loop__index">04B / HQP</span>
-                <strong>The rest supports HQP</strong>
-                <small>So each new licence can pay you again</small>
-              </article>
+                <b data-print-decision role="status" aria-atomic="true">Approved by Thandi</b>
+              </div>
+              <div class="print-thread" aria-hidden="true"><i></i></div>
+              <div class="print-holder">
+                <img src="assets/hero-human.jpg" alt="" width="1024" height="1536" loading="lazy">
+                <div><small data-print-recipient>Paid to Thandi M.</small><strong data-print-value>The majority goes to you.</strong><span data-print-currency>Paid in your own currency</span></div>
+              </div>
             </div>
-
-            <div class="licence-loop__comparison" aria-label="Typical one-off marketplace path">
-              <span>Typical marketplace</span>
-              <b>Person contributes</b><i aria-hidden="true"></i><b>Platform pays once</b><em>Relationship ends</em>
-            </div>
-            <p class="licence-loop__note" aria-hidden="true">Every approved use gives you a new receipt</p>
+            <p class="print-foot" data-print-foot>The rest supports HQP, so each new licence can pay you again.</p>
           </figure>
           <div class="ledger-comparison" role="table" aria-label="Typical marketplace and HQ Protocol comparison">
             <div class="ledger-row ledger-head" role="row">

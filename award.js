@@ -147,7 +147,7 @@
 
   function observeIllustrations() {
     if (!("IntersectionObserver" in window)) return;
-    const figures = all(".likeness-proof, .licence-loop, .permission-check, .closing-print, .proof-overview, .case-proof, .proof-audit, .about-portrait, .about-manifesto, .principle-list, .stewardship-ledger, .personal-lineage, #journey-stage, .audience-lens");
+    const figures = all(".portrait-origin, .licence-print, .permission-check, .closing-print, .proof-overview, .case-proof, .proof-audit, .about-portrait, .about-manifesto, .principle-list, .stewardship-ledger, .personal-lineage, #journey-stage, .audience-lens");
     const candidates = new Set();
     const visited = new WeakSet();
     let lead;

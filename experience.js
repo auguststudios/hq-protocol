@@ -167,6 +167,29 @@
     syncCase();
   }
 
+  function setupReceiptExample() {
+    const print = one(".licence-print");
+    const select = one("#sample-use", print);
+    const fields = [
+      ["[data-print-heading]", "One licence. One payment to you.", "Thandi excluded this use."],
+      ["[data-print-kind]", "Sample consent receipt / 9QX2", "Sample refusal / advertising"],
+      ["[data-print-rule]", "Training · 12 months", "Advertising excluded"],
+      ["[data-print-decision]", "Approved by Thandi", "Request denied"],
+      ["[data-print-recipient]", "Paid to Thandi M.", "Thandi M. keeps control"],
+      ["[data-print-value]", "The majority goes to you.", "No licence. No payment."],
+      ["[data-print-currency]", "Paid in your own currency", "Her voice and likeness stay with her."],
+      ["[data-print-foot]", "The rest supports HQP, so each new licence can pay you again.", "The lab would need permission for a different use."]
+    ];
+    function updateReceipt() {
+      print.dataset.use = select.value;
+      for (const [selector, approved, denied] of fields) {
+        write(selector, select.value === "training" ? approved : denied, print);
+      }
+    }
+    select.addEventListener("change", updateReceipt);
+    updateReceipt();
+  }
+
   function init() {
     if (doc.body.classList.contains("has-experience-v3")) return;
     doc.body.classList.add("has-experience-v3");
@@ -174,6 +197,7 @@
       const button = event.target.closest("[data-agent-policy]");
       if (button) setAgentPolicy(button.dataset.agentPolicy);
     });
+    setupReceiptExample();
     setupBusinessStudio();
     setAgentPolicy("advertising", { announce: false });
   }
